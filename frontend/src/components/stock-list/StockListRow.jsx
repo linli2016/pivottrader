@@ -9,6 +9,7 @@ export const SETUP_TAG_META = {
   IPO: { id: 'IPO', label: 'IPO', name: 'IPO Base', icon: '🐣', color: '#06b6d4' },
   EP: { id: 'EP', label: 'EP', name: 'Post EP', icon: '💥', color: '#ec4899' },
   SHORT: { id: 'SHORT', label: 'Short', name: 'Short Setup', icon: '🐻', color: '#f43f5e' },
+  Quallamaggie: { id: 'Quallamaggie', label: 'Quallamaggie', name: 'Quallamaggie', icon: '🚀', color: '#38bdf8' },
   Others: { id: 'Others', label: 'Others', name: 'Others', icon: '📁', color: '#94a3b8' },
 };
 

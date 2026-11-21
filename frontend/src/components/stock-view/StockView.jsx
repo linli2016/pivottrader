@@ -34,6 +34,7 @@ const StockView = forwardRef(function StockView({
   marketRegime = null,
   // Optional extra header elements (non-counter)
   headerExtra = null,
+  headerEndExtra = null,
   showEarningsBadge = true,
   // Chart props
   tradeExecutions = null,
@@ -407,6 +408,7 @@ const StockView = forwardRef(function StockView({
         onToggleDetail={handleToggleDetail}
         onSelectGroup={onSelectGroup}
         headerExtra={headerExtra}
+        headerEndExtra={headerEndExtra}
         showEarningsBadge={showEarningsBadge}
         tradeExecutions={tradeExecutions}
         tradePriceLines={tradePriceLines}

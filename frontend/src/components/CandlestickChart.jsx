@@ -3187,7 +3187,6 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       renderLegend(defaultBar, defaultPrevBar, symbol);
 
       const RIGHT_MARGIN_BARS = isMonthly ? 4 : (isWeekly ? 8 : 18);
-      const POST_AS_OF_BARS = isMonthly ? 6 : (isWeekly ? 12 : 40);
 
       chartRef.current.timeScale().applyOptions({
         rightOffset: RIGHT_MARGIN_BARS,
@@ -3201,10 +3200,9 @@ const CandlestickChart = forwardRef(function CandlestickChart({
 
           let toIndex = chartData.length - 1 + RIGHT_MARGIN_BARS;
           if (asOfIdx !== -1) {
-            const targetTo = asOfIdx + POST_AS_OF_BARS;
-            if (targetTo < toIndex) {
-              toIndex = targetTo;
-            }
+            // Place trigger / as-of date bar at ~2/3 of the chart width so both prior setup and subsequent follow-through are visible
+            const postAsOfBars = Math.round(visibleBars / 3);
+            toIndex = asOfIdx + postAsOfBars;
           }
 
           const fromIndex = toIndex - visibleBars;
@@ -3389,8 +3387,8 @@ const CandlestickChart = forwardRef(function CandlestickChart({
             const visibleBars = getResponsiveVisibleBars(newWidth, chartTimeframeRef.current, currentData.length);
 
             if (!isUserPannedRef.current && asOf !== -1) {
-              const targetTo = asOf + 40;
-              const toIndex = Math.min(currentData.length - 1 + 18, targetTo);
+              const postAsOfBars = Math.round(visibleBars / 3);
+              const toIndex = asOf + postAsOfBars;
               const fromIndex = toIndex - visibleBars;
               chartRef.current.timeScale().setVisibleLogicalRange({
                 from: fromIndex,

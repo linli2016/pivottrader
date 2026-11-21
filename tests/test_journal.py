@@ -87,6 +87,47 @@ class TestFlexParsing(unittest.TestCase):
         with self.assertRaises(FlexError):
             parse_flex_trades(xml)
 
+    def test_parse_trade_confirmation_flex_query(self):
+        xml = (
+            '<FlexQueryResponse queryName="PivotTrader_Trades" type="TCF">'
+            '<FlexStatements count="1">'
+            '<FlexStatement accountId="U16814594" fromDate="20261120" toDate="20261120" period="Today" whenGenerated="20261120;214059">'
+            '<TradeConfirms>'
+            '<TradeConfirm accountId="U16814594" currency="CAD" assetCategory="STK" subCategory="ETF" symbol="XQQ" '
+            'description="ISHARES NASDAQ 100 INDEX ETF" conid="87841908" tradeID="671993435" orderID="424973975" '
+            'execID="00022db0.6b003f41.01.01" dateTime="20261120;122851" tradeDate="20261120" buySell="BUY" '
+            'quantity="80" price="61.57" proceeds="-4925.6" netCash="-4926.6" commission="-1" code="O" levelOfDetail="EXECUTION" />'
+            '<TradeConfirm accountId="U16814594" currency="USD" assetCategory="STK" subCategory="COMMON" symbol="CAKE" '
+            'description="CHEESECAKE FACTORY INC/THE" conid="267227" tradeID="671838855" orderID="424878329" '
+            'execID="0000d48a.6b005927.01.01" dateTime="20261120;104252" tradeDate="20261120" buySell="SELL" '
+            'quantity="-20" price="109.39" proceeds="2187.8" netCash="2186.75487132" commission="-1.04512868" code="C" levelOfDetail="EXECUTION" />'
+            '<TradeConfirm accountId="U16814594" currency="CAD" assetCategory="CASH" symbol="USD.CAD" '
+            'conid="15016062" tradeID="671991829" orderID="424973017" execID="00022476.6affeaa2.01.01" '
+            'dateTime="20261120;122714" tradeDate="20261120" buySell="SELL" quantity="-6019" price="1.43295" '
+            'proceeds="8624.92605" netCash="0" commission="-2" code="" levelOfDetail="EXECUTION" />'
+            '</TradeConfirms>'
+            '</FlexStatement>'
+            '</FlexStatements>'
+            '</FlexQueryResponse>'
+        ).encode()
+        parsed = parse_flex_trades(xml)
+        self.assertEqual(len(parsed["executions"]), 2)
+        self.assertEqual(parsed["skipped"], 1)  # CASH USD.CAD skipped
+        xqq, cake = parsed["executions"]
+        self.assertEqual(xqq["exec_id"], "671993435")
+        self.assertEqual(xqq["symbol"], "XQQ")
+        self.assertAlmostEqual(xqq["price"], 61.57)
+        self.assertAlmostEqual(xqq["commission"], -1.0)
+        self.assertEqual(xqq["open_close"], "O")
+        self.assertEqual(xqq["order_id"], "424973975")
+        self.assertEqual(cake["exec_id"], "671838855")
+        self.assertEqual(cake["symbol"], "CAKE")
+        self.assertEqual(cake["quantity"], -20.0)
+        self.assertAlmostEqual(cake["price"], 109.39)
+        self.assertAlmostEqual(cake["commission"], -1.04512868)
+        self.assertEqual(cake["open_close"], "C")
+        self.assertEqual(cake["order_id"], "424878329")
+
 
 class TestRoundTrips(unittest.TestCase):
     def test_scale_in_scale_out_single_trade(self):
@@ -640,6 +681,47 @@ class TestJournalService(unittest.TestCase):
         self.assertEqual(len(j_rrsp_id["trades"]), 1)
         j_rrsp_name = self.svc.get_journal(account="RRSP")
         self.assertEqual(len(j_rrsp_name["trades"]), 1)
+
+    def test_multiple_queries_same_accounts_no_phantom_accounts(self):
+        # Configure 2 queries (Activity + Trade Confirmation) bound to the same 3 accounts with custom aliases
+        self.svc.update_flex_config(
+            token="tok",
+            queries=[
+                {"name": "IBKR", "query_id": "1667940", "token": "tok"},
+                {"name": "IBKR_Trades_Confirmation", "query_id": "1715533", "token": ""},
+            ]
+        )
+        xml = _multi_statement(
+            '<FlexStatement accountId="U1">' + _trade_xml("1", "AAPL", "20240115;093512", 10, 100.0, account_id="U1") + '</FlexStatement>',
+            '<FlexStatement accountId="U2">' + _trade_xml("2", "MSFT", "20240115;093512", 10, 200.0, account_id="U2") + '</FlexStatement>',
+            '<FlexStatement accountId="U3">' + _trade_xml("3", "NVDA", "20240115;093512", 10, 300.0, account_id="U3") + '</FlexStatement>',
+        )
+        self.svc.import_statement(xml)
+        self.svc.update_account_balance("U1", usd_balance=10000.0, name="Margin")
+        self.svc.update_account_balance("U2", usd_balance=20000.0, name="RRSP")
+        self.svc.update_account_balance("U3", usd_balance=30000.0, name="TFSA")
+
+        sync_meta = {
+            "status": "success",
+            "fetched": 4,
+            "new_executions": 0,
+            "total_executions": 3,
+            "skipped_non_stock": 0,
+            "accounts": ["U1", "U2", "U3"],
+            "has_fifo_pnl": True,
+            "synced_at": datetime.now().isoformat(timespec="seconds"),
+            "query_results": [
+                {"name": "IBKR", "query_id": "1667940", "status": "success", "fetched": 3, "accounts": ["U1", "U2", "U3"]},
+                {"name": "IBKR_Trades_Confirmation", "query_id": "1715533", "status": "success", "fetched": 1, "accounts": ["U3"]},
+            ],
+            "errors": None,
+        }
+        with self.svc._write_lock, self.svc._connect() as conn:
+            conn.execute("INSERT OR REPLACE INTO journal_meta (key, value) VALUES ('last_sync', ?)", [json.dumps(sync_meta)])
+
+        bals = self.svc.get_account_balances()
+        self.assertEqual([a["account_id"] for a in bals["accounts"]], ["U1", "U2", "U3"])
+        self.assertEqual([a["name"] for a in bals["accounts"]], ["Margin", "RRSP", "TFSA"])
 
     def test_account_balances_and_van_tharp_risk(self):
         # 1. Initially balances are retrieved

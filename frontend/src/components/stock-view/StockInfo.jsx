@@ -44,6 +44,7 @@ export default function StockInfo({
   marketRegime = null,
   // Optional extra header elements (non-counter)
   headerExtra = null,
+  headerEndExtra = null,
   showEarningsBadge = true,
 }) {
   const symbol = stock?.symbol || stock?.ticker || (typeof stock === 'string' ? stock : '');
@@ -628,6 +629,9 @@ export default function StockInfo({
               </svg>
             </button>
           )}
+
+          {/* Optional end-of-header extra (e.g. Modal Close button) */}
+          {headerEndExtra}
         </div>
       </div>
 

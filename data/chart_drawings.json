@@ -115,15 +115,6 @@
       "width": 1
     }
   ],
-  "APPS": [
-    {
-      "id": "avwap_1794267866993",
-      "type": "avwap",
-      "anchorTime": "2026-08-05",
-      "color": "#f59e0b",
-      "width": 2
-    }
-  ],
   "ABSI": [
     {
       "id": "line_1794435878149_062q1",
@@ -159,26 +150,6 @@
         "price": 4.445532673797673,
         "time": "2026-11-12",
         "offsetFromBar": 158
-      },
-      "color": "#ffffff",
-      "width": 1
-    }
-  ],
-  "PRGS": [
-    {
-      "id": "line_1794680481785_yg8zg",
-      "type": "line",
-      "p1": {
-        "logical": 3485,
-        "price": 46.96088918199773,
-        "time": "2026-10-26",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 3517,
-        "price": 42.2398537974437,
-        "time": "2026-11-13",
-        "offsetFromBar": 18
       },
       "color": "#ffffff",
       "width": 1
@@ -279,44 +250,6 @@
       "fontSize": 12
     }
   ],
-  "CAKE": [
-    {
-      "id": "line_1794682637326_pzb6c",
-      "type": "line",
-      "p1": {
-        "logical": 3458,
-        "price": 94.02971606459306,
-        "time": "2026-09-17",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 3515,
-        "price": 109.76426304091939,
-        "time": "2026-11-13",
-        "offsetFromBar": 16
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1794682642542_eyf96",
-      "type": "line",
-      "p1": {
-        "logical": 3433,
-        "price": 118.11106117419045,
-        "time": "2026-08-12",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 3514,
-        "price": 116.43980826832428,
-        "time": "2026-11-13",
-        "offsetFromBar": 15
-      },
-      "color": "#ffffff",
-      "width": 1
-    }
-  ],
   "ATRC": [
     {
       "id": "line_1794683017886_oj5j4",
@@ -401,6 +334,1044 @@
         "price": 54.5849109631596,
         "time": "2026-11-13",
         "offsetFromBar": 294
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "AMD": [
+    {
+      "id": "line_1795058395902_2uze6",
+      "type": "line",
+      "p1": {
+        "logical": 923,
+        "price": 7.875648471718996,
+        "time": "2016-08-19",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 997,
+        "price": 7.2663654220456655,
+        "time": "2016-12-05",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795058661899_i06g1",
+      "type": "line",
+      "p1": {
+        "logical": 1381,
+        "price": 17.270716276083995,
+        "time": "2018-06-15",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1418,
+        "price": 16.795473825866928,
+        "time": "2018-08-08",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287577423_gumch",
+      "type": "line",
+      "p1": {
+        "logical": 838,
+        "price": 3.817473770012678,
+        "time": "2016-04-22",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 864,
+        "price": 3.723715539165188,
+        "time": "2016-05-31",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287588990_47aqj",
+      "type": "line",
+      "p1": {
+        "logical": 864,
+        "price": 4.726057192936564,
+        "time": "2016-05-31",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 882,
+        "price": 4.386833301799553,
+        "time": "2016-06-24",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287600473_kp5px",
+      "type": "line",
+      "p1": {
+        "logical": 879,
+        "price": 5.485225752274742,
+        "time": "2016-06-21",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 907,
+        "price": 5.033501279636167,
+        "time": "2016-08-01",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287747271_epd8c",
+      "type": "line",
+      "p1": {
+        "logical": 1049,
+        "price": 15.482985843224329,
+        "time": "2017-02-23",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1458,
+        "price": 12.846950092167381,
+        "time": "2018-10-08",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287772170_bg379",
+      "type": "line",
+      "p1": {
+        "logical": 1409,
+        "price": 20.12954044413736,
+        "time": "2018-07-30",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1442,
+        "price": 20.169366048101335,
+        "time": "2018-09-14",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287890602_dyz6g",
+      "type": "line",
+      "p1": {
+        "logical": 1579,
+        "price": 29.73255915980801,
+        "time": "2019-04-03",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1633,
+        "price": 27.359539885873907,
+        "time": "2019-06-20",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287944751_escmt",
+      "type": "line",
+      "p1": {
+        "logical": 1625,
+        "price": 34.275413052935896,
+        "time": "2019-06-10",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1753,
+        "price": 34.60106408519874,
+        "time": "2019-12-10",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795287952584_6hk2y",
+      "type": "line",
+      "p1": {
+        "logical": 1739,
+        "price": 41.60271655499714,
+        "time": "2019-11-19",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1764,
+        "price": 38.57666487822524,
+        "time": "2019-12-26",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "ROKU": [
+    {
+      "id": "line_1795058702817_1ut43",
+      "type": "line",
+      "p1": {
+        "logical": 362,
+        "price": 74.67556838964539,
+        "time": "2019-03-11",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 414,
+        "price": 66.4545114888727,
+        "time": "2019-05-23",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "APPS": [
+    {
+      "id": "line_1795286375701_3krwq",
+      "type": "line",
+      "p1": {
+        "logical": 1895,
+        "price": 14.057485055570675,
+        "time": "2020-07-06",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1926,
+        "price": 12.975139726857556,
+        "time": "2020-08-18",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "CVNA": [
+    {
+      "id": "line_1795286467299_gtnw6",
+      "type": "line",
+      "p1": {
+        "logical": 756,
+        "price": 20.5850137824731,
+        "time": "2020-04-30",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 810,
+        "price": 20.762716227141887,
+        "time": "2020-07-17",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "CELH": [
+    {
+      "id": "line_1795286664498_wjxtr",
+      "type": "line",
+      "p1": {
+        "logical": 1865,
+        "price": 3.492166778329818,
+        "time": "2020-05-21",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1901,
+        "price": 3.546703166749637,
+        "time": "2020-07-14",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "FVRR": [
+    {
+      "id": "line_1795286787269_7sc3j",
+      "type": "line",
+      "p1": {
+        "logical": 245,
+        "price": 73.48713346938504,
+        "time": "2020-06-03",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 311,
+        "price": 74.7080065746001,
+        "time": "2020-09-04",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "NVAX": [
+    {
+      "id": "line_1795286936750_4m2ox",
+      "type": "line",
+      "p1": {
+        "logical": 1860,
+        "price": 64.28383630076148,
+        "time": "2020-05-14",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1892,
+        "price": 39.52467067172102,
+        "time": "2020-06-30",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795286952799_odoiw",
+      "type": "line",
+      "p1": {
+        "logical": 1842,
+        "price": 26.103472425832013,
+        "time": "2020-04-20",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1861,
+        "price": 15.935208464735533,
+        "time": "2020-05-15",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "PRTS": [
+    {
+      "id": "line_1795287070948_9q82o",
+      "type": "line",
+      "p1": {
+        "logical": 1872,
+        "price": 96.6776535047092,
+        "time": "2020-06-02",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1910,
+        "price": 84.77750916311061,
+        "time": "2020-07-27",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "TSLA": [
+    {
+      "id": "line_1795288013258_pa4om",
+      "type": "line",
+      "p1": {
+        "logical": 1849,
+        "price": 55.84619008858506,
+        "time": "2020-04-29",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1883,
+        "price": 55.84619008858506,
+        "time": "2020-06-17",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288067859_wkc63",
+      "type": "line",
+      "p1": {
+        "logical": 1878,
+        "price": 68.62755660940476,
+        "time": "2020-06-10",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1900,
+        "price": 65.96750705225777,
+        "time": "2020-07-13",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288086236_dy9o9",
+      "type": "line",
+      "p1": {
+        "logical": 1900,
+        "price": 119.94199191597795,
+        "time": "2020-07-13",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1939,
+        "price": 87.47622098987382,
+        "time": "2020-09-04",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288120552_nsr31",
+      "type": "line",
+      "p1": {
+        "logical": 1935,
+        "price": 169.20064838029916,
+        "time": "2020-08-31",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 2009,
+        "price": 141.20937199224886,
+        "time": "2020-12-15",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795289569058_8usdo",
+      "type": "line",
+      "p1": {
+        "logical": 1719,
+        "price": 24.180060667110638,
+        "time": "2019-10-22",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1784,
+        "price": 24.249829368573305,
+        "time": "2020-01-27",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "W": [
+    {
+      "id": "line_1795288196318_gkloy",
+      "type": "line",
+      "p1": {
+        "logical": 1411,
+        "price": 195.51951703125854,
+        "time": "2020-05-12",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1450,
+        "price": 183.76893147837745,
+        "time": "2020-07-08",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288218550_e16l7",
+      "type": "line",
+      "p1": {
+        "logical": 1450,
+        "price": 231.61466203314558,
+        "time": "2020-07-08",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1479,
+        "price": 231.61466203314558,
+        "time": "2020-08-18",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "XYZ": [
+    {
+      "id": "line_1795288258750_fegvm",
+      "type": "line",
+      "p1": {
+        "logical": 318,
+        "price": 17.93134444945057,
+        "time": "2017-02-27",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 377,
+        "price": 17.038978364928333,
+        "time": "2017-05-22",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288303565_zc2fp",
+      "type": "line",
+      "p1": {
+        "logical": 364,
+        "price": 20.3449039866935,
+        "time": "2017-05-03",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 380,
+        "price": 20.40658974825321,
+        "time": "2017-05-25",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288310348_t0uq5",
+      "type": "line",
+      "p1": {
+        "logical": 390,
+        "price": 24.919909579326955,
+        "time": "2017-06-09",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 421,
+        "price": 23.777558022717212,
+        "time": "2017-07-25",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "MRNA": [
+    {
+      "id": "line_1795288379031_d4e7e",
+      "type": "line",
+      "p1": {
+        "logical": 306,
+        "price": 36.07128111534586,
+        "time": "2020-02-27",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 348,
+        "price": 34.92731023901296,
+        "time": "2020-04-28",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288390952_0od5n",
+      "type": "line",
+      "p1": {
+        "logical": 342,
+        "price": 53.886575995141875,
+        "time": "2020-04-20",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 362,
+        "price": 48.63473422880424,
+        "time": "2020-05-18",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "TWLO": [
+    {
+      "id": "line_1795288484961_7w4pv",
+      "type": "line",
+      "p1": {
+        "logical": 977,
+        "price": 203.3309886801763,
+        "time": "2020-05-12",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1017,
+        "price": 204.3093728865746,
+        "time": "2020-07-09",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "SHOP": [
+    {
+      "id": "line_1795288567174_bwijf",
+      "type": "line",
+      "p1": {
+        "logical": 1235,
+        "price": 66.95420884020878,
+        "time": "2020-04-16",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1256,
+        "price": 64.90014018230016,
+        "time": "2020-05-15",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288590753_r40xb",
+      "type": "line",
+      "p1": {
+        "logical": 1260,
+        "price": 81.61812538427564,
+        "time": "2020-05-21",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1281,
+        "price": 73.26709163149738,
+        "time": "2020-06-22",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288612876_lcbsf",
+      "type": "line",
+      "p1": {
+        "logical": 1263,
+        "price": 68.86905197792971,
+        "time": "2020-05-27",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1281,
+        "price": 71.47697323843258,
+        "time": "2020-06-22",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795288621893_1gx72",
+      "type": "line",
+      "p1": {
+        "logical": 1238,
+        "price": 56.09759762959672,
+        "time": "2020-04-21",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1253,
+        "price": 62.36666721471783,
+        "time": "2020-05-12",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "text_1795288648174_rvn2x",
+      "type": "text",
+      "p": {
+        "logical": 1269,
+        "price": 80.06246115201189,
+        "time": "2020-06-04",
+        "offsetFromBar": 0
+      },
+      "text": "OBR",
+      "color": "#ffffff",
+      "fontSize": 12
+    }
+  ],
+  "FSLY": [
+    {
+      "id": "line_1795288683344_97x47",
+      "type": "line",
+      "p1": {
+        "logical": 257,
+        "price": 49.66464160798765,
+        "time": "2020-05-26",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 278,
+        "price": 49.8535705330579,
+        "time": "2020-06-24",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "PINS": [
+    {
+      "id": "line_1795288800674_7b67b",
+      "type": "line",
+      "p1": {
+        "logical": 324,
+        "price": 37.44478543224427,
+        "time": "2020-07-31",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 382,
+        "price": 37.67156462779344,
+        "time": "2020-10-22",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "Z": [
+    {
+      "id": "line_1795288976292_lxh0z",
+      "type": "line",
+      "p1": {
+        "logical": 1217,
+        "price": 65.84609301491304,
+        "time": "2020-06-03",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1261,
+        "price": 66.2157716473342,
+        "time": "2020-08-05",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "TDOC": [
+    {
+      "id": "text_1795289089121_n6ecr",
+      "type": "text",
+      "p": {
+        "logical": 1203,
+        "price": 131.77382927157547,
+        "time": "2020-04-09",
+        "offsetFromBar": 0
+      },
+      "text": "Buy",
+      "color": "#ffffff",
+      "fontSize": 12
+    },
+    {
+      "id": "line_1795289179254_li8bc",
+      "type": "line",
+      "p1": {
+        "logical": 1214,
+        "price": 203.76575760740715,
+        "time": "2020-04-27",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1271,
+        "price": 179.69193054462363,
+        "time": "2020-07-17",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "VIR": [
+    {
+      "id": "line_1795289247564_x5ist",
+      "type": "line",
+      "p1": {
+        "logical": 196,
+        "price": 49.46342661102581,
+        "time": "2020-07-23",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 210,
+        "price": 47.05777197036966,
+        "time": "2020-08-12",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "DDOG": [
+    {
+      "id": "line_1795289358310_4jzu3",
+      "type": "line",
+      "p1": {
+        "logical": 172,
+        "price": 73.53833264073926,
+        "time": "2020-05-27",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 184,
+        "price": 73.09122105441568,
+        "time": "2020-06-12",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "PTON": [
+    {
+      "id": "line_1795289414187_f2e2y",
+      "type": "line",
+      "p1": {
+        "logical": 160,
+        "price": 49.715263418240525,
+        "time": "2020-05-15",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 205,
+        "price": 49.561331225710354,
+        "time": "2020-07-21",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "TTD": [
+    {
+      "id": "line_1795289614270_xowat",
+      "type": "line",
+      "p1": {
+        "logical": 912,
+        "price": 32.26089472362838,
+        "time": "2020-05-07",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 939,
+        "price": 30.613597835425075,
+        "time": "2020-06-16",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "ZM": [
+    {
+      "id": "line_1795289706447_uf1n0",
+      "type": "line",
+      "p1": {
+        "logical": 310,
+        "price": 281.66292866184153,
+        "time": "2020-07-13",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 329,
+        "price": 251.36030360541548,
+        "time": "2020-08-07",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795289733221_hcsk5",
+      "type": "line",
+      "p1": {
+        "logical": 233,
+        "price": 162.6627633144104,
+        "time": "2020-03-23",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 272,
+        "price": 147.61302990004887,
+        "time": "2020-05-18",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "WKHS": [
+    {
+      "id": "line_1795292222691_t6orp",
+      "type": "line",
+      "p1": {
+        "logical": 1894,
+        "price": 64654.581729107165,
+        "time": "2020-07-02",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1954,
+        "price": 51596.704268100286,
+        "time": "2020-09-28",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "SPOT": [
+    {
+      "id": "line_1795292429557_yauwz",
+      "type": "line",
+      "p1": {
+        "logical": 538,
+        "price": 194.94875147200767,
+        "time": "2020-05-21",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 561,
+        "price": 188.61282083931798,
+        "time": "2020-06-24",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "CALX": [
+    {
+      "id": "line_1795292466573_lqaau",
+      "type": "line",
+      "p1": {
+        "logical": 1874,
+        "price": 15.061030741934209,
+        "time": "2020-06-04",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1918,
+        "price": 15.096911662100357,
+        "time": "2020-08-06",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795292505673_rpxfw",
+      "type": "line",
+      "p1": {
+        "logical": 1919,
+        "price": 22.726223496856264,
+        "time": "2020-08-07",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1977,
+        "price": 20.315473027845435,
+        "time": "2020-10-29",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "ETSY": [
+    {
+      "id": "line_1795292581672_xb7lu",
+      "type": "line",
+      "p1": {
+        "logical": 1281,
+        "price": 87.6127564602413,
+        "time": "2020-05-18",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1308,
+        "price": 86.62823637847065,
+        "time": "2020-06-25",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "AMZN": [
+    {
+      "id": "line_1795292660372_5kpko",
+      "type": "line",
+      "p1": {
+        "logical": 1840,
+        "price": 123.40445804464781,
+        "time": "2020-04-16",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1889,
+        "price": 124.26809169131866,
+        "time": "2020-06-25",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "CRSP": [
+    {
+      "id": "line_1795292737937_x0sld",
+      "type": "line",
+      "p1": {
+        "logical": 776,
+        "price": 73.40729726745938,
+        "time": "2019-11-19",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 948,
+        "price": 70.2489653938437,
+        "time": "2020-07-28",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795292766721_8k542",
+      "type": "line",
+      "p1": {
+        "logical": 904,
+        "price": 70.89554636316733,
+        "time": "2020-05-26",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 934,
+        "price": 57.005693192760035,
+        "time": "2020-07-08",
+        "offsetFromBar": 0
       },
       "color": "#ffffff",
       "width": 1

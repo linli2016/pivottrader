@@ -1023,5 +1023,480 @@
     ],
     "saved_at": "2026-09-13T09:58:57.508433",
     "updated_at": "2026-10-17T21:51:47.458251"
+  },
+  {
+    "id": "d4c6eb0f-5007-4956-92f9-491629aa4d4a",
+    "symbol": "TSLA",
+    "setup_date": "2020-11-18",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #14: TSLA 2020 (Tesla, Inc.) — Mark Ritchie traded this and sold into strength in May/June (Daily chart 1 ends 2020-10-06 at .99; Daily chart 2 ends 2021-03-03 at .73).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.113124",
+    "updated_at": "2026-11-21T12:09:37.880920"
+  },
+  {
+    "id": "7d61ffe4-2c7f-4153-a0df-1d750f30d37f",
+    "symbol": "PINS",
+    "setup_date": "2020-09-22",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BEARISH",
+    "notes": "Kullamaggi Model Book #24: PINS (Pinterest, Inc.) — \"Not exactly a HTF, but a LTF because it doesnt meet the 100% pole criteria in 8 weeks.\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.621343",
+    "updated_at": "2026-11-21T12:20:28.981390"
+  },
+  {
+    "id": "72953bf7-8f8f-4dd0-bc9b-54c053cd8245",
+    "symbol": "WKHS",
+    "setup_date": "2020-09-08",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "CAUTION",
+    "notes": "Kullamaggi Model Book #37: WKHS (Workhorse Group, Inc.) — \"Another one that was tough to trade\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.167567",
+    "updated_at": "2026-11-21T13:17:52.293180"
+  },
+  {
+    "id": "46eac9ed-43e4-4733-b4c4-4fc2070d7346",
+    "symbol": "ZM",
+    "setup_date": "2020-08-03",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #33: ZM (Zoom Communications, Inc.) — \"This one was a little trickier because of the timing of the earnings. But Mark and Qulla were looking at it on the exact same day which is funny… we all look at the same thing.\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:38.999204",
+    "updated_at": "2026-11-21T12:35:16.480826"
+  },
+  {
+    "id": "3cc2f119-2c56-4a53-be47-8233f1eecbcc",
+    "symbol": "VIR",
+    "setup_date": "2020-08-03",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #28: VIR (Vir Biotechnology, Inc.) — \"More of a VCP/CnH. Deep flag…. More failure prone. look how tight it gets near the MA after a large move, and a consolidation.\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:38.647278",
+    "updated_at": "2026-11-21T12:27:42.250819"
+  },
+  {
+    "id": "aa96219b-82b2-49e4-bb4a-b6c1358cc41c",
+    "symbol": "Z",
+    "setup_date": "2020-07-30",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #26: Z (Zillow Group, Inc., mislabeled \"26 PINS\" in PDF heading) — \"Minervini also traded this in MPA\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.716108",
+    "updated_at": "2026-11-21T12:23:15.257181"
+  },
+  {
+    "id": "bc77303e-b570-416f-943c-19a98f8406da",
+    "symbol": "APPS",
+    "setup_date": "2020-07-30",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #1: APPS 2020 (Digital Turbine, Inc.)",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.277526",
+    "updated_at": "2026-11-17T22:14:23.593201"
+  },
+  {
+    "id": "a5541247-091d-40f8-a53a-fa81751f868a",
+    "symbol": "CODX",
+    "setup_date": "2020-07-21",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #38: CODX (Co-Diagnostics, Inc.) — \"Look at how it respects the 50-day. Then gets tight around it.\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.206482",
+    "updated_at": "2026-11-21T13:18:28.272959"
+  },
+  {
+    "id": "0bd4f1b0-e74d-44b1-94ab-4c176e9bf143",
+    "symbol": "CALX",
+    "setup_date": "2020-07-17",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #49: CALX (Calix, Inc) — (Daily chart 1 ends 2020-08-19 at .62; Daily chart 2 ends 2021-01-08 at .84).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.650074",
+    "updated_at": "2026-11-21T13:21:28.490257"
+  },
+  {
+    "id": "8b0d381c-624e-4158-9f4a-970f9dc91bc4",
+    "symbol": "PRTS",
+    "setup_date": "2020-07-08",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #7: PRTS (CarParts.com, Inc.) — \"This is a 7 star setup on a 5 star scale.\" Minervini and Mark Ritchie also traded this in 2020.",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.704678",
+    "updated_at": "2026-11-21T11:51:26.851065"
+  },
+  {
+    "id": "7eb7ad78-8991-469c-beaf-456201f760c7",
+    "symbol": "TDOC",
+    "setup_date": "2020-07-01",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #27: TDOC (Teladoc Health, Inc.) — (Daily chart 1 ends 2020-07-30 at .07; Daily chart 2 ends 2020-08-10 at .74).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.773035",
+    "updated_at": "2026-11-21T12:25:45.636575"
+  },
+  {
+    "id": "2baff097-edd0-4cdf-9703-c96eb47a8b7b",
+    "symbol": "FVRR",
+    "setup_date": "2020-06-30",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #4: FIVR / FVRR (Fiverr International Ltd.) — 5 star Power Play / HTF. Last visible bar 2021-03-09 (.30); cursor at 2021-03-12 (.88).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.423710",
+    "updated_at": "2026-11-21T11:46:52.090201"
+  },
+  {
+    "id": "3f3c4859-0409-47f5-af7b-c04f840c0d8e",
+    "symbol": "CELH",
+    "setup_date": "2020-06-23",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #3: CELH (Celsius Holdings, Inc.) — Last visible bar 2020-11-04 (.83); cursor at 2020-11-05 (.95).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.380622",
+    "updated_at": "2026-11-21T11:44:38.809506"
+  },
+  {
+    "id": "56f515ae-b8d7-4aa4-8d55-856ff0441917",
+    "symbol": "ETSY",
+    "setup_date": "2020-06-19",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #51: ETSY 2020 (Etsy, Inc.) — \"Has the look on the weekly chart\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.742758",
+    "updated_at": "2026-11-21T13:23:25.306427"
+  },
+  {
+    "id": "e8c81ea6-fd17-4b4d-b5e5-23eea601b578",
+    "symbol": "PTON",
+    "setup_date": "2020-06-18",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #30: PTON (Peloton Interactive, Inc.) — \"Big move, then Found support on rising 21ema\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:38.848627",
+    "updated_at": "2026-11-21T12:31:34.171977"
+  },
+  {
+    "id": "d6c7cf7d-ada7-45ac-b01c-4a6c5790611b",
+    "symbol": "SPOT",
+    "setup_date": "2020-06-17",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #48: SPOT (Spotify Technology S.A.)",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.594803",
+    "updated_at": "2026-11-18T20:30:41.092124"
+  },
+  {
+    "id": "607721f2-8f42-4143-8bc6-98cdc7247797",
+    "symbol": "TWLO",
+    "setup_date": "2020-06-16",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #19: TWLO (Twilio Inc.)",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.386195",
+    "updated_at": "2026-11-18T20:39:28.153710"
+  },
+  {
+    "id": "afca76f2-7a92-4143-ad28-a26655163985",
+    "symbol": "CRSP",
+    "setup_date": "2020-06-16",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #53: CRSP (CRISPR Therapeutics AG) — \"Didnt go when it should have. Was a good setup though!\" (Daily chart 1 ends 2020-08-13 at .74; Daily chart 2 ends 2020-09-08 at .46).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.857259",
+    "updated_at": "2026-11-18T20:36:41.820221"
+  },
+  {
+    "id": "c9eca479-9988-48e4-95d0-15806365826d",
+    "symbol": "W",
+    "setup_date": "2020-06-15",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #15: W (Wayfair Inc.)",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.172664",
+    "updated_at": "2026-11-18T20:37:37.015175"
+  },
+  {
+    "id": "30922b05-c0ae-43fa-abd8-5e701f25c881",
+    "symbol": "SHOP",
+    "setup_date": "2020-06-15",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #21: SHOP 2020 (Shopify Inc.) — Tightness, higher lows, enter on ORB.",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.481128",
+    "updated_at": "2026-11-18T20:37:22.475270"
+  },
+  {
+    "id": "8d1226dc-8a43-490f-b2c9-1f3ab4f8a2c8",
+    "symbol": "NVAX",
+    "setup_date": "2020-06-15",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #5: NVAX (Novavax, Inc.) — \"perfect five star setup - has a big move, pulls back finds support on the rising 20 day, puts in a tight range and then breaks out on high volume. we bought it!\" Went up ~200% from the second chart.",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.624457",
+    "updated_at": "2026-11-18T20:37:05.301542"
+  },
+  {
+    "id": "6eaf7ffc-22c6-44e3-a502-c75f81f4f602",
+    "symbol": "FSLY",
+    "setup_date": "2020-06-15",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #22: FSLY (Fastly, Inc.)",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.522285",
+    "updated_at": "2026-11-21T12:18:14.800577"
+  },
+  {
+    "id": "82fb2fcd-9d5e-409d-adf5-b2d25f9a9ddb",
+    "symbol": "DDOG",
+    "setup_date": "2020-06-08",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #29: DDOG (Datadog, Inc.) — \"Minervini also traded this\" (Daily chart 1 ends 2020-08-13 at .42; Daily chart 2 ends 2020-08-12 at .61).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:38.776713",
+    "updated_at": "2026-11-21T12:29:02.803286"
+  },
+  {
+    "id": "8bd0afb6-fa1c-4665-abd1-2970b6d687e3",
+    "symbol": "AMZN",
+    "setup_date": "2020-06-08",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #52: AMZN 2020 (Amazon.com, Inc.) — \"this is what a five-star setup looks like this is a high tight flag... Minervini also traded this.\" (Daily chart 1 ends 2020-08-18 at .62; Daily charts 2 & 3 end 2020-09-18 at .75).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.800555",
+    "updated_at": "2026-11-18T20:38:45.806214"
+  },
+  {
+    "id": "fb84a851-7478-4c82-9bff-ae1c3ab796ba",
+    "symbol": "TTD",
+    "setup_date": "2020-06-02",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #32: TTD (The Trade Desk, Inc.) — \"Support near rising 21ema, PBB to 21ema. Closes below 8ema BUT not the 10dma...\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:38.962372",
+    "updated_at": "2026-11-21T12:34:08.962359"
+  },
+  {
+    "id": "1a796aed-4165-4961-8c6d-957bf7022506",
+    "symbol": "CVNA",
+    "setup_date": "2020-06-02",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #2: CVNA (Carvana Co.)",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.325766",
+    "updated_at": "2026-11-21T11:41:23.943661"
+  },
+  {
+    "id": "e2351576-a149-4088-a915-19a2bda68ae7",
+    "symbol": "TSLA",
+    "setup_date": "2020-05-29",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #31: TSLA 2019 (Tesla, Inc.) — \"this is why i all want you guys to use the close of the 10 day as a trailing stop for at least like a third or maybe even half of your position. Because look at this thing, look at the move it did without closing it below the 10-day moving average\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:38.904893",
+    "updated_at": "2026-11-21T12:07:39.265042"
+  },
+  {
+    "id": "b4ae8b1c-7605-4716-ab58-e58072ae0c86",
+    "symbol": "MRNA",
+    "setup_date": "2020-04-15",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "CAUTION",
+    "notes": "Kullamaggi Model Book #17: MRNA (Moderna, Inc.) — \"Weekly is a little sus but classic VCP\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.290048",
+    "updated_at": "2026-11-18T20:31:17.196822"
+  },
+  {
+    "id": "be2cbafb-27b0-4f68-b612-ead0b0f34da7",
+    "symbol": "AMD",
+    "setup_date": "2019-12-12",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #13: AMD 2019-20 — \"this is a six star setup on a five-star scale... look at how tight it is bounces perfectly up to 20\" (Daily Before chart ends 2019-12-13 at .15; Daily After chart ends 2020-03-20 at .61).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.051142",
+    "updated_at": "2026-11-18T20:27:56.946897"
+  },
+  {
+    "id": "c1f9d8d5-2195-4f0f-924c-3e6d840cde9f",
+    "symbol": "ROKU",
+    "setup_date": "2019-05-09",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "CAUTION",
+    "notes": "Kullamaggi Model Book #10: ROKU 2019 (Roku, Inc.)",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.835883",
+    "updated_at": "2026-11-18T20:25:24.549103"
+  },
+  {
+    "id": "36bf9c30-c044-4f8c-aa52-988cf5e86a87",
+    "symbol": "AMD",
+    "setup_date": "2018-07-26",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #12: AMD 2018 — Textbook study, classic confirmation of the trend surfing the 10-day moving average.",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.990216",
+    "updated_at": "2026-11-18T20:23:04.268509"
+  },
+  {
+    "id": "7f20c92a-422c-4829-905e-6ef3ac6cdb83",
+    "symbol": "XYZ",
+    "setup_date": "2017-04-20",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #16: SQUARE / XYZ (Block, Inc.) — Multiple moves in one (Daily chart 1 ends 2017-07-31 at .35; Daily chart 2 ends 2018-09-25 at .35; Daily chart 3 Minervini ends 2018-01-05 at .14).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:05.231790",
+    "updated_at": "2026-11-21T12:11:28.401282"
+  },
+  {
+    "id": "6429a783-ce8f-4b63-a7a4-380185c649de",
+    "symbol": "AMD",
+    "setup_date": "2016-07-22",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #11: AMD 2016-17 (Advanced Micro Devices Inc) — \"damn! Minervini was also trading this\" (Daily chart 1 ends 2016-10-03 at .95; Daily chart 2 ends 2017-05-12 at .26).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.915941",
+    "updated_at": "2026-11-21T12:00:58.584391"
+  },
+  {
+    "id": "be265b29-1676-4b4d-a23f-ec15580f6fe8",
+    "symbol": "AXON",
+    "setup_date": "2004-05-12",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": null,
+    "notes": "Kullamaggi Model Book #39: TASR / AXON 2003-04 (Axon Enterprise, Inc.) — \"Violates the 21ema only twice. Once in a base with an opportunity to re-enter soon after, and a second time at the end of the move.\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.244266"
   }
 ]

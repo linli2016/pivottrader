@@ -400,6 +400,7 @@ const MultiTimeframeChart = forwardRef(function MultiTimeframeChart({
                     data={data}
                     symbol={symbol}
                     companyName={companyName}
+                    asOfDate={asOfDate}
                     isResizing={anyResizing}
                   />
                 </div>

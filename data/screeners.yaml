@@ -50,6 +50,13 @@ tags:
     icon: "🐻"
     color: "#f43f5e"
     description: "Stage 4 markdown breakdowns, falling 30-week MA pullbacks, and climactic short setups."
+  Quallamaggie:
+    id: "Quallamaggie"
+    label: "Quallamaggie"
+    name: "Quallamaggie"
+    icon: "🚀"
+    color: "#38bdf8"
+    description: "Kristjan Qullamaggie textbook model book setups."
   Others:
     id: "Others"
     label: "Others"

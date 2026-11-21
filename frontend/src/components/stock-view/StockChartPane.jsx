@@ -34,6 +34,7 @@ const StockChartPane = forwardRef(function StockChartPane({
   onSelectGroup = null,
   // Header extra elements
   headerExtra = null,
+  headerEndExtra = null,
   showEarningsBadge = true,
   // Chart specific props
   tradeExecutions = null,
@@ -73,6 +74,7 @@ const StockChartPane = forwardRef(function StockChartPane({
         setupName={setupName}
         marketRegime={marketRegime}
         headerExtra={headerExtra}
+        headerEndExtra={headerEndExtra}
         showEarningsBadge={showEarningsBadge}
       />
 

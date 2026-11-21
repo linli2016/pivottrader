@@ -555,6 +555,8 @@ class JournalService:
         cfg = self._load_flex_config()
         default_token = cfg.get("token") or ""
         raw_queries = cfg.get("queries") or []
+        if not default_token and raw_queries:
+            default_token = next((q.get("token") for q in raw_queries if q.get("token")), "") or ""
 
         queries = []
         if raw_queries:
@@ -688,6 +690,8 @@ class JournalService:
         cfg = self._load_flex_config()
         default_token = cfg.get("token") or ""
         raw_queries = cfg.get("queries") or []
+        if not default_token and raw_queries:
+            default_token = next((q.get("token") for q in raw_queries if q.get("token")), "") or ""
 
         query_targets: List[Dict[str, str]] = []
         if raw_queries:
@@ -1268,9 +1272,9 @@ class JournalService:
         out = {}
         for qr in last_sync.get("query_results") or []:
             name = qr.get("name")
-            for acct in qr.get("accounts") or []:
-                if name:
-                    out[acct] = name
+            qr_accounts = qr.get("accounts") or []
+            if name and len(qr_accounts) == 1:
+                out[qr_accounts[0]] = name
         cfg = self._load_flex_config()
         queries = cfg.get("queries") or []
         if len(queries) == 1 and not out:
@@ -1446,11 +1450,17 @@ class JournalService:
             q_name = qr.get("name")
             if q_name:
                 query_status_map[q_name] = qr
-            for acct in qr.get("accounts") or []:
-                if q_name:
+            qr_accounts = qr.get("accounts") or []
+            for acct in qr_accounts:
+                if q_name and (acct not in acct_to_query_name or len(qr_accounts) == 1):
                     acct_to_query_name[acct] = q_name
 
-        account_names: Dict[str, str] = dict(acct_to_query_name)
+        account_names: Dict[str, str] = {}
+        for qr in query_results:
+            q_name = qr.get("name")
+            qr_accounts = qr.get("accounts") or []
+            if q_name and len(qr_accounts) == 1:
+                account_names[qr_accounts[0]] = q_name
         if len(queries) == 1 and len(exec_accounts | balance_accounts) == 1:
             only_acct = list(exec_accounts | balance_accounts)[0]
             if only_acct not in account_names:
@@ -1462,13 +1472,22 @@ class JournalService:
             if alias:
                 account_names[acct_id] = alias
 
-        # Discover configured queries that have not mapped to an IBKR account ID yet
+        # Discover configured queries that have not mapped to an IBKR account ID yet (e.g. failed or never synced)
         configured_unmapped: List[Dict[str, Any]] = []
+        known_real_accounts = exec_accounts | balance_accounts
         for q in queries:
             q_name = str(q.get("name") or f"Query {q.get('query_id')}").strip()
-            # Has this query been associated with an account in exec_accounts or balance_accounts?
-            mapped = any(name == q_name for acct, name in account_names.items() if acct in (exec_accounts | balance_accounts))
-            if not mapped and q_name not in exec_accounts and q_name not in balance_accounts:
+            qr = query_status_map.get(q_name)
+            # If the query already synced and returned known accounts (or succeeded alongside existing real accounts),
+            # it is a query definition rather than a standalone missing account.
+            if qr and (qr.get("status") == "success" or any(a in known_real_accounts for a in (qr.get("accounts") or []))):
+                continue
+            mapped = any(
+                name == q_name or acct_to_query_name.get(acct) == q_name
+                for acct, name in account_names.items()
+                if acct in known_real_accounts
+            )
+            if not mapped and q_name not in known_real_accounts:
                 configured_unmapped.append({
                     "account_id": q_name,
                     "name": q_name,

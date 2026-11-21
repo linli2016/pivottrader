@@ -237,8 +237,16 @@ def parse_flex_trades(content: bytes, asset_categories: Optional[set] = None) ->
                         "cash_balance": val,
                     })
 
+        trade_elements = []
         for trades_el in stmt.findall("Trades"):
-            for el in trades_el.findall("Trade"):
+            trade_elements.extend(trades_el.findall("Trade"))
+        for tc_el in stmt.findall("TradeConfirms"):
+            trade_elements.extend(tc_el.findall("TradeConfirm"))
+        for tc_el in stmt.findall("TradeConfirmations"):
+            trade_elements.extend(tc_el.findall("TradeConfirm"))
+            trade_elements.extend(tc_el.findall("TradeConfirmation"))
+
+        for el in trade_elements:
                 a = el.attrib
                 level = (a.get("levelOfDetail") or "EXECUTION").upper()
                 if level != "EXECUTION":
@@ -247,7 +255,7 @@ def parse_flex_trades(content: bytes, asset_categories: Optional[set] = None) ->
                     skipped += 1
                     continue
 
-                exec_id = a.get("tradeID") or a.get("transactionID") or a.get("ibExecID")
+                exec_id = a.get("tradeID") or a.get("transactionID") or a.get("ibExecID") or a.get("execID")
                 if not exec_id:
                     skipped += 1
                     continue
@@ -268,8 +276,12 @@ def parse_flex_trades(content: bytes, asset_categories: Optional[set] = None) ->
                 elif buy_sell.startswith("BUY") and qty < 0:
                     qty = -qty
 
-                price = _to_float(a.get("tradePrice")) or 0.0
-                commission = _to_float(a.get("ibCommission")) or 0.0
+                price = _to_float(a.get("tradePrice"))
+                if price is None:
+                    price = _to_float(a.get("price")) or 0.0
+                commission = _to_float(a.get("ibCommission"))
+                if commission is None:
+                    commission = _to_float(a.get("commission")) or 0.0
                 proceeds = _to_float(a.get("proceeds"))
                 if proceeds is None:
                     proceeds = -qty * price
@@ -279,6 +291,12 @@ def parse_flex_trades(content: bytes, asset_categories: Optional[set] = None) ->
                 fifo = _to_float(a.get("fifoPnlRealized"))
                 if "fifoPnlRealized" in a:
                     has_fifo = True
+
+                open_close = (a.get("openCloseIndicator") or "").upper()
+                if not open_close:
+                    codes = {c.strip().upper() for c in re.split(r"[;,\s]+", a.get("code") or "") if c.strip()}
+                    oc_parts = [c for c in ("O", "C") if c in codes]
+                    open_close = ";".join(oc_parts)
 
                 account_id = a.get("accountId") or stmt_account
                 accounts.add(account_id)
@@ -300,8 +318,8 @@ def parse_flex_trades(content: bytes, asset_categories: Optional[set] = None) ->
                     "net_cash": net_cash,
                     "fifo_pnl_realized": fifo if "fifoPnlRealized" in a else None,
                     "buy_sell": buy_sell,
-                    "open_close": (a.get("openCloseIndicator") or "").upper(),
-                    "order_id": a.get("ibOrderID") or "",
+                    "open_close": open_close,
+                    "order_id": a.get("ibOrderID") or a.get("orderID") or "",
                 })
 
     return {

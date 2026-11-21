@@ -211,30 +211,33 @@ export default function StockDetailDrawer({
                   📊 Watchlist
                 </button>
               )}
-
-              <button
-                type="button"
-                onClick={() => setSelectedStock(null)}
-                title="Close (Esc)"
-                style={{
-                  width: '28px',
-                  height: '28px',
-                  fontSize: '18px',
-                  cursor: 'pointer',
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#fff',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 0.15s ease',
-                  lineHeight: 1
-                }}
-              >
-                &times;
-              </button>
             </div>
+          }
+          headerEndExtra={
+            <button
+              type="button"
+              onClick={() => setSelectedStock(null)}
+              title="Close (Esc)"
+              aria-label="Close dialog"
+              style={{
+                width: '28px',
+                height: '28px',
+                fontSize: '18px',
+                cursor: 'pointer',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#fff',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.15s ease',
+                lineHeight: 1,
+                flexShrink: 0,
+              }}
+            >
+              &times;
+            </button>
           }
           style={{ flex: 1, minHeight: 0, height: '100%' }}
         />
