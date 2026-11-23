@@ -15,9 +15,6 @@ __pycache__/
 *.db.wal
 *.db.tmp
 data.db
-*.txt
-!requirements.txt
-Minervini_VCP_Candidates.txt
 
 # Node / frontend builds
 node_modules/
