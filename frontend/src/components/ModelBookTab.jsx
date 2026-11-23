@@ -4,6 +4,7 @@ import StockList, { StockListSplitter, useStockListResize } from './stock-list';
 import StockBrandIcon from './StockBrandIcon';
 import GroupStageChart from './GroupStageChart';
 import { SETUP_TAG_META } from './stock-list/StockListRow';
+import { getLocalDateStr } from '../utils/dateUtils';
 
 const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:8000' : '';
 
@@ -41,6 +42,16 @@ export default function ModelBookTab({
   const [editTriggerDate, setEditTriggerDate] = useState('');
   const [isSavingTradeEdit, setIsSavingTradeEdit] = useState(false);
   const [previewGroupModal, setPreviewGroupModal] = useState(null);
+
+  // Add Trade Mode State (works like Edit button)
+  const [isAddingTradeMode, setIsAddingTradeMode] = useState(false);
+  const [newTradeSymbol, setNewTradeSymbol] = useState('');
+  const [newTradeDate, setNewTradeDate] = useState(() => getLocalDateStr());
+  const [newTradeSetupType, setNewTradeSetupType] = useState('BO');
+  const [isAddingTrade, setIsAddingTrade] = useState(false);
+  const [pendingSelectId, setPendingSelectId] = useState(null);
+  const [addPreviewPrices, setAddPreviewPrices] = useState([]);
+  const [loadingAddPreviewPrices, setLoadingAddPreviewPrices] = useState(false);
 
   // Watchlist integration
   const [activeWatchlistSymbols, setActiveWatchlistSymbols] = useState(new Set());
@@ -200,6 +211,119 @@ export default function ModelBookTab({
 
   const currentTrade = filteredSavedTrades[selectedIndex] || null;
 
+  // Auto-select newly added trade once filteredSavedTrades updates
+  useEffect(() => {
+    if (!pendingSelectId) return;
+    const idx = filteredSavedTrades.findIndex(t => t.id === pendingSelectId);
+    if (idx !== -1) {
+      setSelectedIndex(idx);
+      setPendingSelectId(null);
+    }
+  }, [filteredSavedTrades, pendingSelectId]);
+
+  // Start adding a new trade (similar to handleStartEditTrade)
+  const handleStartAddTrade = () => {
+    setIsEditingTrade(false);
+    const defaultType = currentTrade?.setup_type || (savedTradeFilterSetup !== 'ALL' ? savedTradeFilterSetup : setupTags[0]?.id || 'BO');
+    const matchedTag = setupTags.find(t => t.id.toUpperCase() === defaultType.toUpperCase());
+    setNewTradeSetupType(matchedTag ? matchedTag.id : (setupTags[0]?.id || 'BO'));
+    setNewTradeDate(currentTrade?.setup_date || getLocalDateStr());
+    setNewTradeSymbol('');
+    setAddPreviewPrices([]);
+    setIsAddingTradeMode(true);
+  };
+
+  // Shift draft new trigger date by 1 trading bar
+  const handleShiftNewTriggerDate = (deltaDays) => {
+    const activePrices = (newTradeSymbol.trim() && addPreviewPrices.length > 0) ? addPreviewPrices : savedTradePrices;
+    if (!activePrices || activePrices.length === 0) return;
+    const curDate = newTradeDate || currentTrade?.setup_date;
+    let curIdx = activePrices.findIndex(p => (p.date || p.time) === curDate);
+    if (curIdx === -1) {
+      // Find closest bar on or before curDate
+      for (let i = activePrices.length - 1; i >= 0; i--) {
+        if ((activePrices[i].date || activePrices[i].time) <= curDate) {
+          curIdx = i;
+          break;
+        }
+      }
+      if (curIdx === -1) curIdx = activePrices.length - 1;
+    }
+    const nextIdx = Math.max(0, Math.min(activePrices.length - 1, curIdx + deltaDays));
+    if (nextIdx !== curIdx || (activePrices[nextIdx].date || activePrices[nextIdx].time) !== curDate) {
+      setNewTradeDate(activePrices[nextIdx].date || activePrices[nextIdx].time);
+    }
+  };
+
+  // Load preview prices when typing a new symbol in Add Mode
+  useEffect(() => {
+    if (!isAddingTradeMode) return;
+    const sym = newTradeSymbol.trim().toUpperCase();
+    if (!sym) {
+      setAddPreviewPrices([]);
+      setLoadingAddPreviewPrices(false);
+      return;
+    }
+    let isCancelled = false;
+    const timer = setTimeout(() => {
+      setLoadingAddPreviewPrices(true);
+      fetchStockPrices(sym).then(prices => {
+        if (!isCancelled) {
+          setAddPreviewPrices(prices);
+          setLoadingAddPreviewPrices(false);
+        }
+      });
+    }, 220);
+    return () => {
+      isCancelled = true;
+      clearTimeout(timer);
+    };
+  }, [isAddingTradeMode, newTradeSymbol, fetchStockPrices]);
+
+  // Add new trade to Model Book
+  const handleAddModelBookTrade = async (e) => {
+    if (e) e.preventDefault();
+    const sym = newTradeSymbol.trim().toUpperCase();
+    const date = (newTradeDate || '').trim();
+    const sType = (newTradeSetupType || setupTags[0]?.id || 'BO').trim();
+    if (!sym || !date) return;
+
+    const tagDef = setupTags.find(t => t.id.toUpperCase() === sType.toUpperCase()) || SETUP_TAG_META[sType] || { id: sType, name: sType, label: sType };
+    const setupName = tagDef.name || tagDef.label || sType;
+
+    setIsAddingTrade(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/model-book/saved`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          symbol: sym,
+          setup_date: date,
+          setup_type: tagDef.id || sType,
+          setup_name: setupName,
+          tags: [tagDef.id || sType]
+        })
+      });
+      if (res.ok) {
+        const saved = await res.json();
+        setSavedTrades(prev => [saved, ...prev.filter(t => t.id !== saved.id)]);
+        setNewTradeSymbol('');
+        setIsAddingTradeMode(false);
+        if (savedTradeFilterSetup !== 'ALL' && savedTradeFilterSetup.toUpperCase() !== (saved.setup_type || sType).toUpperCase()) {
+          setSavedTradeFilterSetup('ALL');
+        }
+        if (savedTradeSearch) {
+          setSavedTradeSearch('');
+        }
+        setPendingSelectId(saved.id);
+      }
+    } catch (err) {
+      console.error('Error adding trade to model book:', err);
+    } finally {
+      setIsAddingTrade(false);
+    }
+  };
+
   // Sync updated drawings to saved trades in state (e.g. for JSON export)
   const handleDrawingsChange = useCallback((newDrawings) => {
     if (!currentTrade?.symbol) return;
@@ -207,9 +331,10 @@ export default function ModelBookTab({
     setSavedTrades(prev => prev.map(t => (t.symbol && t.symbol.toUpperCase() === sym ? { ...t, drawings: newDrawings } : t)));
   }, [currentTrade?.symbol]);
 
-  // Reset edit mode when switching trade selection
+  // Reset edit/add mode when switching trade selection
   useEffect(() => {
     setIsEditingTrade(false);
+    setIsAddingTradeMode(false);
   }, [currentTrade?.id]);
 
   // Load prices when selected trade changes
@@ -292,6 +417,7 @@ export default function ModelBookTab({
   // Start editing setup type and trigger date
   const handleStartEditTrade = () => {
     if (!currentTrade) return;
+    setIsAddingTradeMode(false);
     const currentTypeUpper = (currentTrade.setup_type || '').toUpperCase();
     const matchedTag = setupTags.find(t => t.id.toUpperCase() === currentTypeUpper);
     setEditSetupType(matchedTag ? matchedTag.id : (currentTrade.setup_type || setupTags[0]?.id || ''));
@@ -394,16 +520,39 @@ export default function ModelBookTab({
       >
         {/* Main Column: Stock Info Card + Full Height Candlestick Chart + Study Notes */}
         <div className="browse-main-col" style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'var(--bg-primary)', gap: 0 }}>
-          {currentTrade ? (
+          {(currentTrade || isAddingTradeMode) ? (
             <>
               <StockView
                 ref={chartRef}
-                stock={currentTrade}
-                prices={savedTradePrices}
-                loadingPrices={loadingSavedPrices}
-                setupName={currentTrade.setup_name || currentTrade.setup_type}
-                asOfDate={isEditingTrade ? (editTriggerDate || currentTrade.setup_date) : currentTrade.setup_date}
-                marketRegime={currentTrade.market_regime}
+                stock={
+                  isAddingTradeMode && newTradeSymbol.trim() && addPreviewPrices.length > 0
+                    ? { symbol: newTradeSymbol.trim().toUpperCase(), setup_date: newTradeDate, setup_type: newTradeSetupType }
+                    : (currentTrade || { symbol: newTradeSymbol.trim().toUpperCase() || 'SPY', setup_date: newTradeDate, setup_type: newTradeSetupType })
+                }
+                prices={
+                  isAddingTradeMode && newTradeSymbol.trim() && addPreviewPrices.length > 0
+                    ? addPreviewPrices
+                    : savedTradePrices
+                }
+                loadingPrices={
+                  isAddingTradeMode && newTradeSymbol.trim()
+                    ? loadingAddPreviewPrices
+                    : loadingSavedPrices
+                }
+                setupName={
+                  isAddingTradeMode
+                    ? (setupTags.find(t => t.id.toUpperCase() === (newTradeSetupType || '').toUpperCase())?.name || newTradeSetupType)
+                    : (currentTrade?.setup_name || currentTrade?.setup_type)
+                }
+                asOfDate={
+                  isAddingTradeMode
+                    ? (newTradeDate || currentTrade?.setup_date)
+                    : isEditingTrade
+                    ? (editTriggerDate || currentTrade?.setup_date)
+                    : currentTrade?.setup_date
+                }
+                asOfPositionRatio={2 / 3}
+                marketRegime={currentTrade?.market_regime}
                 showEarningsBadge={false}
                 onDrawingsChange={handleDrawingsChange}
                 watchlistSymbols={activeWatchlistSymbols}
@@ -421,7 +570,169 @@ export default function ModelBookTab({
                 }}
                 headerExtra={
                   <>
-                    {isEditingTrade ? (
+                    {isAddingTradeMode ? (
+                      <>
+                        <input
+                          type="text"
+                          placeholder="SYMBOL"
+                          value={newTradeSymbol}
+                          onChange={e => setNewTradeSymbol(e.target.value.toUpperCase())}
+                          onKeyDown={e => {
+                            if (e.key === 'Enter' && newTradeSymbol.trim() && newTradeDate) {
+                              handleAddModelBookTrade(e);
+                            } else if (e.key === 'Escape') {
+                              setIsAddingTradeMode(false);
+                            }
+                          }}
+                          disabled={isAddingTrade}
+                          autoFocus
+                          title="Enter stock symbol (e.g. NVDA)"
+                          style={{
+                            width: '78px',
+                            padding: '4px 8px',
+                            borderRadius: '6px',
+                            border: '1px solid rgba(16, 185, 129, 0.5)',
+                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                            color: '#ffffff',
+                            fontSize: '11.5px',
+                            fontWeight: '800',
+                            outline: 'none',
+                            height: '28px',
+                            boxSizing: 'border-box'
+                          }}
+                        />
+
+                        <select
+                          value={newTradeSetupType}
+                          onChange={e => setNewTradeSetupType(e.target.value)}
+                          disabled={isAddingTrade}
+                          title="Select setup tag"
+                          style={{
+                            padding: '4px 8px',
+                            borderRadius: '6px',
+                            border: '1px solid rgba(56, 189, 248, 0.4)',
+                            backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                            color: '#38bdf8',
+                            fontSize: '11.5px',
+                            fontWeight: '700',
+                            cursor: 'pointer',
+                            outline: 'none',
+                            height: '28px'
+                          }}
+                        >
+                          {setupTags.map(tag => (
+                            <option key={tag.id} value={tag.id} style={{ backgroundColor: '#181b22', color: 'var(--text-primary)' }}>
+                              {tag.icon ? `${tag.icon} ` : ''}{tag.name || tag.label || tag.id}
+                            </option>
+                          ))}
+                        </select>
+
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                            padding: '2px 8px',
+                            borderRadius: '6px',
+                            border: '1px solid var(--border-color)',
+                            height: '28px',
+                            boxSizing: 'border-box'
+                          }}
+                          title="Adjust trigger date: click calendar to pick a date, or use ◀ / ▶ to shift 1 trading bar"
+                        >
+                          <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600' }}>
+                            Trigger:
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleShiftNewTriggerDate(-1)}
+                            disabled={isAddingTrade}
+                            title="Shift trigger date 1 bar earlier (◀)"
+                            style={{
+                              background: 'rgba(255,255,255,0.06)',
+                              border: '1px solid var(--border-color)',
+                              borderRadius: '3px',
+                              color: 'var(--text-primary)',
+                              cursor: 'pointer',
+                              padding: '1px 5px',
+                              fontSize: '10px'
+                            }}
+                          >
+                            ◀
+                          </button>
+                          <input
+                            type="date"
+                            value={newTradeDate}
+                            onChange={e => setNewTradeDate(e.target.value)}
+                            disabled={isAddingTrade}
+                            style={{
+                              backgroundColor: 'transparent',
+                              border: 'none',
+                              color: '#38bdf8',
+                              fontSize: '11.5px',
+                              fontWeight: '700',
+                              cursor: 'pointer',
+                              outline: 'none',
+                              padding: '0 2px'
+                            }}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleShiftNewTriggerDate(1)}
+                            disabled={isAddingTrade}
+                            title="Shift trigger date 1 bar later (▶)"
+                            style={{
+                              background: 'rgba(255,255,255,0.06)',
+                              border: '1px solid var(--border-color)',
+                              borderRadius: '3px',
+                              color: 'var(--text-primary)',
+                              cursor: 'pointer',
+                              padding: '1px 5px',
+                              fontSize: '10px'
+                            }}
+                          >
+                            ▶
+                          </button>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleAddModelBookTrade}
+                          disabled={isAddingTrade || !newTradeSymbol.trim() || !newTradeDate}
+                          className="btn btn-primary btn-sm"
+                          title="Add setup to Model Book"
+                          style={{
+                            padding: '3px 10px',
+                            fontSize: '11.5px',
+                            fontWeight: 700,
+                            height: '28px',
+                            background: 'rgba(16, 185, 129, 0.25)',
+                            color: '#34d399',
+                            border: '1px solid rgba(16, 185, 129, 0.5)',
+                            opacity: isAddingTrade || !newTradeSymbol.trim() || !newTradeDate ? 0.5 : 1,
+                            cursor: isAddingTrade || !newTradeSymbol.trim() || !newTradeDate ? 'not-allowed' : 'pointer'
+                          }}
+                        >
+                          {isAddingTrade ? 'Saving...' : '✓ Save'}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setIsAddingTradeMode(false)}
+                          disabled={isAddingTrade}
+                          className="btn btn-secondary btn-sm"
+                          title="Cancel adding"
+                          style={{
+                            padding: '3px 8px',
+                            fontSize: '11px',
+                            height: '28px'
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      </>
+                    ) : isEditingTrade ? (
                       <>
                         <select
                           value={editSetupType}
@@ -552,15 +863,26 @@ export default function ModelBookTab({
                         </button>
                       </>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={handleStartEditTrade}
-                        className="btn btn-secondary btn-sm"
-                        title="Edit setup type and trigger date"
-                        style={{ padding: '3px 8px', fontSize: '11px', height: '28px' }}
-                      >
-                        ✏️ Edit
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={handleStartAddTrade}
+                          className="btn btn-secondary btn-sm"
+                          title="Add new stock symbol, setup type, and trigger date to Model Book"
+                          style={{ padding: '3px 8px', fontSize: '11px', height: '28px' }}
+                        >
+                          ➕ Add
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleStartEditTrade}
+                          className="btn btn-secondary btn-sm"
+                          title="Edit setup type and trigger date"
+                          style={{ padding: '3px 8px', fontSize: '11px', height: '28px' }}
+                        >
+                          ✏️ Edit
+                        </button>
+                      </>
                     )}
                   </>
                 }
@@ -571,6 +893,14 @@ export default function ModelBookTab({
             <div className="glass-card" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', gap: '10px' }}>
               <span style={{ fontSize: '40px' }}>📖</span>
               <p style={{ fontSize: '14px' }}>No saved textbook setups found. Use <strong>Setup Study</strong> or <strong>Stock Screen</strong> to curate winning trades.</p>
+              <button
+                type="button"
+                onClick={handleStartAddTrade}
+                className="btn btn-primary btn-sm"
+                style={{ padding: '6px 14px', fontSize: '12px', fontWeight: 700 }}
+              >
+                ➕ Add to Model Book
+              </button>
             </div>
           )}
         </div>

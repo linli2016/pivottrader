@@ -1566,6 +1566,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
   data,
   height = 280,
   asOfDate = null,
+  asOfPositionRatio = null, // Optional ratio (e.g. 2/3) to position the asOfDate bar across chart width
   symbol = null,
   setupName = null,
   companyName = null,
@@ -1618,6 +1619,8 @@ const CandlestickChart = forwardRef(function CandlestickChart({
   const tradePriceLinesRef = useRef([]);
   const lastCancelTimestampRef = useRef(0);
   const asOfIdxRef = useRef(-1);
+  const asOfPositionRatioRef = useRef(asOfPositionRatio);
+  asOfPositionRatioRef.current = asOfPositionRatio;
   const isUserPannedRef = useRef(false);
   const userPanCheckTimeoutRef = useRef(null);
   const prevSymbolRef = useRef(null);
@@ -3187,6 +3190,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       renderLegend(defaultBar, defaultPrevBar, symbol);
 
       const RIGHT_MARGIN_BARS = isMonthly ? 4 : (isWeekly ? 8 : 18);
+      const POST_AS_OF_BARS = isMonthly ? 6 : (isWeekly ? 12 : 40);
 
       chartRef.current.timeScale().applyOptions({
         rightOffset: RIGHT_MARGIN_BARS,
@@ -3200,9 +3204,15 @@ const CandlestickChart = forwardRef(function CandlestickChart({
 
           let toIndex = chartData.length - 1 + RIGHT_MARGIN_BARS;
           if (asOfIdx !== -1) {
-            // Place trigger / as-of date bar at ~2/3 of the chart width so both prior setup and subsequent follow-through are visible
-            const postAsOfBars = Math.round(visibleBars / 3);
-            toIndex = asOfIdx + postAsOfBars;
+            if (typeof asOfPositionRatio === 'number' && asOfPositionRatio > 0 && asOfPositionRatio < 1) {
+              const postAsOfBars = Math.round(visibleBars * (1 - asOfPositionRatio));
+              toIndex = asOfIdx + postAsOfBars;
+            } else {
+              const targetTo = asOfIdx + POST_AS_OF_BARS;
+              if (targetTo < toIndex) {
+                toIndex = targetTo;
+              }
+            }
           }
 
           const fromIndex = toIndex - visibleBars;
@@ -3225,7 +3235,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
     } else {
       renderLegend(null, null, symbol);
     }
-  }, [chartData, height, asOfDate, symbol, setupName, chartTimeframe, tradeExecutions]);
+  }, [chartData, height, asOfDate, asOfPositionRatio, symbol, setupName, chartTimeframe, tradeExecutions]);
 
   // Handle immediate toggle of Smart Volume (Pocket Pivot, VDU & 5-color volume)
   useEffect(() => {
@@ -3387,8 +3397,17 @@ const CandlestickChart = forwardRef(function CandlestickChart({
             const visibleBars = getResponsiveVisibleBars(newWidth, chartTimeframeRef.current, currentData.length);
 
             if (!isUserPannedRef.current && asOf !== -1) {
-              const postAsOfBars = Math.round(visibleBars / 3);
-              const toIndex = asOf + postAsOfBars;
+              const ratio = asOfPositionRatioRef.current;
+              let toIndex;
+              if (typeof ratio === 'number' && ratio > 0 && ratio < 1) {
+                const postAsOfBars = Math.round(visibleBars * (1 - ratio));
+                toIndex = asOf + postAsOfBars;
+              } else {
+                const postAsOfBars = chartTimeframeRef.current === 'monthly' ? 6 : (chartTimeframeRef.current === 'weekly' ? 12 : 40);
+                const rightBars = chartTimeframeRef.current === 'monthly' ? 4 : (chartTimeframeRef.current === 'weekly' ? 8 : 18);
+                const targetTo = asOf + postAsOfBars;
+                toIndex = Math.min(currentData.length - 1 + rightBars, targetTo);
+              }
               const fromIndex = toIndex - visibleBars;
               chartRef.current.timeScale().setVisibleLogicalRange({
                 from: fromIndex,

@@ -21,7 +21,7 @@ export default function StockListRow({
   isChecked = false,
   onToggleSelect = () => {},
   onSelect = () => {},
-  columns = ['symbol', 'today_pct', 'rs_rank', 'rs_line', 'actions'],
+  columns = ['symbol', 'today_pct', 'rs_rank', 'actions'],
   renderCell = null,
   renderRowActions = null,
   onRemove = null,
@@ -42,10 +42,6 @@ export default function StockListRow({
   const chg = item.today_pct !== undefined ? item.today_pct : item.chg_pct;
   const isPositive = chg !== null && chg !== undefined ? chg >= 0 : false;
   const rsVal = item.rs_rank;
-
-  const normRsRaw = item.normalized_rs !== null && item.normalized_rs !== undefined ? Number(item.normalized_rs) : null;
-  const normRs = normRsRaw !== null ? (Math.abs(normRsRaw) < 0.0001 ? 0 : normRsRaw) : null;
-  const rsColor = normRs === null ? 'var(--text-muted, #94a3b8)' : normRs > 0 ? '#34d399' : normRs < 0 ? '#fb7185' : 'var(--text-secondary, #cbd5e1)';
 
   const hasRsBlueDot = item.is_rs_blue_dot || (item.setups && item.setups.includes('RS Blue Dot'));
   const [showTagTooltip, setShowTagTooltip] = React.useState(false);
@@ -312,28 +308,11 @@ export default function StockListRow({
               fontWeight: 800,
               color: rsVal >= 70 ? '#34d399' : rsVal <= 30 ? '#fb7185' : 'var(--text-secondary, #cbd5e1)',
             };
-            cellContent = rsVal !== null && rsVal !== undefined ? rsVal : '—';
-            break;
-
-          case 'rs_line':
-            cellStyle = {
-              textAlign: 'right',
-              padding: '6px 6px',
-              fontFamily: 'var(--font-mono, monospace)',
-              fontWeight: 700,
-              color: rsColor,
-            };
             cellContent = (
-              <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', gap: '3px' }}>
-                <span>
-                  {normRs !== null
-                    ? `${normRs > 0 ? '+' : ''}${normRs.toFixed(2)}`
-                    : item.rs_line !== null && item.rs_line !== undefined
-                    ? Number(item.rs_line).toFixed(2)
-                    : '—'}
-                </span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}>
+                <span>{rsVal !== null && rsVal !== undefined ? rsVal : '—'}</span>
                 {hasRsBlueDot && (
-                  <span title="RS Blue Dot (RS line at 52-week high)" style={{ fontSize: '10px' }}>
+                  <span title="RS Blue Dot (RS line at 52-week high ahead of price)" style={{ fontSize: '10px', lineHeight: 1 }}>
                     🔵
                   </span>
                 )}

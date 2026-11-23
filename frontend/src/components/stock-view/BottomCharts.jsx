@@ -10,6 +10,7 @@ export default function BottomCharts({
   symbol,
   companyName,
   asOfDate = null,
+  asOfPositionRatio = null,
   isResizing = false,
   style = {},
   className = '',
@@ -42,6 +43,7 @@ export default function BottomCharts({
           symbol={symbol}
           companyName={companyName}
           asOfDate={asOfDate}
+          asOfPositionRatio={asOfPositionRatio}
           height="100%"
         />
       </div>
@@ -60,6 +62,7 @@ export default function BottomCharts({
           symbol={symbol}
           companyName={companyName}
           asOfDate={asOfDate}
+          asOfPositionRatio={asOfPositionRatio}
           height="100%"
         />
       </div>

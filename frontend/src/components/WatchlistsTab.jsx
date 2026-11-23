@@ -884,18 +884,6 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
         return copy.sort((a, b) => (a.symbol || '').localeCompare(b.symbol || ''));
       case 'symbol_desc':
         return copy.sort((a, b) => (b.symbol || '').localeCompare(a.symbol || ''));
-      case 'rs_line':
-        return copy.sort((a, b) => {
-          const valB = b.normalized_rs !== undefined && b.normalized_rs !== null ? b.normalized_rs : b.rs_line;
-          const valA = a.normalized_rs !== undefined && a.normalized_rs !== null ? a.normalized_rs : a.rs_line;
-          return (valB ?? -999999) - (valA ?? -999999);
-        });
-      case 'rs_line_asc':
-        return copy.sort((a, b) => {
-          const valB = b.normalized_rs !== undefined && b.normalized_rs !== null ? b.normalized_rs : b.rs_line;
-          const valA = a.normalized_rs !== undefined && a.normalized_rs !== null ? a.normalized_rs : a.rs_line;
-          return (valA ?? 999999) - (valB ?? 999999);
-        });
       case 'rs_rank':
         return copy.sort((a, b) => (b.rs_rank ?? -999) - (a.rs_rank ?? -999));
       case 'rs_rank_asc':
@@ -1732,7 +1720,7 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
               items={displayedItems}
               selectedStock={selectedStock}
               onSelectStock={selectStock}
-              columns={['flag', 'symbol', 'today_pct', 'rs_rank', 'ext_atr_50', 'rs_line', 'actions']}
+              columns={['flag', 'symbol', 'today_pct', 'rs_rank', 'ext_atr_50', 'actions']}
               sortBy={sortBy}
               onSortChange={setSortBy}
               defaultSortBy="flag_asc"

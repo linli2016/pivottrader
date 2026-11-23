@@ -1332,6 +1332,7 @@ export default function StudyLabTab({
             loadingPrices={loadingPrices}
             setupName={currentSetupDisplayName}
             asOfDate={currentCandidate?.setup_date || currentCandidate?.date || null}
+            asOfPositionRatio={2 / 3}
             marketRegime={currentCandidate?.market_regime}
             showEarningsBadge={false}
             defaultShowSpyChart={true}

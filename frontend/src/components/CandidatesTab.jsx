@@ -407,9 +407,9 @@ export default function CandidatesTab({
       return ['symbol', 'eps_growth', 'sales_growth', 'rs_rank', 'ext_atr_50'];
     }
     if (isProjRvolActive) {
-      return ['symbol', 'proj_rvol', 'rs_rank', 'ext_atr_50', 'rs_line'];
+      return ['symbol', 'proj_rvol', 'rs_rank', 'ext_atr_50'];
     }
-    return ['symbol', 'rs_rank', 'ext_atr_50', 'rs_line'];
+    return ['symbol', 'rs_rank', 'ext_atr_50'];
   }, [isFundamentalGrowthActive, isProjRvolActive]);
 
   const baseCandidates = React.useMemo(() => {
@@ -465,18 +465,6 @@ export default function CandidatesTab({
         return copy.sort((a, b) => (a.symbol || '').localeCompare(b.symbol || ''));
       case 'symbol_desc':
         return copy.sort((a, b) => (b.symbol || '').localeCompare(a.symbol || ''));
-      case 'rs_line':
-        return copy.sort((a, b) => {
-          const valB = b.normalized_rs !== undefined && b.normalized_rs !== null ? b.normalized_rs : b.rs_line;
-          const valA = a.normalized_rs !== undefined && a.normalized_rs !== null ? a.normalized_rs : a.rs_line;
-          return (valB ?? -999999) - (valA ?? -999999);
-        });
-      case 'rs_line_asc':
-        return copy.sort((a, b) => {
-          const valB = b.normalized_rs !== undefined && b.normalized_rs !== null ? b.normalized_rs : b.rs_line;
-          const valA = a.normalized_rs !== undefined && a.normalized_rs !== null ? a.normalized_rs : a.rs_line;
-          return (valA ?? 999999) - (valB ?? 999999);
-        });
       case 'rs_rank':
         return copy.sort((a, b) => (b.rs_rank ?? -999) - (a.rs_rank ?? -999));
       case 'rs_rank_asc':
@@ -1804,7 +1792,18 @@ export default function CandidatesTab({
               prices={browsePrices}
               loadingPrices={loadingBrowsePrices}
               setupName={activeSetupName}
-              asOfDate={currentCandidate?.screen_date || (selectedDate !== 'latest' ? selectedDate : null)}
+              asOfDate={(() => {
+                const candidateAsOf = currentCandidate?.screen_date || (selectedDate !== 'latest' ? selectedDate : null);
+                const lastPriceDate = browsePrices && browsePrices.length > 0 ? browsePrices[browsePrices.length - 1]?.time : null;
+                if (
+                  !candidateAsOf ||
+                  candidateAsOf === latestDbDate ||
+                  (lastPriceDate && candidateAsOf >= lastPriceDate)
+                ) {
+                  return null;
+                }
+                return candidateAsOf;
+              })()}
               targetWatchlistSymbols={activeWatchlistSymbols}
               targetWatchlistFlags={watchlistFlags}
               onToggleWatchlist={handleToggleWatchlist}

@@ -11,6 +11,7 @@ const StockChartPane = forwardRef(function StockChartPane({
   stockPrices = [],
   loadingPrices = false,
   asOfDate = null,
+  asOfPositionRatio = null,
   setupName = null,
   marketRegime = null,
   // Watchlist props
@@ -85,6 +86,7 @@ const StockChartPane = forwardRef(function StockChartPane({
         symbol={symbol}
         companyName={companyName}
         asOfDate={asOfDate}
+        asOfPositionRatio={asOfPositionRatio}
         setupName={setupName}
         showMultiCharts={showMultiCharts}
         multiChartTopPct={multiChartTopPct}

@@ -5,12 +5,11 @@ const COLUMN_DEFAULTS = {
   flag: { label: '⚑', align: 'center', sortable: true, sortAsc: 'flag_asc', sortDesc: 'flag_desc', width: '32px', tooltip: 'Flag color & added time. Click to sort by flag priority and added time.' },
   symbol: { label: 'Symbol', align: 'left', sortable: true, sortAsc: 'symbol', sortDesc: 'symbol_desc' },
   today_pct: { label: 'Today', align: 'right', sortable: true, sortAsc: 'chg_pct_asc', sortDesc: 'chg_pct_desc' },
-  rs_rank: { label: 'RS', align: 'center', sortable: true, sortAsc: 'rs_rank_asc', sortDesc: 'rs_rank', tooltip: 'IBD Relative Strength Rank (1–99). Click to sort.' },
+  rs_rank: { label: 'RS', align: 'center', sortable: true, sortAsc: 'rs_rank_asc', sortDesc: 'rs_rank', tooltip: 'IBD Relative Strength Rank (1–99) & RS Blue Dot (52W RS high ahead of price). Click to sort.' },
   proj_rvol: { label: 'RVOL', align: 'right', sortable: true, sortAsc: 'proj_rvol_asc', sortDesc: 'proj_rvol', tooltip: 'Projected end-of-day Relative Volume (U-shaped intraday curve). Click to sort.' },
   eps_growth: { label: 'EPS%', align: 'right', sortable: true, sortAsc: 'eps_growth_asc', sortDesc: 'eps_growth', tooltip: 'Latest Quarter Diluted EPS YoY Growth % (Zanger Rule >= 40%). Click to sort.' },
   sales_growth: { label: 'Sales%', align: 'right', sortable: true, sortAsc: 'sales_growth_asc', sortDesc: 'sales_growth', tooltip: 'Latest Quarter Revenue/Sales YoY Growth % (Zanger Rule >= 40%). Click to sort.' },
   ext_atr_50: { label: '50-ATR', align: 'center', sortable: true, sortAsc: 'ext_atr_50_asc', sortDesc: 'ext_atr_50_desc', tooltip: 'Extension from 50 SMA in multiples of 20-day ATR (Jeff Sun Guardrail <= 4x). Click to sort.' },
-  rs_line: { label: 'RS Line', align: 'right', sortable: true, sortAsc: 'rs_line_asc', sortDesc: 'rs_line', tooltip: 'Normalized Relative Strength Line vs SPY [-1.00 to +1.00]. Click to sort.' },
   date: { label: 'Date', align: 'right', sortable: true, sortAsc: 'date_asc', sortDesc: 'date_desc' },
   price: { label: 'Price', align: 'right', sortable: true, sortAsc: 'price_asc', sortDesc: 'price_desc' },
   regime: { label: 'Regime', align: 'center', sortable: false },
@@ -20,7 +19,7 @@ const COLUMN_DEFAULTS = {
 
 export default function StockListTable({
   items = [],
-  columns = ['symbol', 'today_pct', 'rs_rank', 'rs_line', 'actions'],
+  columns = ['symbol', 'today_pct', 'rs_rank', 'actions'],
   sortBy = 'symbol',
   onSortChange = () => {},
   isSelectMode = false,

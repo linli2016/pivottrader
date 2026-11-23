@@ -2072,15 +2072,10 @@ export default function LeaderboardTab({
                               color: stock.rs_rank >= 95 ? '#f59e0b' : stock.rs_rank >= 90 ? '#10b981' : '#38bdf8',
                               border: `1px solid ${stock.rs_rank >= 95 ? 'rgba(245, 158, 11, 0.4)' : stock.rs_rank >= 90 ? 'rgba(16, 185, 129, 0.4)' : 'rgba(56, 189, 248, 0.3)'}`
                             }}
-                            title={stock.rs_line != null ? `IBD RS Rank: ${stock.rs_rank} · RS Line vs SPY: ${stock.rs_line}` : `IBD Relative Strength: ${stock.rs_rank}`}
+                            title={`IBD Relative Strength Rank: ${stock.rs_rank}`}
                           >
                             {stock.rs_rank}
                           </span>
-                          {stock.rs_line != null && (
-                            <div style={{ fontSize: '8.5px', color: '#38bdf8', fontFamily: 'var(--font-mono)', marginTop: '1px' }} title={`RS Line vs SPY: ${stock.rs_line}`}>
-                              {stock.rs_line.toFixed(1)}
-                            </div>
-                          )}
                         </td>
                       </tr>
                     );

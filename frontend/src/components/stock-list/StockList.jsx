@@ -22,7 +22,7 @@ export default function StockList({
   selectedSymbol = null,
   isItemSelected = null,
   onSelectStock = () => {},
-  columns = ['symbol', 'today_pct', 'rs_rank', 'rs_line', 'actions'],
+  columns = ['symbol', 'today_pct', 'rs_rank', 'actions'],
 
   // Sorting (controlled or uncontrolled)
   sortBy: controlledSortBy = null,
@@ -214,18 +214,6 @@ export default function StockList({
         return copy.sort((a, b) => (Number(b.ext_atr_50) || -999) - (Number(a.ext_atr_50) || -999));
       case 'ext_atr_50_asc':
         return copy.sort((a, b) => (Number(a.ext_atr_50) || 999) - (Number(b.ext_atr_50) || 999));
-      case 'rs_line':
-        return copy.sort((a, b) => {
-          const valB = b.normalized_rs !== undefined && b.normalized_rs !== null ? b.normalized_rs : b.rs_line;
-          const valA = a.normalized_rs !== undefined && a.normalized_rs !== null ? a.normalized_rs : a.rs_line;
-          return (valB ?? -999999) - (valA ?? -999999);
-        });
-      case 'rs_line_asc':
-        return copy.sort((a, b) => {
-          const valB = b.normalized_rs !== undefined && b.normalized_rs !== null ? b.normalized_rs : b.rs_line;
-          const valA = a.normalized_rs !== undefined && a.normalized_rs !== null ? a.normalized_rs : a.rs_line;
-          return (valA ?? 999999) - (valB ?? 999999);
-        });
       case 'date':
       case 'date_asc':
         return copy.sort((a, b) => {

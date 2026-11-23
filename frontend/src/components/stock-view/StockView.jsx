@@ -30,6 +30,7 @@ const StockView = forwardRef(function StockView({
   isWatchlistSaved: propIsWatchlistSaved = null,
   // Setup & regime props
   asOfDate = null,
+  asOfPositionRatio = null,
   setupName = null,
   marketRegime = null,
   // Optional extra header elements (non-counter)
@@ -391,6 +392,7 @@ const StockView = forwardRef(function StockView({
         stockPrices={prices}
         loadingPrices={loadingPrices}
         asOfDate={asOfDate}
+        asOfPositionRatio={asOfPositionRatio}
         setupName={setupName}
         marketRegime={marketRegime}
         onToggleWatchlist={handleToggleWatchlistAction}

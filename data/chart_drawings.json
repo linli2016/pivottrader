@@ -339,188 +339,6 @@
       "width": 1
     }
   ],
-  "AMD": [
-    {
-      "id": "line_1795058395902_2uze6",
-      "type": "line",
-      "p1": {
-        "logical": 923,
-        "price": 7.875648471718996,
-        "time": "2016-08-19",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 997,
-        "price": 7.2663654220456655,
-        "time": "2016-12-05",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795058661899_i06g1",
-      "type": "line",
-      "p1": {
-        "logical": 1381,
-        "price": 17.270716276083995,
-        "time": "2018-06-15",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 1418,
-        "price": 16.795473825866928,
-        "time": "2018-08-08",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287577423_gumch",
-      "type": "line",
-      "p1": {
-        "logical": 838,
-        "price": 3.817473770012678,
-        "time": "2016-04-22",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 864,
-        "price": 3.723715539165188,
-        "time": "2016-05-31",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287588990_47aqj",
-      "type": "line",
-      "p1": {
-        "logical": 864,
-        "price": 4.726057192936564,
-        "time": "2016-05-31",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 882,
-        "price": 4.386833301799553,
-        "time": "2016-06-24",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287600473_kp5px",
-      "type": "line",
-      "p1": {
-        "logical": 879,
-        "price": 5.485225752274742,
-        "time": "2016-06-21",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 907,
-        "price": 5.033501279636167,
-        "time": "2016-08-01",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287747271_epd8c",
-      "type": "line",
-      "p1": {
-        "logical": 1049,
-        "price": 15.482985843224329,
-        "time": "2017-02-23",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 1458,
-        "price": 12.846950092167381,
-        "time": "2018-10-08",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287772170_bg379",
-      "type": "line",
-      "p1": {
-        "logical": 1409,
-        "price": 20.12954044413736,
-        "time": "2018-07-30",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 1442,
-        "price": 20.169366048101335,
-        "time": "2018-09-14",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287890602_dyz6g",
-      "type": "line",
-      "p1": {
-        "logical": 1579,
-        "price": 29.73255915980801,
-        "time": "2019-04-03",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 1633,
-        "price": 27.359539885873907,
-        "time": "2019-06-20",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287944751_escmt",
-      "type": "line",
-      "p1": {
-        "logical": 1625,
-        "price": 34.275413052935896,
-        "time": "2019-06-10",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 1753,
-        "price": 34.60106408519874,
-        "time": "2019-12-10",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795287952584_6hk2y",
-      "type": "line",
-      "p1": {
-        "logical": 1739,
-        "price": 41.60271655499714,
-        "time": "2019-11-19",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 1764,
-        "price": 38.57666487822524,
-        "time": "2019-12-26",
-        "offsetFromBar": 0
-      },
-      "color": "#ffffff",
-      "width": 1
-    }
-  ],
   "ROKU": [
     {
       "id": "line_1795058702817_1ut43",
@@ -859,6 +677,24 @@
         "logical": 421,
         "price": 23.777558022717212,
         "time": "2017-07-25",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795315633986_6236c",
+      "type": "line",
+      "p1": {
+        "logical": 423,
+        "price": 27.414632532576046,
+        "time": "2017-07-27",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 461,
+        "price": 25.824814502590446,
+        "time": "2017-09-20",
         "offsetFromBar": 0
       },
       "color": "#ffffff",
@@ -1371,6 +1207,64 @@
         "logical": 934,
         "price": 57.005693192760035,
         "time": "2020-07-08",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "AXON": [
+    {
+      "id": "line_1795315179074_pr2uu",
+      "type": "line",
+      "p1": {
+        "logical": 910,
+        "price": 29.982462006266303,
+        "time": "2016-08-04",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1366,
+        "price": 27.211256016181746,
+        "time": "2018-05-29",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795315239170_hhi2x",
+      "type": "line",
+      "p1": {
+        "logical": 1311,
+        "price": 40.30469949424391,
+        "time": "2018-03-09",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1337,
+        "price": 38.672079031344964,
+        "time": "2018-04-17",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "AMD": [
+    {
+      "id": "line_1795372690847_7a6c1",
+      "type": "line",
+      "p1": {
+        "logical": 880,
+        "price": 5.481001538228207,
+        "time": "2016-06-22",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 903,
+        "price": 5.075510188618075,
+        "time": "2016-07-26",
         "offsetFromBar": 0
       },
       "color": "#ffffff",

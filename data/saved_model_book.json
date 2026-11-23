@@ -1179,20 +1179,6 @@
     "updated_at": "2026-11-21T12:25:45.636575"
   },
   {
-    "id": "2baff097-edd0-4cdf-9703-c96eb47a8b7b",
-    "symbol": "FVRR",
-    "setup_date": "2020-06-30",
-    "setup_type": "Quallamaggie",
-    "setup_name": "Quallamaggie",
-    "market_regime": "BULLISH",
-    "notes": "Kullamaggi Model Book #4: FIVR / FVRR (Fiverr International Ltd.) — 5 star Power Play / HTF. Last visible bar 2021-03-09 (.30); cursor at 2021-03-12 (.88).",
-    "tags": [
-      "Quallamaggie"
-    ],
-    "saved_at": "2026-11-17T22:02:04.423710",
-    "updated_at": "2026-11-21T11:46:52.090201"
-  },
-  {
     "id": "3f3c4859-0409-47f5-af7b-c04f840c0d8e",
     "symbol": "CELH",
     "setup_date": "2020-06-23",
@@ -1317,6 +1303,20 @@
     ],
     "saved_at": "2026-11-17T22:02:04.624457",
     "updated_at": "2026-11-18T20:37:05.301542"
+  },
+  {
+    "id": "2baff097-edd0-4cdf-9703-c96eb47a8b7b",
+    "symbol": "FVRR",
+    "setup_date": "2020-06-15",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #4: FIVR / FVRR (Fiverr International Ltd.) — 5 star Power Play / HTF. Last visible bar 2021-03-09 (.30); cursor at 2021-03-12 (.88).",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:02:04.423710",
+    "updated_at": "2026-11-22T17:05:18.685927"
   },
   {
     "id": "6eaf7ffc-22c6-44e3-a502-c75f81f4f602",
@@ -1459,6 +1459,20 @@
     "updated_at": "2026-11-18T20:23:04.268509"
   },
   {
+    "id": "be265b29-1676-4b4d-a23f-ec15580f6fe8",
+    "symbol": "AXON",
+    "setup_date": "2018-02-28",
+    "setup_type": "Quallamaggie",
+    "setup_name": "Quallamaggie",
+    "market_regime": "BULLISH",
+    "notes": "Kullamaggi Model Book #39: TASR / AXON 2003-04 (Axon Enterprise, Inc.) — \"Violates the 21ema only twice. Once in a base with an opportunity to re-enter soon after, and a second time at the end of the move.\"",
+    "tags": [
+      "Quallamaggie"
+    ],
+    "saved_at": "2026-11-17T22:10:39.244266",
+    "updated_at": "2026-11-21T19:40:23.618215"
+  },
+  {
     "id": "7f20c92a-422c-4829-905e-6ef3ac6cdb83",
     "symbol": "XYZ",
     "setup_date": "2017-04-20",
@@ -1485,18 +1499,5 @@
     ],
     "saved_at": "2026-11-17T22:02:04.915941",
     "updated_at": "2026-11-21T12:00:58.584391"
-  },
-  {
-    "id": "be265b29-1676-4b4d-a23f-ec15580f6fe8",
-    "symbol": "AXON",
-    "setup_date": "2004-05-12",
-    "setup_type": "Quallamaggie",
-    "setup_name": "Quallamaggie",
-    "market_regime": null,
-    "notes": "Kullamaggi Model Book #39: TASR / AXON 2003-04 (Axon Enterprise, Inc.) — \"Violates the 21ema only twice. Once in a base with an opportunity to re-enter soon after, and a second time at the end of the move.\"",
-    "tags": [
-      "Quallamaggie"
-    ],
-    "saved_at": "2026-11-17T22:10:39.244266"
   }
 ]
