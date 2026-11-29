@@ -1011,6 +1011,349 @@
     "saved_at": "2026-10-17T14:30:16.309879"
   },
   {
+    "id": "aa1c45d3-9655-4565-b930-083a747bb401",
+    "symbol": "RIOT",
+    "setup_date": "2025-12-15",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #09 & #10 (12 & 15 Dec 2025) — RIOT 50-EMA & 9-EMA Pullback Short Setup: Noted RIOT rejecting from the 50 EMA on Dec 12 and highlighted the Dec 15 bounce into the declining 9 EMA (coinciding with prior swing lows) with a ~2% stop before it dropped 10%+ intraday.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:41.169577"
+  },
+  {
+    "id": "32a59ac3-e71d-41d3-a6f2-2a2da6202829",
+    "symbol": "COIN",
+    "setup_date": "2025-12-15",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #10 (15 Dec 2025) — COIN Green-Open Bounce Short (\"Short the Bounce\"): After Friday Dec 12 breakdown below 9/21 EMAs and prior base lows, COIN opened green on Monday Dec 15 trying to bounce toward declining 9/21 EMAs and printed a huge 1-minute red reversal candle after a green bar; shorted at ~$268 -> $246.80.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:41.116041"
+  },
+  {
+    "id": "252c6b3f-49ae-42d8-9a80-e0c5b24a7fb9",
+    "symbol": "WOLF",
+    "setup_date": "2025-12-12",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #09 (12 Dec 2025) — WOLF Opening Range High Trade: Bought WOLF on 2025-12-12 on opening range highs / 5-minute breakout candle (stopped out when market reversed intraday).",
+    "tags": [
+      "Martin Luk",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:40.929565"
+  },
+  {
+    "id": "6398d7d9-f402-4ae9-be44-84568ce0fa43",
+    "symbol": "CLSK",
+    "setup_date": "2025-12-12",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #07, #08 & #10 (3, 11 & 15 Dec 2025) — CLSK 50-EMA & AVWAP Rejection Short Setup: Repeatedly highlighted as his top crypto miner short setup — bouncing into the daily 50 EMA (~15 area) and rejecting off the swing-high AVWAP before dropping to $11.70 on Dec 15.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:41.077519"
+  },
+  {
+    "id": "d481a1fd-a0cc-4258-9e4d-cbd30fe3004b",
+    "symbol": "HOOD",
+    "setup_date": "2025-12-10",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #08 (11 Dec 2025) — HOOD All-Time-High AVWAP & Base High Pullback Buy: Bought on FOMC day (2025-12-10) on pullback to AVWAP from all-time high / base high & prior swing high; stopped out on the Dec 11 gap-down.",
+    "tags": [
+      "Martin Luk",
+      "PB"
+    ],
+    "saved_at": "2026-11-22T20:40:40.792897"
+  },
+  {
+    "id": "ceb2f744-bcdc-4e70-bb95-97cf92130366",
+    "symbol": "IREN",
+    "setup_date": "2025-12-09",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #08 (11 Dec 2025) — IREN Clean 50-EMA Rally Rejection Short Setup: Highlighted as \"so clean in hindsight\" — IREN rallied right into the declining 50 EMA ($48.91 on Dec 9) and got sharply rejected (falling to $35.48 by Dec 15).",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:41.028773"
+  },
+  {
+    "id": "3f7923d4-188c-4004-9d8a-e411148be21d",
+    "symbol": "SOFI",
+    "setup_date": "2025-12-03",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #07 (3 Dec 2025) — SOFI Tight Multi-EMA & AVWAP Flag Long: Bought live on stream on 2025-12-03 citing relative strength during market bounce, tight range above daily 9/21/50 EMAs and swing-high AVWAP, and clean reaction off 1h 21 EMA.",
+    "tags": [
+      "Martin Luk",
+      "PB",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:40.685151"
+  },
+  {
+    "id": "52afb51d-5085-4d2b-a4da-03b2f6f97554",
+    "symbol": "HOOD",
+    "setup_date": "2025-12-03",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #07 (3 Dec 2025) — HOOD Lesson of the Day (1h 150 EMA & Unfilled Gap Breakout): Highlighted as the big lesson of 3 Dec 2025 — pulled back to 1h 150 EMA and daily 9/21 EMAs with converging averages above swing-high AVWAP, held its 1-hour gap without filling, and broke out through ORH/5m bar high with a tight 1.5% stop ($126 -> $139.75).",
+    "tags": [
+      "Martin Luk",
+      "PB",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:40.741359"
+  },
+  {
+    "id": "04da42ff-c1b8-4d0b-9d7a-42e15454172f",
+    "symbol": "COIN",
+    "setup_date": "2025-12-03",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #07 (3 Dec 2025) — COIN Crypto Higher-Low Bounce Long: Bought live on stream on 2025-12-03 (~$268 -> $284) as crypto stocks printed a strong close and first higher low bounce from a small base targeting the daily 50 EMA.",
+    "tags": [
+      "Martin Luk",
+      "PB"
+    ],
+    "saved_at": "2026-11-22T20:40:40.630729"
+  },
+  {
+    "id": "ac0b7166-2870-410a-82e8-a32cd02b423e",
+    "symbol": "TSLA",
+    "setup_date": "2025-12-02",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #06 & #07 (2-3 Dec 2025) — TSLA Multi-Support Confluence Long: Re-entered on 2025-12-02 at ~$425 on first 5m close above 9 EMA / 5m & 15m candle high breakout after holding swing-high AVWAP, 1h 150 EMA, and daily 9/21 EMAs. Rode to $455+.",
+    "tags": [
+      "Martin Luk",
+      "PB",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:40.517886"
+  },
+  {
+    "id": "0d67bace-ea68-4662-8cd7-1bb82e39a76f",
+    "symbol": "ONDS",
+    "setup_date": "2025-12-02",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #06 (2 Dec 2025) — ONDS AVWAP Undercut & Red-to-Green Reclaim Long: Bought live on stream on 2025-12-02 (~$7.60, 2% stop) as ONDS undercut swing-high AVWAP, pulled back gently to daily 9 EMA with converging 1h EMAs, and surged red-to-green (+16% move to $9.86 over next 4 days).",
+    "tags": [
+      "Martin Luk",
+      "PB",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:40.574897"
+  },
+  {
+    "id": "9e8fbc23-c75a-4799-a616-10fb45854cd1",
+    "symbol": "AFRM",
+    "setup_date": "2025-12-02",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #07 (3 Dec 2025) — AFRM Double 50-Day & Weekly 9/21 EMA Rejection Short Setup: Exclaimed \"What an entry for the shorts yesterday!\" after AFRM rejected off the daily 50 EMA twice as well as the weekly 9 & 21 EMAs on 2025-12-01/02.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:40.973629"
+  },
+  {
+    "id": "5d0abbc4-ab98-4818-b7ae-46abdcac5cbc",
+    "symbol": "HYMC",
+    "setup_date": "2025-11-28",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #09 (12 Dec 2025) — HYMC Clean Breakout & Pullback Setup Study: Highlighted HYMC as a very clean technical study showing a base breakout (2025-11-28), followed by a 9/21 EMA pullback (Dec 2-10) and prior-day-high continuation breakout on Dec 11-12.",
+    "tags": [
+      "Martin Luk",
+      "BO",
+      "PB"
+    ],
+    "saved_at": "2026-11-22T20:40:40.882249"
+  },
+  {
+    "id": "04d50963-d49d-407a-8459-f6f4a734e290",
+    "symbol": "TSLA",
+    "setup_date": "2025-11-26",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #06 (2 Dec 2025) — TSLA Optimal Daily 50 EMA / Hourly 21 EMA Pullback Setup: Highlighted Wednesday 2025-11-26 as the optimal buy point on TSLA (higher low pullback to converging 1h 21 EMA and daily 9/50 EMA out of its 4-year weekly VCP base).",
+    "tags": [
+      "Martin Luk",
+      "PB",
+      "VCP"
+    ],
+    "saved_at": "2026-11-22T20:40:40.461531"
+  },
+  {
+    "id": "8e3171d0-8ad5-473e-8655-76c84b60beb3",
+    "symbol": "RIVN",
+    "setup_date": "2025-11-25",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #05 & #06 (25 Nov & 2 Dec 2025) — RIVN Relative Strength & Hourly Range Breakout Long: Top focus of the week. After a +45% earnings run and 2-year weekly base reclaim, RIVN held rising EMAs while indices corrected. Bought on 2025-11-25 on 5-minute pullback breakout near AVWAP & tightly packed 1h EMAs ($15.10 -> $18.60).",
+    "tags": [
+      "Martin Luk",
+      "PB",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:40.354819"
+  },
+  {
+    "id": "7b7bbf17-ac74-40e9-892f-776d338e8861",
+    "symbol": "LMND",
+    "setup_date": "2025-11-25",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #06 (2 Dec 2025) — LMND AVWAP & 9 EMA Pullback Setup: Identified Tuesday 2025-11-25 (pullback to AVWAP & daily 9 EMA, after bouncing off 15m 150 EMA on Monday) as the textbook optimal entry ($72.50 -> $79). Also traded the 2025-12-01 second dip.",
+    "tags": [
+      "Martin Luk",
+      "PB"
+    ],
+    "saved_at": "2026-11-22T20:40:40.404861"
+  },
+  {
+    "id": "2a94f8b2-392a-452a-ba8c-190ade01e676",
+    "symbol": "GSL",
+    "setup_date": "2025-11-24",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BEARISH",
+    "notes": "Martin Luk Stream #09 (12 Dec 2025) — GSL Flag Breakout Core Position: Mentioned holding a large position in GSL (\"That chart looks so good, this flag looks so good\") as it broke out and surfed the 9/21 EMA up to $35.55.",
+    "tags": [
+      "Martin Luk",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:40.843453"
+  },
+  {
+    "id": "0752ce68-ea99-4b12-b0c5-cf1545e1ddfe",
+    "symbol": "NVDA",
+    "setup_date": "2025-11-17",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BEARISH",
+    "notes": "Martin Luk Stream #04 (17 Nov 2025) — NVDA Pre-Earnings Declining EMA Bounce Short: Shorted on 2025-11-17 bounce into declining daily/hourly EMAs with plan to trim into 5% profit cushion ahead of Wednesday earnings.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:40.251240"
+  },
+  {
+    "id": "f8126407-e99c-4c98-a40f-e28009706e2a",
+    "symbol": "BE",
+    "setup_date": "2025-11-17",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BEARISH",
+    "notes": "Martin Luk Stream #02 & #04 (13 & 17 Nov 2025) — BE Declining EMA Bounce Short: Compared BE to PLUG in 2021 (huge run, then losing 9, 21, 50 EMAs). Shorted on 2025-11-17 when market & BE bounced into declining EMAs (~$113), riding the drop toward $90.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:40.194314"
+  },
+  {
+    "id": "5eff583d-3ee5-4601-95ed-2707b9120ec5",
+    "symbol": "AMD",
+    "setup_date": "2025-11-17",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BEARISH",
+    "notes": "Martin Luk Stream #04 (17 Nov 2025) — AMD 15m/5m Declining 9 EMA Retest Short: Waited for first 15-minute close below 9 EMA, then shorted the 5-minute retest of declining 9 EMA & 1-hour prior bar low breakdown.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:40.298623"
+  },
+  {
+    "id": "f91c9b7f-2cd8-483a-b3f2-bf25b9d4f9db",
+    "symbol": "MP",
+    "setup_date": "2025-11-13",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "CAUTION",
+    "notes": "Martin Luk Stream #02, #03 & #04 (13-17 Nov 2025) — MP Declining EMA Bounce Short: Textbook example of shorting a bounce into declining moving averages followed by the first 5-minute candle breakdown on 2025-11-13 (~$60 -> $55).",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:40.080421"
+  },
+  {
+    "id": "77390a1c-f741-4d7d-abff-817a06e9ca23",
+    "symbol": "TSLA",
+    "setup_date": "2025-11-12",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #02 (13 Nov 2025) — TSLA Multi-Confluence Resistance Short Setup: Highlighted on X/Twitter as a high-edge short setup where 1h declining 50/150 EMA, swing-high AVWAP, and declining daily 9/21 EMAs all converged around $438-$442 (<1% risk for a 7%+ drop to $396 on Nov 13).",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:40.137152"
+  },
+  {
+    "id": "e7b1a9a9-528a-4e35-9f0f-f54a525ebe75",
+    "symbol": "QS",
+    "setup_date": "2025-11-12",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #01 & #02 (12-13 Nov 2025) — QS Tight EMA/AVWAP Convergence Short: Shorted 5-minute breakdown on 2025-11-12 where daily & 1h 9/21 EMAs tightly converged below swing-high AVWAP. Stopped out by 2 cents at $16.00 (vs $15.98 stop) before QS plunged 13% straight down.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:39.962207"
+  },
+  {
+    "id": "636d3fab-f8d6-4284-a683-e120ced4b04f",
+    "symbol": "HOOD",
+    "setup_date": "2025-11-12",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #02 & #03 (13-14 Nov 2025) — HOOD Pullback Short Winner: Shorted HOOD (40% account size) as it lost the 9 EMA and rejected declining averages (~$133), then covered into weakness near the 21-week EMA on 2025-11-14 (~$114-$118).",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:40.028644"
+  },
+  {
     "id": "3f0362f6-a23c-4474-9b8a-f89071b6e03c",
     "symbol": "APGE",
     "setup_date": "2025-11-11",
@@ -1023,6 +1366,181 @@
     ],
     "saved_at": "2026-09-13T09:58:57.508433",
     "updated_at": "2026-10-17T21:51:47.458251"
+  },
+  {
+    "id": "a7c2236b-efb9-4811-b571-93cc74281e60",
+    "symbol": "CRCL",
+    "setup_date": "2025-11-10",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #02 (13 Nov 2025) — CRCL (Circle) Declining EMA Bounce Short: Shorted around 2025-11-10 ($107-$110) on bounce into declining 9/21 EMA and covered into weakness on 2025-11-12/13 as it dropped 25% to $81.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:39.918781"
+  },
+  {
+    "id": "a04bb22e-eefa-4217-91bf-104d74d2c819",
+    "symbol": "QUBT",
+    "setup_date": "2025-10-24",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #01 (12 Nov 2025) — QUBT Declining EMA Bounce Shorts: Shorted QUBT multiple times on bounces into declining 9/21 EMAs (2025-10-24 and 2025-10-31/11-03) and covered into weakness 2-3 days later for quick swing wins.",
+    "tags": [
+      "Martin Luk",
+      "SHORT"
+    ],
+    "saved_at": "2026-11-22T20:40:39.880173"
+  },
+  {
+    "id": "099ab34c-1710-4f86-bbdd-5d7838fdbf4a",
+    "symbol": "PATH",
+    "setup_date": "2025-10-06",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #01 (12 Nov 2025) — PATH Post-EP Flag Breakout: After the +20.9% EP gap-up on 2025-09-30 and a 3-day tight pullback flag to rising 9 EMA, Martin bought the breakout on 2025-10-06 ($14.19 -> $15.22) and sold into strength on 2025-10-09 around $16.50-$18.50.",
+    "tags": [
+      "Martin Luk",
+      "EP",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:39.825109"
+  },
+  {
+    "id": "e360ff8c-ba64-447f-a9c6-d92d9dfe9098",
+    "symbol": "RCAT",
+    "setup_date": "2025-10-03",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #05 (25 Nov 2025) — October Winner #5 (RCAT Opening Range High Breakout): Ideal setup day was 2025-10-02; entered on 2025-10-03 gap-up after an open dip and quick ORH reclaim around $12.30 (treated like an EP), riding +20% move before selling into strength and exiting on 2025-10-09.",
+    "tags": [
+      "Martin Luk",
+      "BO",
+      "EP"
+    ],
+    "saved_at": "2026-11-22T20:40:39.786834"
+  },
+  {
+    "id": "bf3aebb1-ccd1-408d-8a8b-681c6eb83475",
+    "symbol": "RGTI",
+    "setup_date": "2025-10-02",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #05 (25 Nov 2025) — October Winner #4 (RGTI High Tight Flag Breakout): Bought on 2025-10-02 at opening range highs (~$30.90) out of a High Tight Flag setup during the quantum momentum run. Sold all into strength around 2025-10-09 ($47+).",
+    "tags": [
+      "Martin Luk",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:39.732763"
+  },
+  {
+    "id": "93c308c2-c9d0-444b-85eb-c7b5b31754fb",
+    "symbol": "ASTS",
+    "setup_date": "2025-10-01",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #05 (25 Nov 2025) — October Winner #3 (ASTS \"Handshake\" / Gap-and-Fade Pullback Buy): After a 3-month base and leg up, ASTS pulled back to rising 9 EMA, gapped up on 2025-10-01, faded into AVWAP from prior swing high & base highs, and Martin bought the 5-minute candle high breakout (<2% stop). Sold partials into strength and closed on 2025-10-10.",
+    "tags": [
+      "Martin Luk",
+      "PB",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:39.694602"
+  },
+  {
+    "id": "71272e0f-245e-428c-84ef-5c72ed51796a",
+    "symbol": "AMD",
+    "setup_date": "2025-10-01",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #05 (25 Nov 2025) — October Winner #2 (AMD Long via 2x ETF): Entered on 2025-10-01 on prior day/1-hour bar high breakout ($164). Caught the massive +37.5% OpenAI catalyst gap-up on 2025-10-06 (to $226+) and rode it until closing on 2025-10-10.",
+    "tags": [
+      "Martin Luk",
+      "BO",
+      "EP"
+    ],
+    "saved_at": "2026-11-22T20:40:39.635372"
+  },
+  {
+    "id": "fc6bc80c-e02c-4d3e-84a9-59eb977d63a2",
+    "symbol": "ACHR",
+    "setup_date": "2025-10-01",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #05 (25 Nov 2025) — October Winner #1 (ACHR Long): Bought on 2025-10-01 when price took out the prior 1-hour bar high with a ~1.5% stop at LOD ($9.47). Sold partials into strength on 2025-10-06 around $12.50-$13.50 and closed remainder on 2025-10-09.",
+    "tags": [
+      "Martin Luk",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:39.569756"
+  },
+  {
+    "id": "5a20ff47-e2a9-4f53-ad05-6daa49dd64d6",
+    "symbol": "IONQ",
+    "setup_date": "2025-09-12",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #10 (15 Dec 2025) — IONQ September Breakout Deep-Dive Study: Studied the September quantum breakout using a 1-hour prior-bar high breakout entry (~1.7% tight stop) after a 5-6 week tight weekly flag surfing the 9W EMA.",
+    "tags": [
+      "Martin Luk",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:39.482193"
+  },
+  {
+    "id": "152764f4-57fa-4f92-ac27-2ce3a87f493f",
+    "symbol": "TSLA",
+    "setup_date": "2025-09-11",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #01 (12 Nov 2025) & Stream #05 (25 Nov 2025) — TSLA Multi-Year VCP / Base Breakout: Bought the 5m/15m breakout out of the tight September consolidation on 2025-09-11 ($350 -> $470); also highlighted the 4-year weekly 3-contraction VCP structure (75% -> 53% -> 23% -> 17%).",
+    "tags": [
+      "Martin Luk",
+      "BO",
+      "VCP"
+    ],
+    "saved_at": "2026-11-22T20:40:39.365997"
+  },
+  {
+    "id": "680a9237-ae29-42e2-a140-9e2c3f8d88f5",
+    "symbol": "SNDK",
+    "setup_date": "2025-09-11",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #01 (12 Nov 2025) — SNDK Episodic Pivot & +370% Trend Runner: Highlighted the +11.3% gap-up EP on 2025-09-11 and subsequent 2-month trend run of +370% surfing the 9/21 EMA with barely a 10% drawdown.",
+    "tags": [
+      "Martin Luk",
+      "EP",
+      "BO"
+    ],
+    "saved_at": "2026-11-22T20:40:39.032829"
+  },
+  {
+    "id": "2f3841a7-6487-4575-985d-a620966d1023",
+    "symbol": "OKLO",
+    "setup_date": "2025-09-09",
+    "setup_type": "Martin Luk",
+    "setup_name": "Martin Luk",
+    "market_regime": "BULLISH",
+    "notes": "Martin Luk Stream #10 (15 Dec 2025) — OKLO 9th September 5-Star Setup Study: Inside day on 2025-09-08 after two touches/reversals off the 50-day EMA with tightly packed 9 & 21 EMAs and a 5-6 week weekly flag surfing the 9W EMA, breaking out on 2025-09-09 before running from $70 to $144.",
+    "tags": [
+      "Martin Luk",
+      "BO",
+      "VCP"
+    ],
+    "saved_at": "2026-11-22T20:40:39.176244"
   },
   {
     "id": "d4c6eb0f-5007-4956-92f9-491629aa4d4a",
@@ -1499,5 +2017,84 @@
     ],
     "saved_at": "2026-11-17T22:02:04.915941",
     "updated_at": "2026-11-21T12:00:58.584391"
+  },
+  {
+    "id": "2dd652d9-2466-4513-8e89-b4a0b1c002cc",
+    "symbol": "TECK",
+    "setup_date": "2016-03-02",
+    "setup_type": "BO",
+    "setup_name": "Breakout",
+    "market_regime": "CAUTION",
+    "notes": "",
+    "tags": [
+      "BO"
+    ],
+    "saved_at": "2026-11-24T20:37:45.136908"
+  },
+  {
+    "id": "9313dfd1-1b7d-4378-971a-6ecaca972ce1",
+    "symbol": "FNV",
+    "setup_date": "2016-03-01",
+    "setup_type": "BO",
+    "setup_name": "Breakout",
+    "market_regime": "CAUTION",
+    "notes": "",
+    "tags": [
+      "BO"
+    ],
+    "saved_at": "2026-11-24T20:35:45.326927"
+  },
+  {
+    "id": "fe2fb320-5815-4efc-a444-7453155e77f8",
+    "symbol": "PACB",
+    "setup_date": "2016-02-02",
+    "setup_type": "BO",
+    "setup_name": "Breakout",
+    "market_regime": "BEARISH",
+    "notes": "",
+    "tags": [
+      "BO"
+    ],
+    "saved_at": "2026-11-24T20:19:39.708296"
+  },
+  {
+    "id": "66c7b110-164b-4380-a99d-5eab5b41110d",
+    "symbol": "SWBI",
+    "setup_date": "2016-01-05",
+    "setup_type": "BO",
+    "setup_name": "Breakout",
+    "market_regime": "BEARISH",
+    "notes": "",
+    "tags": [
+      "BO"
+    ],
+    "saved_at": "2026-11-22T22:24:22.063197"
+  },
+  {
+    "id": "65d823f0-22b5-46f0-8ca3-412876c29f72",
+    "symbol": "PACB",
+    "setup_date": "2016-01-04",
+    "setup_type": "PB",
+    "setup_name": "Pullback",
+    "market_regime": "BEARISH",
+    "notes": "",
+    "tags": [
+      "PB"
+    ],
+    "saved_at": "2026-11-22T22:22:20.431184"
+  },
+  {
+    "id": "7b57823f-4064-43f0-829d-847f2826f61f",
+    "symbol": "AVXL",
+    "setup_date": "2015-09-25",
+    "setup_type": "PB",
+    "setup_name": "Pullback",
+    "market_regime": "BEARISH",
+    "notes": "",
+    "tags": [
+      "PB"
+    ],
+    "saved_at": "2026-11-22T22:15:32.322870",
+    "updated_at": "2026-11-22T22:17:37.984399"
   }
 ]

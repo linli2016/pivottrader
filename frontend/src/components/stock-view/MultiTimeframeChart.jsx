@@ -73,21 +73,29 @@ const MultiTimeframeChart = forwardRef(function MultiTimeframeChart({
 
   useEffect(() => {
     if (!effectiveShowSpy) return;
-    const cached = getCachedStockData('SPY');
-    if (cached?.prices?.length > 0) {
-      setSpyPrices(cached.prices);
-      return;
-    }
     let isMounted = true;
-    fetchStockBundle('SPY')
-      .then((bundle) => {
-        if (isMounted && bundle?.prices?.length > 0) {
-          setSpyPrices(bundle.prices);
+    const loadSpy = (force = false) => {
+      if (!force) {
+        const cached = getCachedStockData('SPY');
+        if (cached?.prices?.length > 0) {
+          setSpyPrices(cached.prices);
+          return;
         }
-      })
-      .catch(() => {});
+      }
+      fetchStockBundle('SPY', { forceRefresh: force })
+        .then((bundle) => {
+          if (isMounted && bundle?.prices?.length > 0) {
+            setSpyPrices(bundle.prices);
+          }
+        })
+        .catch(() => {});
+    };
+    loadSpy(false);
+    const handleDataSynced = () => loadSpy(true);
+    window.addEventListener('pt-data-synced', handleDataSynced);
     return () => {
       isMounted = false;
+      window.removeEventListener('pt-data-synced', handleDataSynced);
     };
   }, [effectiveShowSpy]);
 

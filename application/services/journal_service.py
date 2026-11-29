@@ -11,6 +11,7 @@ position through zero are split proportionally between the closing trade and the
 """
 import os
 import json
+import time
 import sqlite3
 import threading
 import logging
@@ -727,6 +728,7 @@ class JournalService:
         query_results = []
         errors = []
 
+        used_tokens = set()
         for qt in query_targets:
             name = qt["name"]
             qid = qt["query_id"]
@@ -736,6 +738,11 @@ class JournalService:
                 errors.append(err)
                 query_results.append({"name": name, "query_id": qid, "status": "error", "error": err})
                 continue
+
+            if tok in used_tokens:
+                # IBKR enforces a 1 request/sec rate limit per Flex token (Error 1018).
+                time.sleep(2.0)
+            used_tokens.add(tok)
 
             try:
                 content = IBKRFlexClient(tok, qid).fetch_statement(from_date=from_date, to_date=to_date)

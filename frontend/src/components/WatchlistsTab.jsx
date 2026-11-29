@@ -19,9 +19,9 @@ export const QUADRANT_COLORS = {
   Lagging: { accent: '#f43f5e', bg: 'rgba(244, 63, 94, 0.15)', border: 'rgba(244, 63, 94, 0.35)', title: 'Lagging' },
 };
 
-// Global in-memory cache to preserve watchlist items and stock details across tab switches
+// Global in-memory cache to preserve watchlist items across tab switches; stock data uses shared stockCache
 const globalWatchlistItemsCache = new Map(); // 'items' -> items[]
-const globalStockDataCache = new Map(); // symbol -> { prices, detail, peersData }
+import { globalStockDataCache } from './stock-view/stockCache';
 
 // Helper to extract timestamp in ms for robust sorting by added time
 const getAddedTime = (item) => {
@@ -144,6 +144,7 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
   const [watchlistVisibleItems, setWatchlistVisibleItems] = useState(null);
   const [newSymbolInput, setNewSymbolInput] = useState('');
   const [isAddingSymbol, setIsAddingSymbol] = useState(false);
+  const [showCopyExportMenu, setShowCopyExportMenu] = useState(false);
   const [quickAddToast, setQuickAddToast] = useState(null); // notification toast
 
   // -------------------------------------------------------------
@@ -432,7 +433,7 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
 
 
 
-  // Global listener for pt-inspect-stock event
+  // Global listener for pt-inspect-stock and pt-data-synced events
   useEffect(() => {
     const handleInspectEvent = (e) => {
       const sym = e.detail?.symbol;
@@ -440,9 +441,39 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
         selectStock({ symbol: sym.toUpperCase() });
       }
     };
+    const handleDataSynced = () => {
+      globalStockDataCache.clear();
+      globalWatchlistItemsCache.clear();
+      fetchItems();
+      const curSym = selectedStockRef.current?.symbol?.toUpperCase();
+      if (curSym) {
+        Promise.all([
+          fetch(`${API_BASE}/api/stocks/${curSym}/prices?limit=3500`).then((res) => (res.ok ? res.json() : [])),
+          fetch(`${API_BASE}/api/stocks/${curSym}`).then((res) => (res.ok ? res.json() : null)),
+          fetch(`${API_BASE}/api/stocks/${curSym}/peers?limit=6`).then((res) => (res.ok ? res.json() : null)),
+        ])
+          .then(([prices, detail, peers]) => {
+            if (Array.isArray(prices) && prices.length > 0) {
+              setStockPrices(prices);
+              if (detail) setStockDetail(detail);
+              if (peers) setPeersData(peers);
+              globalStockDataCache.set(curSym, {
+                prices,
+                detail,
+                peersData: peers,
+              });
+            }
+          })
+          .catch(() => {});
+      }
+    };
     window.addEventListener('pt-inspect-stock', handleInspectEvent);
-    return () => window.removeEventListener('pt-inspect-stock', handleInspectEvent);
-  }, [selectStock]);
+    window.addEventListener('pt-data-synced', handleDataSynced);
+    return () => {
+      window.removeEventListener('pt-inspect-stock', handleInspectEvent);
+      window.removeEventListener('pt-data-synced', handleDataSynced);
+    };
+  }, [selectStock, fetchItems]);
 
   // Fetch stock chart prices and telemetry when selected stock changes
   useEffect(() => {
@@ -805,6 +836,35 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
     } catch (_) {}
 
     prompt('Copy comma-separated symbols for TradingView:', commaSeparated);
+  };
+
+  // Export symbols to an IBKR TWS Watchlist import file (.txt)
+  // Format per IBKR TWS import requirement: SYM, SYMBOL, SMART/ARCA
+  const handleExportIBKR = () => {
+    const targetSymbols = (displayedItems && displayedItems.length > 0 ? displayedItems : items)
+      .map((i) => (i.symbol || '').toUpperCase().trim())
+      .filter(Boolean);
+
+    if (targetSymbols.length === 0) {
+      triggerToast('No symbols to export');
+      return;
+    }
+
+    const lines = targetSymbols.map((sym) => `SYM, ${sym}, SMART/ARCA`);
+    const fileContent = lines.join('\r\n') + '\r\n';
+    const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const flagSuffix = selectedFlag && selectedFlag !== 'ALL' ? `_${selectedFlag}` : '';
+    const dateStr = getLocalDateStr();
+    link.href = url;
+    link.download = `ibkr_watchlist${flagSuffix}_${dateStr}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    triggerToast(`Exported ${targetSymbols.length} symbol${targetSymbols.length > 1 ? 's' : ''} for IBKR Watchlist`);
   };
 
 
@@ -1597,32 +1657,134 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
                 <span>Clear</span>
               </button>
 
-              <button
-                type="button"
-                onClick={handleExportTradingView}
-                disabled={displayedItems.length === 0}
-                title="Copy symbols to clipboard for TradingView (comma-separated)"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '3px',
-                  height: '24px',
-                  padding: '0 8px',
-                  borderRadius: '4px',
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.35)',
-                  color: '#38bdf8',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  cursor: displayedItems.length > 0 ? 'pointer' : 'not-allowed',
-                  opacity: displayedItems.length > 0 ? 1 : 0.4,
-                  whiteSpace: 'nowrap',
-                  flexShrink: 0,
-                }}
-              >
-                <span>📋</span>
-                <span>Copy</span>
-              </button>
+              <div style={{ position: 'relative', flexShrink: 0 }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (displayedItems.length > 0) {
+                      setShowCopyExportMenu((prev) => !prev);
+                    }
+                  }}
+                  disabled={displayedItems.length === 0}
+                  title="Copy or export symbols"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    height: '24px',
+                    padding: '0 8px',
+                    borderRadius: '4px',
+                    background: 'rgba(56, 189, 248, 0.15)',
+                    border: '1px solid rgba(56, 189, 248, 0.35)',
+                    color: '#38bdf8',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: displayedItems.length > 0 ? 'pointer' : 'not-allowed',
+                    opacity: displayedItems.length > 0 ? 1 : 0.4,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  <span>📋</span>
+                  <span>Copy</span>
+                  <span style={{ fontSize: '8px', opacity: 0.75, marginLeft: '1px' }}>▼</span>
+                </button>
+
+                {showCopyExportMenu && (
+                  <>
+                    <div
+                      style={{ position: 'fixed', inset: 0, zIndex: 9998 }}
+                      onClick={() => setShowCopyExportMenu(false)}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: 'calc(100% + 4px)',
+                        right: 0,
+                        zIndex: 9999,
+                        background: '#0f172a',
+                        border: '1px solid #334155',
+                        borderRadius: '6px',
+                        padding: '4px',
+                        boxShadow: '0 10px 25px rgba(0, 0, 0, 0.75)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '2px',
+                        minWidth: '130px',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowCopyExportMenu(false);
+                          handleExportTradingView();
+                        }}
+                        title="Copy comma-separated symbols to clipboard"
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '7px',
+                          padding: '5px 8px',
+                          background: 'transparent',
+                          border: 'none',
+                          borderRadius: '4px',
+                          color: '#e2e8f0',
+                          fontSize: '11px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          width: '100%',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.background = 'rgba(56, 189, 248, 0.15)';
+                          e.currentTarget.style.color = '#38bdf8';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.background = 'transparent';
+                          e.currentTarget.style.color = '#e2e8f0';
+                        }}
+                      >
+                        <span>📋</span>
+                        <span>Copy</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowCopyExportMenu(false);
+                          handleExportIBKR();
+                        }}
+                        title="Export symbols to a file for IBKR TWS Watchlist import"
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '7px',
+                          padding: '5px 8px',
+                          background: 'transparent',
+                          border: 'none',
+                          borderRadius: '4px',
+                          color: '#e2e8f0',
+                          fontSize: '11px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          width: '100%',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.background = 'rgba(56, 189, 248, 0.15)';
+                          e.currentTarget.style.color = '#38bdf8';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.background = 'transparent';
+                          e.currentTarget.style.color = '#e2e8f0';
+                        }}
+                      >
+                        <span>📥</span>
+                        <span>Export</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
 
             {/* Color Flag Filter Bar */}

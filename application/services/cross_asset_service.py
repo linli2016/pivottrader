@@ -230,6 +230,16 @@ class CrossAssetService:
                 if db_data["change_pct"] is not None:
                     item["change_pct"] = db_data["change_pct"]
 
+            # Always prefer local DuckDB daily_bars for US equity benchmarks (SPY, QQQ, IWM, DIA)
+            # when DuckDB has been synced with today's or a newer session, or when live_quotes failed
+            # due to Yahoo rate limits.
+            if sym in ("SPY", "QQQ", "IWM", "DIA") and sym in db_prices:
+                db_data = db_prices[sym]
+                if sym not in live_quotes or db_data.get("is_latest_session"):
+                    item["price"] = db_data["price"]
+                    if db_data["change_pct"] is not None:
+                        item["change_pct"] = db_data["change_pct"]
+
             # Formatting rounding
             if isinstance(item["price"], (int, float)):
                 if item["format"] == "price":
@@ -266,7 +276,10 @@ class CrossAssetService:
             sym_tuple = "('" + "', '".join(db_symbols) + "')"
             date_filter = f"AND date <= '{as_of_date}'" if as_of_date else "AND date <= CURRENT_DATE"
             sql = f"""
-                WITH recent AS (
+                WITH max_db AS (
+                    SELECT MAX(date) as max_dt FROM daily_bars WHERE 1=1 {date_filter}
+                ),
+                recent AS (
                     SELECT 
                         symbol,
                         date,
@@ -276,18 +289,19 @@ class CrossAssetService:
                     FROM daily_bars
                     WHERE symbol IN {sym_tuple} {date_filter}
                 )
-                SELECT symbol, close, prev_close
-                FROM recent
-                WHERE rn = 1
+                SELECT r.symbol, r.close, r.prev_close, (r.date = m.max_dt) as is_latest_session
+                FROM recent r, max_db m
+                WHERE r.rn = 1
             """
             rows = conn.execute(sql).fetchall()
-            for sym, close, prev in rows:
+            for sym, close, prev, is_latest in rows:
                 pct = None
                 if prev and prev > 0:
                     pct = round(((close - prev) / prev) * 100, 2)
                 queried[sym] = {
                     "price": round(close, 2),
-                    "change_pct": pct
+                    "change_pct": pct,
+                    "is_latest_session": bool(is_latest)
                 }
         except Exception as e:
             logger.warning(f"Error querying DuckDB for cross-asset symbols: {e}")

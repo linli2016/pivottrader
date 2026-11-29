@@ -1,0 +1,621 @@
+Chapter 1: Introduction to Stan Weinstein
+0:000 secondsI think 80% of the market is psychology.
+0:022 secondsAnd I kid around. I say, I think the market is the greatest manic depressive in history. You can see, oh, they love semiconductors. Oh, it was unbelievable.
+0:1212 secondsSuddenly, when they're going down now, oh my god. From calling the 1987 crash to trading the 2008 bare market. Stan Weinstein has seen it all.
+0:2222 secondsAs far as I'm concerned, the only thing you can call this is a crash. What I've learned long ago, [music] when you're in a crash sequence, you don't try and guess a bottom. And I also think you
+0:2929 secondshave to get across this didn't come out of the blue. A lot of people said this was a big surprise to client. But the truth is, you know, in late August, I turned negative technically.
+0:3636 secondsHe's back joining us again on the Trailine podcast, the creator of Stage Analysis himself, the legendary Stan Weinstein.
+0:4545 secondsWhere people say to me, "Oh, what you wrote back in the book was 1988 and the market's changed a bit since then. Does it still work?" Yes, it does, but it's
+0:5353 secondssped up tremendously. It's not like your grandfather, your father's bull market in bare markets.
+0:5858 secondsDecades ago, he wrote the playbook and champion [music] traders have been running it ever since.
+1:041 minute, 4 secondsAnd when you're in stage four, I don't care how much you love the company, how great [music] the earnings are, I would never be a buyer in stage four. That's
+1:121 minute, 12 secondswhen you want to [music] move on to a different stock.
+1:141 minute, 14 secondsThen came this year, a ripping April rally, chop, and then a sharp correction right behind it. Most people don't
+1:211 minute, 21 secondsunderstand we had a mini bull market from I would say late March of this year in I [music] think the real top was mid
+1:281 minute, 28 secondsAugust in that 4 and a half month period even though we made some really good trades and really good money there were a lot of stocks that were still going
+1:361 minute, 36 secondsdown it wasn't an a toz monolithic move now I think you're going to get the converse don't confuse brains [music] in
+1:431 minute, 43 secondsa bull market almost anybody unless they're really terrible can make money [music] in a bull market in a bare
+1:501 minute, 50 secondsmarket. There's no room for sloppy and the [music] market's going to drive people out of business.
+1:551 minute, 55 secondsThere's always another bull market after every bare market and vice versa.
+1:581 minute, 58 secondsWhy do you think people dig in? Is it like an ego thing?
+2:002 minutesIt's 100%. You got it. It's an ego thing. [music] Some people can't admit being wrong. I think it's so important to realize.
+2:122 minutes, 12 secondsHey everyone, how's it going? I just wanted to let you guys know that the DFW Black Friday sale is now [music] live.
+2:182 minutes, 18 secondsWe're really excited about this offer and we think a ton of traders will take advantage of it. So, if you've been waiting to join DFW or been wanting to
+2:252 minutes, 25 secondsupgrade from a monthly to an annual subscription, this is the time to go ahead and move forward. What's included is that you can get a full year of DPU
+2:342 minutes, 34 secondsfor $4.90 a year and be locked into that price for as long as you're [music] a member. This is important because after this promotion ends, after this Black
+2:422 minutes, 42 secondsFriday, we will be raising the annual price to $9.90 a year so that we can continue to basically invest in new
+2:502 minutes, 50 secondsfeatures, add data packages, and increase functionality to help traders improve [music] and operate in the markets. So, what's included is the DFU
+2:582 minutes, 58 secondsdashboard, trading journal and analytics, DFW custom indicators, DFU AI, and everything else we currently
+3:053 minutes, 5 secondshave to offer. But that's not all. Uh, and this is where the deal really gets good is we're also offering for that
+3:123 minutes, 12 secondssame price two live trading master classes included. The first will be in November and focused on growth stock
+3:193 minutes, 19 secondstrading setups. So, trading breakouts, pullbacks, and gappers and how to build a full system and workflow around those
+3:273 minutes, 27 secondssetups. The second master class will be in December and that'll [music] be focused on the other side of the equation, basically cell rules. So,
+3:343 minutes, 34 secondswe'll be talking how to sell into strength, sell into [music] weakness, and how to manage your best trades effectively so you can get the most out of, you know, those outlier trades. Both
+3:433 minutes, 43 secondsof these master classes will have three individual webinars, plus an additional VIP Q&A and resources. Non-members will
+3:513 minutes, 51 secondsbe paying 297 individually for both of them, but again, it's all included in the DFW [music] Black Friday sale. So, if this sounds interesting to you, make
+4:004 minutessure to go ahead and lock in uh your Black Friday deal before November 12th so you can attend both of [music] these live. The link to join is down below in
+4:074 minutes, 7 secondsthe description. And again, the price of DFW after this promotion is over [music] will rise to $9.90 a year. So, this is the time to go ahead and move forward.
+4:164 minutes, 16 secondsIf you've been waiting to join DFW or wanting to upgrade, this is the time to go ahead and lock in [music] a great price. Uh so, with that, let's go ahead and dive right back into the podcast.
+4:274 minutes, 27 seconds[music]
+4:314 minutes, 31 secondsAll right, welcome everybody to the Trailine podcast powered by DFW. Uh I'm your host Richard Mglin. Joining us today is a very special guest, uh Stan
+4:394 minutes, 39 secondsWeinstein. Uh obviously you guys already know him, but uh to give a quick intro, uh Stan is a market legend, the author
+4:464 minutes, 46 secondsof this little book right here that's inspired a lot of market wizards, a lot of top traders, secrets for profiting in bull and bare markets. Uh he's the
+4:544 minutes, 54 secondscreator of the stage analysis system and the founder of global trend alert. Uh Stan, always a pleasure. Fantastic to talk to you in person. Uh welcome.
+5:025 minutes, 2 secondsWelcome back to the show.
+5:035 minutes, 3 secondsRich, it's my pleasure. I got to tell you, we've done some great stuff over the years, but I'm I have a feeling that today is going to be off the charts. I
+5:125 minutes, 12 secondsthink it's going to be one of our most important. We There's so much anxiety in the air. Let's rock and roll.
+5:185 minutes, 18 secondsLet's do it. And we're going to cover a lot of ground. We're going to talk a little bit uh you know what's changed about stage analysis, but also very quickly again to current markets and throw a lot of case studies at at folks.
+5:295 minutes, 29 secondsUh but for for those of you who who maybe haven't read your book so far or are newer to to learning from you um could you give a quick background on
+5:375 minutes, 37 secondsstage analysis and I've got a quick graphic here breaking it down. Uh but walk us through maybe how you first developed it and then the four major
+Chapter 2: The Four Stages of Market Analysis
+5:465 minutes, 46 secondsstages very quickly for folks. Okay, let's go through I, you know, I always go back to that simple kiss. Keep it simple, but nobody's stupid, but keep it
+5:555 minutes, 55 secondssimple. So, here we go. A lot of times people when they get it say this seems too easy or too simple. And obviously
+6:036 minutes, 3 secondsonly the liars are always right. But the probabilities, that's what we're playing for. The probability is very strong. We to learn that first a stock doesn't just
+6:126 minutes, 12 secondson Monday be bearish, on Tuesday be bullish. First, it needs a preparatory base. That's stage one. And usually,
+6:196 minutes, 19 secondswhile that's going on, let's just use a hypothetical. Stock is trading between 8 and 12. It's going sideways. It's maybe
+6:276 minutes, 27 secondsbelow the moving average. It starts to whip back and forth the moving average.
+6:306 minutes, 30 secondsStage one, traders don't want it yet, but investors as it moves out of there can do early preparatory buying. Stage
+6:386 minutes, 38 secondstwo, you finally go, let's say it went above 12, now it's broken above the top of resistance. you're above the long-term moving average. That's what I
+6:466 minutes, 46 secondscall stage 2A. Ear a is early in any phase. That's the start and the ideal time because if we're wrong, your risk
+6:546 minutes, 54 secondsis minimal. If you're right, it's off to the races. Y eventually, and there'll be a lot of ups and downs along the way, but you stay above the long-term moving
+7:037 minutes, 3 secondsaverage. We're in stage two. Eventually, let's say it's a year later, it starts to roll over. And interesting enough, when stage one is forming, it's not
+7:117 minutes, 11 secondsalways this way, but usually the news is bad. Y there's a reason why the stock is down there, okay, and it's being accumulated.
+7:187 minutes, 18 secondsStage two, yeah, the news gets a little better. When it's in stage three and starting to roll over historically, and that nothing is perfect, that's usually
+7:267 minutes, 26 secondswhen the news is best. And now people are reading in their Wall Street Journal and papers, oh, I want to buy the stock.
+7:337 minutes, 33 secondsThat's when the smart money who bought it down in stage one and early in stage two are starting to distribute the stock and we'll talk about it because that's been going on in this market here. And
+7:427 minutes, 42 secondsthen eventually after it's not going to be one or two days after rolls over um it makes a big top and I always say the bigger the top, the bigger the drop.
+7:517 minutes, 51 secondsAfter rolling over for a stage three top, it eventually breaks support. Boom.
+7:557 minutes, 55 secondsIt's below the moving average. We're in stage four. And when you're in stage four, I don't care how much you love the company, how great the earnings are, I would never be a buyer in stage four.
+8:068 minutes, 6 secondsThat's when you want to move on to a different stock. And that's it. You know, keep it simple. And obviously, there'll be wiggles and jiggles along
+8:138 minutes, 13 secondsthe way. But when you get the concept down and you stop just thinking that you have to be watching your your TV all day
+8:228 minutes, 22 secondslong and reading the news and you I always say, "Don't confuse me with facts." when you just study the chart,
+8:288 minutes, 28 secondstruly a picture is worth a thousand words.
+8:328 minutes, 32 secondsAwesome. I I think that really uh does a great explanation of it. And this might be one of the things you've kind of modified and update over the year. What
+8:398 minutes, 39 secondsis the key moving average that kind of in stage one we're oscillating around.
+8:438 minutes, 43 secondsStage two, we're trending above. Stage three, the moving average catches up and maybe we're oscillating above and below.
+8:488 minutes, 48 secondsAnd then stage four, we're declining below. As always, you do great leads for me.
+8:528 minutes, 52 secondsSo, here we go. First, without naming any names, I've been to some clients offices and when I look at their
+8:598 minutes, 59 secondscomputer, oh my god, it looks like a spiderweb. There are so many moving averages. You want to keep it simple.
+9:059 minutes, 5 secondsSo, I only use three moving averages, which is the 50-day, the 150, and the 200. Keep it simple. And what
+9:129 minutes, 12 seconds[clears throat] I have changed somewhat, the 200 long term is obviously very important. But where people say to me, "Oh, what you wrote back," and the book
+9:219 minutes, 21 secondswas 1988, um, and the market's changed a bit since then, does it still work? Yes, it does, but it's sped up tremendously. It's not
+9:309 minutes, 30 secondslike your grandfather, your father's bull market in bare markets. So the bottom line is whereas before when it broke the 50-day MA it's oh do a little
+9:399 minutes, 39 secondsbit of reducing in this market the 200 day defines the long term but anything that develops a black cloud even on the
+9:479 minutes, 47 seconds50-day I'm out of there whereas before I reduce now if a stock has been great and then it breaks the 50-day MA I'd rather get whips I'm out and come back to fight
+9:569 minutes, 56 secondsanother day but but people say does it still work yes it does work because supply and demand rich is always supply
+10:0410 minutes, 4 secondsand demand. And psychologically fear and greed never change. When it's gone up, oh, it's fantastic. When it's going down, it's gone to zero and they panic.
+10:1410 minutes, 14 secondsSo, the game is the same. But boy, it's not like when I played in the 70s and 80s. Yep. Perfect. And we were talking a little bit beforehand, and I was talking
+10:2210 minutes, 22 secondsabout how stage analysis was the very first concept taught by Dr. Irwish who first introduced me to trading and he actually had a question for you uh that
+10:3010 minutes, 30 secondsthat he wanted me to ask you about stage analysis. So his question is, Stan, what are the most significant changes in the strategy that you have made since
+10:3810 minutes, 38 secondswriting your book? So you just talked about things gone faster than moving averages. Anything else that's really Not really. I think that's the main key
+10:4610 minutes, 46 secondsyou have to accept. I really liked when the market, you know, was not just press a button and boom, in one, you know,
+10:5410 minutes, 54 secondsthey're buying at 11:00 and selling at 12:00. In the old days, and obviously I'm an old-timer, you really had
+11:0111 minutes, 1 secondspecialists making a book. And even though sometimes you may have said they weren't on the up and up, the bottom line is they made a book and there was, you know, an equilibrium that was made.
+11:1211 minutes, 12 secondsNow there, forget it. It's all programs.
+11:1611 minutes, 16 secondsIt's pressing a button. And even my long-term institutional clients, trust me, because I know what a lot of do, we talk all day long. They're buying in the
+11:2511 minutes, 25 secondsmorning, selling in the afternoon. It's incredible. So, you can't argue with it.
+11:2911 minutes, 29 secondsIt is what it is. But I prefer when it really, and that's all that's changed, you could be a little bit longer term.
+11:3611 minutes, 36 secondsI'm telling you now, in this market, and most of my institutions agree, it doesn't pay to be a long-term investor.
+11:4511 minutes, 45 secondsAnd I'm telling you, buy on Monday, sell on Tuesday. But I'm telling you, even a longerterm investor has to have a sense
+11:5211 minutes, 52 secondsof trading feel because the profit you had on Monday can be a loss by Wednesday.
+11:5811 minutes, 58 secondsYeah, we we saw that last week with with quite some bars. Did we ever?
+12:0212 minutes, 2 secondsYeah, exactly. And one follow up there is we we've talked back and forth and and one other key change I've observed from what you've said is things are a
+12:1012 minutes, 10 secondslittle bit more group minded or or groups are even more important now. Is that true? things can be more bifrocated.
+Chapter 3: Adapting Stage Analysis to Faster Markets
+12:1612 minutes, 16 secondsWe always do great stuff together. I've said that to so many people and you can come up with why it is. It may be because of ETFs, whatever. But I never care why people spend so much time why.
+12:2712 minutes, 27 secondsI'm a pragmatist. I just what is but that is in the old days you'd often see.
+12:3212 minutes, 32 secondsYeah. And you see it a little bit groups could be plus minus, but I'm telling you now when we were bullish on the
+12:4012 minutes, 40 secondssemiconductors, you could have thrown a dot and just one was better than the other. And happily when we put out several weeks ago the sell of the semis
+12:4712 minutes, 47 secondsABCD you name it they all went to heck and that's the way it is. It's the same way when the oils were bullish. Great.
+12:5612 minutes, 56 secondsNow I think a lot of oils are topping out. They're not yet bearish. Well some are in the group but the group is now they're thinning out the herd. So there
+13:0313 minutes, 3 secondsare some bullish some bearish within there. Like oil service is negative.
+13:0813 minutes, 8 secondsSome of the straight out oils are still decent holders. I wouldn't be buying anymore. But anyway, you raised that important point. I think that's one of
+13:1613 minutes, 16 secondsthe strongest things that I can bring to the market. I've been able to show, oh, you know, this is a good group. This is
+13:2413 minutes, 24 secondsa bad group. And that's really important because when most people don't understand we had a mini bull market from I would say late March of this year in I think the real top was mid August.
+13:3613 minutes, 36 secondsIn that four and a half month period, even though we made some really good trades and really good money, there were a lot of stocks that were still going
+13:4413 minutes, 44 secondsdown. It wasn't an a toz monolithic move. Now, I think you're going to get the converse. Even though there's a lot
+13:5113 minutes, 51 secondsof negativity here, and there's plenty of stuff we'll talk about that I'm bearish on. It's not a monolithic bare
+13:5713 minutes, 57 secondsattack. Um I think that probably I've said 65 to 70% of the stocks have seen the high for the cycle but there's still
+14:0614 minutes, 6 secondssome stocks in the software area some that are good. Um also in the transaction and payment the healthc care
+14:1414 minutes, 14 secondsarea has been very positive for us. So there are some sectors but boy if you're in the wrong sectors you take a look I
+14:2114 minutes, 21 secondsfeel so thrilled like we put had put out a cell on Google okay on the alphabet your goggl and boom that blew up and
+14:3014 minutes, 30 secondspeople say oh how did that happen if you look at the chart maybe we can look at it later you'll see it didn't come from nowhere there's antecedence before these
+14:3914 minutes, 39 secondsmajor moves awesome and we're going to get to a bunch of charts which I think will concrete you know good because I think today and again you always do a great job. I think today
+14:4814 minutes, 48 secondswe're not only going to tell what we think but again I think we're going to be educational because you're going to see people think that these moves are
+14:5714 minutes, 57 secondsrandom and obviously now and then there is a surprise you know a thunderbolt happens but you're going to see chart after chart that we're going to show
+15:0515 minutes, 5 secondsthem today was so predictable they're cousins of each other and when you learn how to do proper analysis it becomes straightforward.
+15:1415 minutes, 14 secondsAwesome. Before we get to the charts, we're going to jump right to it. I do want to zero in a little bit on the stage 2A, the transition to stage two,
+15:2315 minutes, 23 secondsand also bases in stage two. What is kind of an ideal breakout look for you that is the best entry point?
+15:3015 minutes, 30 secondsOkay. The best first of all is when if then that's when you have my service any stage 1 2 3 4 I have an A, a B. If
+15:4015 minutes, 40 secondsthere's no way a B, it's theoretically in the middle of the stage. The best we can do. Okay. Now, the ideal is stage 2A. Again, let's go back to the number
+15:4915 minutes, 49 secondswe used before. It made this oscillating base between 8 and 12. Okay. It's being accumulated. When it breaks out above
+15:5715 minutes, 57 seconds12, and let's say the long-term moving average is at 11 12, it breaks above the long-term moving average. At that point,
+16:0416 minutes, 4 secondsthe 200 day is very important. It breaks out above the long-term MA and boom, it also goes above the ceiling of the
+16:1116 minutes, 11 secondsresistance. That's good. Now the next thing most people only talk about I remember when I was a young and my hair
+16:1816 minutes, 18 secondswas black that um I I read in another lifetime Nicholas Dar's book oh how I made $2 million in two minutes and all
+16:2516 minutes, 25 secondsthat stuff but anyway in the old days you'd say okay you you just needed you know to look at at the stocks now you
+16:3316 minutes, 33 secondsgot to be a little bit sharper and say all breakouts it's like all eggs are not of the same quality so if stock A breaks
+16:4216 minutes, 42 secondsout but no volume comes into the breakout. I'd kick it out. You may make a quick lunch but I'd be gone. If volume
+16:5016 minutes, 50 secondscomes in, I always say you want to have a tiger in the tank. If the volume comes in on that breakout, oh, go for it. And
+16:5916 minutes, 59 secondsnow there's a lot of wiggles and jiggles here. First you should do your buying. Yeah.
+17:0417 minutes, 4 secondsThen you may not fill the whole position. So let's say we broke out above 12 and it goes to 12 and a half or
+17:1117 minutes, 11 seconds13. The next pullback not perfectly but should hold near the 12 breakout. If it comes back into 11, I think Houston we have a problem and you start reducing.
+17:2117 minutes, 21 secondsIf it holds like it should, let's say like 12 and a quarter, you do some more buying and then boom, then it takes off and you do more. So you should move
+17:2917 minutes, 29 secondsincrementally, but that's the ideal time to buying. later on when we get what I call stage 2B which is late in the stage
+17:3717 minutes, 37 secondstwo advance at that point it's more for traders than investors there you may get a re you know reconstitution and it
+17:4517 minutes, 45 secondsbreaks out and boom it goes again but there you're taking a little more risk and that's more of a trading deal everyone just want to jump in here real quick and let you know that this episode
+17:5417 minutes, 54 secondsis brought to you by DFW which is the platform I use every single day to find new trading ideas monitor existing positions identify new leading themes
+18:0218 minutes, 2 secondsand analyze the markets. You guys deserve a platform that keeps innovating and brings you the most up-to-date tools to trade the market. And at DFW, almost
+18:1018 minutes, 10 secondsevery single week, we're launching a new feature or system update. Here's what makes DFW different. The screener comes loaded with preset screens from actual
+18:1818 minutes, 18 secondsmarket wizards and top traders. So, you're starting from the setups that the best in the world actually use. And when you're flipping through results, you've got many charts right there, so you can
+18:2618 minutes, 26 secondsvisually scan through hundreds of stocks all at once. That alone saves me so much time every single week. The charting is built for how we actually trade.
+18:3418 minutes, 34 secondsMultiple time frames, unlimited indicators included anchor VWAP, enhanced volume, custom indicators like RMV and the built-in RS rating. You've
+Chapter 4: Identifying Stage 1 Bases and Stage 2A Breakouts
+18:4318 minutes, 43 secondsgot custom dashboards to track the market themes and real-time sector rotation so you always know where the money is flowing. Best yet, we just
+18:5018 minutes, 50 secondslaunched the Deep AI terminal, which brings all your research into Deep View with easy to use preset prompts or your own custom ones. You can even identify
+18:5818 minutes, 58 secondsgap callus with just a right click. The DFW Black Friday sale is live now, so don't wait. Check out the link down below in the description to access our biggest deal of the year.
+19:0919 minutes, 9 secondsPerfect, Stan. So, let's go ahead and run through the current market, what happened this year. Like you mentioned, we had this very strong rally in April
+19:1919 minutes, 19 secondsthrough May. Uh talk us through, you know, how you've observed things and and uh we'll talk about what's going on right now as well.
+19:2519 minutes, 25 secondsGood. Okay. I think this is so important and it goes back to what you rightly pointed out before how stocks are moving
+19:3319 minutes, 33 secondspretty much in sectors and as long as the cues were fine and everything was copacetic it was great but take a look
+19:4119 minutes, 41 secondseven before the debacle of the past several days see the signs of weakness
+19:4819 minutes, 48 secondsthat's great first you broke out to a new high there in early October
+19:5519 minutes, 55 secondsbut you'll note that after that high it then should have just had a little pullback but it came back below the
+20:0320 minutes, 3 secondsprior support if you can show in that early. Yeah, you you're always great.
+20:1020 minutes, 10 secondsThat was that was warning number one.
+20:1320 minutes, 13 secondsThen you broke below the 50-day moving average. That was a big warning number two. Now, this is what's interesting
+20:2120 minutes, 21 secondsbecause follow the bouncing ball after the initial break below the 50-day moving average. Look at how it rallied. And people think these moves are random.
+20:2920 minutes, 29 secondsLook at where it failed. You think that's a coincidence? Boom. Right at the 50-day MA. And then we get hit again.
+20:3520 minutes, 35 secondsSo, they get another chance. Then we get one more rally. It's like, okay, here we go. One last gasp. And these people, I
+20:4220 minutes, 42 secondsalways use analogies. It's kind of like a moth being drawn to a flame. And that's destructive for the morph. This is destructive when you're playing the
+20:5120 minutes, 51 secondsmarkets. Look how it again failed exactly to the silly millimeter right on the 50-day moving average and then boom.
+21:0021 minutesBut now you had a downside gap. Show them the gap. You had a downside gap there which oh, you're already negative. Now you really know you got a problem.
+21:0921 minutes, 9 secondsAnd this is before any election nonsense, whatever you got going on there. And um now you take a look, you know, that was all part of a big stage
+21:1721 minutes, 17 secondsthree distributional top. And now you see in the last few days for the first
+21:2421 minutes, 24 secondstime in a heck of a long time, you broke below the 200 day moving average, now you've migrated from stage three into
+21:3321 minutes, 33 secondsstage four. Now I got so many calls about, well, okay, we've made some money in the short side. Can't we go long now?
+21:4121 minutes, 41 secondsWell, for the hot shot guys who want to play for a day or two, that's their thing. I just covered some shorts because, you know, in the same way trees
+21:4921 minutes, 49 secondsdon't grow to the sky, you when you throw a a spalding down on the floor, usually has a bounce up. So, it's oversold could bounce. But long term,
+21:5721 minutes, 57 secondswhat people don't understand, it doesn't go from the outhouse to the penthouse overnight. You need accumulation. So,
+22:0622 minutes, 6 secondsyeah, I think there'll be a short-term rally, but I think coming back up, show them um trying to come back to the 200
+22:1322 minutes, 13 secondsday MA and that gap that from the other day, I think that probably could be a week or two out from now on that kind of
+22:2122 minutes, 21 secondsa failing rally. I'm going to look to short again. I think that again the same way stage 2A is the ideal time to buy,
+22:3122 minutes, 31 secondsstage 4A early in the declining phase is the ideal time to sell and to sell
+22:3822 minutes, 38 secondsshort. So that'll be another good entry point.
+22:4122 minutes, 41 secondsAnd right now the 200 day moving average and if for everybody this is the 50-day moving average, the red line, the 150day is this blue line and this is the 200
+22:4822 minutes, 48 secondsday just for reference everybody. This uh the 200 day is still rising. Um, how does that kind of play your analysis?
+22:5522 minutes, 55 secondsAnd I know you've talked about the slope of moving averages before.
+22:5722 minutes, 57 secondsYou raised all the good points. So now we're being cute and the fact that the moving average is still rising. Some people think, oh, maybe it's okay. No,
+23:0623 minutes, 6 secondsit's not okay. But it shows it still needs a little bit more testing and development and that we can use to our advantage. So I think that that gives
+23:1523 minutes, 15 secondsyou the likelihood between being oversold shortterm and the moving average still rising. I think there
+23:2223 minutes, 22 secondscould again nothing is guaranteed in life but we're dealing probabilities.
+23:2623 minutes, 26 secondsThe probability is that there'll be one more sucking rally and we'll use it to our advantage.
+23:3223 minutes, 32 secondsPerfect. And um let's bring up the Was there anything else on the cues? Did you want to talk about this rally here or should we jump?
+23:3823 minutes, 38 secondsNo, I think that we've covered it and that this is a bad area. So people should know that because and this is
+23:4623 minutes, 46 secondsI've been through this so many times in my many decades of market playing.
+23:5023 minutes, 50 secondsPeople are always drawn to the stocks that get hit because, oh, it looks cheap. If it was a good buy at 50, it
+23:5923 minutes, 59 secondsmust be a better buy at 35. And that's wrong. We don't want to get into that.
+24:0424 minutes, 4 secondsWe want to buy health, not sickness. So, anyway, that's a bad area. Now, let's go to the IWM. And this is bothersome
+24:1224 minutes, 12 secondsbecause take a look at this and you'll see it's, you know, another area. Just go back a little bit. So yeah, look at
+24:2024 minutes, 20 secondsthe distribution on top. First, look how when it m first when it had a left
+24:2724 minutes, 27 secondsshoulder. If you show them the left Yeah. Then it looked okay. It held near the 50-day MA. It had a false breakdown,
+24:3624 minutes, 36 secondsbut then it moved back above it and boom, there you are in mid August, which I think was the top for so many stocks.
+24:4324 minutes, 43 secondsI can tell you without naming names because I deal with a lot of institutions. That's when the majority of institutions were doing their best.
+24:5224 minutes, 52 secondsAnd now since then, well, happily most of my clients are in good shape, but I've heard on the street that part of this week's tremendous selling, an
+24:5924 minutes, 59 secondsinstitution or two to a hedge fund or two is going goodbye because they're really not following the charts. But anyway, see how you know the market
+25:0925 minutes, 9 secondsgives us a warning and after making that new all-time high. It didn't hold and it quickly reversed and show them there was
+Chapter 5: Risk Management and Stop Loss Placement
+25:1725 minutes, 17 secondsa little downside gap right here.
+25:1925 minutes, 19 secondsYeah, right there. You got it. That's like to use a crude analogy almost an early warning heart attack. That shouldn't have happened after just
+25:2825 minutes, 28 secondsmaking a new all-time high. So that first is like, hey, I get a bad feeling. But this is what people have to learn. It's not an all or month nothing thing.
+25:3725 minutes, 37 secondsIt's a daybyday. We're fight as we fight the battle. Now look the next thing that happens. Oh, you break the 50-day moving
+25:4425 minutes, 44 secondsaverage. Oh, now you really got some problems. Okay, then take a look after
+25:5125 minutes, 51 secondsit breaks the 50-day MA again. Where did the rally fail? Right beneath the 50-day moving average. Boom. How many times do
+26:0026 minuteswe have to have warnings? Then it goes to heck. Now you show them it comes all the way down and tests and breaks
+26:0926 minutes, 9 secondstemporarily the 200 day moving average but at that point you were wildly oversold. Now from a short-term point of
+26:1626 minutes, 16 secondsview it then moved back above the 200 day MA and this is why you have to know life as well as playing the market is
+26:2426 minutes, 24 secondsnot perfect. We have to be on top of this. So okay it improved short term but still the 50-day moving average was
+26:3126 minutes, 31 secondsdeclining. It failed near the 50-day MA the first time. The second day it picked its head up for one hour and then boom,
+26:3926 minutes, 39 secondsthe next day it broke below it. Now again, it's against the prior low, but you don't want to buy this, I think. And
+26:4726 minutes, 47 secondsthis will tell us for what's coming up in the week now, Monday, Tuesday, whatever. Let's separate the shortterm,
+26:5526 minutes, 55 secondswhich is the one on the RTER scale from the 10, which is the long term.
+26:5926 minutes, 59 secondsLongterm, this is cooked. shortterm if it breaks below I remember it it's bad when I'm falling asleep at night I
+27:0727 minutes, 7 secondsremember these darn numbers if it breaks below 2716 2716 closes not just intraday closes
+27:1627 minutes, 16 secondsboom we're going right down I think if you want to have a shortterm rally this week if we don't break 2716 or if this
+27:2627 minutes, 26 secondsis important if intraday it breaks but then you close at the end of the day back above that level. I
+27:3327 minutes, 33 secondsthink you're putting in a short-term bottom and then let's go again.
+27:3727 minutes, 37 secondsProbabilities, you got it. Where would you likely rally? A rally would likely be toward the 200 day MA, which again is still slightly rising.
+27:4727 minutes, 47 secondsAnd that again will be another good sell point. So, this is an important thing.
+27:5127 minutes, 51 secondsI've played Marcus for a long time. I got to tell you, I know you're terrific in this. I've never seen so many fast short whipsaws back forth yo-yo action.
+28:0228 minutes, 2 secondsBut as difficult as it is if we really don't pay attention to the news and we
+28:0928 minutes, 9 secondsdon't listen to what our brother-in-law is telling us what to do or even a lot of times your broker and you just that's
+28:1728 minutes, 17 secondswhy I do my best work at night not during the day when I'm getting all the phone calls but I can just stare late at night and I work crazy hours and you
+28:2628 minutes, 26 secondsjust look at the chart it really becomes pretty emblematic what's likely to happen. So now we've got a game plan.
+28:3328 minutes, 33 secondsLongterm we don't like it. Shortterm, if this level holds, hey, you're going to get a bounce. Fine. Use it to your advantage. But don't think that
+28:4128 minutes, 41 secondseverything's going to be happy at the seashore. And once the rally is out of the way and you've worked off the oversold this, if then maybe it's two or
+28:5028 minutes, 50 secondsthree weeks from now, you close below that 2716.
+28:5428 minutes, 54 secondsBoom. As bad as the market's been, it'll only get worse.
+28:5828 minutes, 58 secondsYeah. And I love how in GTA you do long-term, intermediate term, and short term. I think as a trader, that's such
+29:0629 minutes, 6 secondsan important perspective to take. So, you know, you know, there's all these forces and momentum going on in the markets, and you have to keep that longer term. You know,
+29:1429 minutes, 14 secondsagain, that's why I love doing interviews. You get it? So many people lose sight, and that's why I sequence things that way. And I'll be honest, I
+29:2329 minutes, 23 secondscan be as emotional as the next person, but this is the beauty of my system and this is how it's evolved over my many decades of playing. You got to put your
+29:3229 minutes, 32 secondsemotions on the side, which we all going to be emotional. And you take a look and say, what are the likely probabilities?
+29:3929 minutes, 39 secondsAnd again, I always talk in analogous form. And sometimes, I mean, most of my clients are used to me and they laugh
+29:4629 minutes, 46 secondswhen when when I say, but some of them I have a strong ego. I can be wrong. I say I blew it. Boom. when I learn from it.
+29:5229 minutes, 52 secondsBut some of them don't like I'll say if I think it's a really bad idea, I'll say, you know what, that's like getting hit
+29:5929 minutes, 59 secondsin 20 in blackjack. You may pull an ace, but it's a stupid bet. And it's the same way in the market. A lot of these things
+30:0730 minutes, 7 secondsI hear people say, Stan, I see what you're seeing in the chart, but I just spoke to the company. I just heard this.
+30:1330 minutes, 13 secondsI just I think at the end of the day, the tape tells all. And that's why in many a day ago I retired the
+30:2130 minutes, 21 secondsprofessional tape reader. Gee, only 26 years ago in 2000, but at the top of each issue, I can see it now on the left
+30:2930 minutes, 29 secondshand side of the tape reader, I had the tape tells all. And that really is not just a cutesy phrase, it's at the end of
+30:3630 minutes, 36 secondsthe day what it's all about. So that's how we remain unemotional and that's why you stop etc. Because all of us are
+30:4430 minutes, 44 secondsemotional. When you see like if you got a stock and then the market starts getting hit, we all get that oh tight feeling in our stomach. But when you
+30:5130 minutes, 51 secondsstep back and have a perspective, you can kind of see, okay, short-term, long-term.
+30:5630 minutes, 56 secondsAwesome. And uh we're going to talk about Micron later, but just to bring up the memory names, I think there's a great example. You know, these reported like the most amazing earnings you've
+31:0431 minutes, 4 secondsever seen growth off the charts, but what is the chart telling us, right? And it's it's been in a stage two uptrend
+31:1231 minutes, 12 secondsfor quite some time. Uh so this is a great example I think and we'll go through micron.
+31:1631 minutes, 16 secondsBut since you put but since you put this up this is such a go back to the SNDK. Put it up. Look at it.
+31:2331 minutes, 23 secondsFirst look where you made the high. That was so many months ago. Yeah.
+31:2931 minutes, 29 secondsRight. Then it got hit and broke the 50-day MA and it had a you use a support to 150. Then it had one last Okay, here
+31:3731 minutes, 37 secondswe go. One more rally and look at how with all the good news that top was so
+31:4531 minutes, 45 secondsfar below the prior low that was a warning and then boom once you broke the 50-day MA
+31:5231 minutes, 52 secondsand then the 150 and 200 and now in spite of the good earnings there people will say what happened and see this is another thing sometimes people don't
+32:0132 minutes, 1 secondmean to be but it's almost like childlike why is the sky blue they want to know why did the stock go down again they think I'm being facitious. I'll say
+Chapter 6: Analyzing Market Indices: QQQ vs. SPY
+32:0832 minutes, 8 secondsmore sellers than buyers. The bottom line is don't always look for a reason.
+32:1332 minutes, 13 secondsSometime it's just because supply and demand has gone against you and that's it. But too many people spend time why
+32:2232 minutes, 22 secondstrying to figure it out instead of reacting. My thing is a why. Mine is what do we do? Exactly. And just to point out, I just noticed this. You've
+32:3032 minutes, 30 secondsgot another kind of failed breakout right here through this level. Then it tries to rally. You've got an attempted push higher here and it just can't
+32:3832 minutes, 38 secondsstick. There's just signs of weakness as it starts breaking lower even before it gets below the 50-day. You know, this day right here doesn't follow through to
+32:4632 minutes, 46 secondsthe upside. This move higher and then we lose it gap below the the 50 SMA. So, yeah, just right. And that's great on your part.
+32:5432 minutes, 54 secondsAnd that's why I don't want to be a wise guy because I'm telling you only the liars always right. There's a reason why we've had such a wonderful record over
+33:0233 minutes, 2 secondsthe decades is because I never like people will say to me because we've had tremendous caller having been bearish
+33:0933 minutes, 9 secondsyou know since that mid August and having gotten the semiconductors head but I always say the market truly
+33:1733 minutes, 17 secondsforecasts if you look what's going to happen now once in a while we'll be whipsaw nobody's always right but if you take a look I think people who are
+33:2533 minutes, 25 secondswatching this today not only are We're showing them what's happened, but we're showing them how they can know in the
+33:3433 minutes, 34 secondsfuture what's going to happen. And it's a teaching thing. If you take a look, we'll show you chart by chart. These
+33:4133 minutes, 41 secondsmoves didn't happen by accident. But people were so busy asking why and listening to their broker and looking
+33:4933 minutes, 49 secondsfor news or whatever. Forget it. This is why I've learned. I'll tell you one last thing. Um, it was many a year ago. It
+33:5733 minutes, 57 secondswas back in the 80s. I remember I don't know who I was doing. I used to do a lot of interviews. I was doing an interview with a guy and he said to me, "Stan,
+34:0434 minutes, 4 secondswhat did you do to learn to become so successful in the market?" He thought I was being facitious, but I was answering honestly. I said, "I had to learn to put
+34:1234 minutes, 12 secondsmy economics degree in the side. Most people don't know I have a degree in economics." You economists make the worst investors because they're not in
+34:2034 minutes, 20 secondssync with what's happening in the market. So the bottom line is it isn't just a phrase. The tape truly does tell
+34:2834 minutes, 28 secondsall and that's why you should be I'm 100% technical.
+34:3234 minutes, 32 secondsPerfect. Well, let's jump back to spy quickly. Run through some uh we'll get to some sector ETFs as well and then jump through a bunch of individual case studies.
+34:4134 minutes, 41 secondsI'm glad you put up the spy. Now look at it. I had them in my I do a daily update Monday, Tuesday, Wednesday, Thursday. I take a break on Friday night because I
+34:5034 minutes, 50 secondsstart working my weekend update which I just finished. Don't ask. We go for 48 hours. But anyway,
+34:5734 minutes, 57 secondsin Thursday night's update, I showed them I said, "Now take a look at two charts." I had them I said, "Stop
+35:0435 minutes, 4 secondsreading for a minute. Look at the cues which you rightly put up." And that showed them, hey, we got a problem here and you sell the rally. But then I said, "Now take a look at a second one." And
+35:1335 minutes, 13 secondsthis is great. despise. Even though this is rolling, this hasn't yet moved into stage four. And I said, we were asked so
+35:2035 minutes, 20 secondsmany times this week, where is a rally going to come from? And I said, nobody knows for sure. But I told him what to watch, so we'll know when it's
+35:2735 minutes, 27 secondshappening. And I said, on Thursday night, if the market wants to have a short-term bottom, look at the spies.
+35:3535 minutes, 35 secondsAnd it was one inch above. Show them there. It was one inch above on Thursday night after that debacle. It was one
+35:4135 minutes, 41 secondsinch above the 200 day moving average. Y not surprisingly on Friday even though it was a very mediocre rally it tried to
+35:4935 minutes, 49 secondshold. Now we watch again I remember the level if the spies break below I think it's 725 hell's going to break loose.
+35:5935 minutes, 59 secondsY if which is more likely but we'll see.
+36:0436 minutes, 4 secondsMine is not to forecast and that's why I've had such a good record. I do less forecasting and more analyzing as the cards come out of the deck. Other guys
+36:1336 minutes, 13 secondspredict that at 2:00 this is going to happen. Whatever. The bottom line is if we don't break below the 725 level in
+36:2236 minutes, 22 secondsthe next session or two, Monday, Tuesday, I think they get an oversold bounce. So that'd be great. If the wrong thing happens and this closes below its
+36:3136 minutes, 31 secondslevel and we spoke before about the rut that breaks and close below its level, forget it. Oversold or not, it's going
+36:4036 minutes, 40 secondsto be it can get oversolder, right? And that's what people don't realize. That's a great thing you said in a bare market and that's why people get hurt so badly in a bare market.
+36:5036 minutes, 50 secondsCheap often gets cheaper.
+36:5236 minutes, 52 secondsYep. Love that. Perfect. Well, let's jump to some uh some sector ETFs here.
+36:5736 minutes, 57 secondsWe've got IBB, we've got XRT as well, socks. Uh here's IBB if you want to talk about Sure. this area. Let's take a look. Now, the
+Chapter 7: Sector ETF Studies: IBB, SOXX, and XRT
+37:0537 minutes, 5 secondshealthc care and along with our many biotechnology stocks have been fantastic winners for us over the past several months. And this is why I want to show
+37:1337 minutes, 13 secondswhat I said before that we're not yet in an a toz monolithic bare market. You just have a lot of bearish charts, but
+37:2137 minutes, 21 secondsthere are still some golden nuggets there. So anyway, the IBB is still okay and if it can continue to hold its
+37:3037 minutes, 30 seconds50-day moving average there in the next few days, I could see another rally coming. So that's a good area versus I don't know if you can put up the SOXX.
+37:3937 minutes, 39 secondsYep.
+37:4037 minutes, 40 secondsPut Okay, just contrast. This is why people will make a mistake. They'll say to me, Stan, what do you think about the market? And I say, wait a second, what
+37:4937 minutes, 49 secondspart of the market are you talking about? The health care. A lot of my biotechs though, even in the biotech area, they're starting to thin out the
+37:5737 minutes, 57 secondsherd and there's less bullishness. So, you have to be more careful than before.
+38:0138 minutes, 1 secondBut you take a look, say that's still a good chart. Boom. We looked at a good chart. Now, look at the socks, which we've been negative on. Oh my god. Take
+38:0838 minutes, 8 secondsa look. This is stage four classic textbook all the way. It's a disaster again. Oversold. We could get a rally,
+38:1638 minutes, 16 secondsbut this is not going to turn long-term bullish overnight. So when we start doing this kind of work, the market
+38:2338 minutes, 23 secondsstarts to make sense to people. But again, you know, when in the old days when I was young and foolish, I used to
+38:3038 minutes, 30 secondsprolitize and I wanted everybody to become a technical analyst. Now I'm happy that most people don't believe me
+38:3738 minutes, 37 secondsand most I love these guys and the institutions who write and show, oh, there's nothing to technical analysis.
+38:4438 minutes, 44 secondsThat's good because if now I realize if everybody followed Rich and Stan, who would we sell our bad stocks to?
+38:5138 minutes, 51 secondsRight. Exactly. Uh and bring up XRT.
+38:5438 minutes, 54 secondsThis is another spot that's shown some strength over the last that we've seen.
+38:5638 minutes, 56 secondsExactly. This is this is the retail and even though we put in a short-term top there on Thursday, this is still good.
+39:0339 minutes, 3 secondsAnd as it comes in, this is another good area. So retail has been a good area that I still like the software, some healthc care, as I said, the transaction
+39:1239 minutes, 12 secondsand payment. Those are a couple of good areas, but they're becoming less and less, but you know, if we do our work,
+39:2039 minutes, 20 secondswe're still not in an a toz bearish aer climate.
+39:2439 minutes, 24 secondsPerfect. Well, let's jump to some of the names you've been covering both to the long side and the short side. And we'll start with A&DG uh in the industrials.
+39:3339 minutes, 33 secondsUh that's been look at this trend. I mean, what what a move so far. So, break us down for this. Right. Okay. Let me tell you quickly.
+39:3939 minutes, 39 secondsAnd again, I'm happy. I don't mean to brag because trust me, you know, I think I'm right eight out of ten times, but again, only the liars are always right.
+39:4739 minutes, 47 secondsBut we've had tremendous amount of wins here in the last several months, even with the market being a problem. And again, it's predictable because these
+39:5639 minutes, 56 secondsare stocks that we recommended. And look how like an obedient child, it's always stayed not only above its rising 200 day MA, but this has been great for us. It's
+40:0540 minutes, 5 secondsheld above its 50-day da da da. So, that is not an accident that it's been one of our big winners. And we got a couple of
+40:1340 minutes, 13 secondsothers. Let's show them because they're all cousins of each other. And if you look at it again, I'm showing you these
+40:2040 minutes, 20 secondsnot to brag. I'm showing you because a you have to learn that even when the market is rough, if you follow the discipline, there are plenty of wins.
+40:2940 minutes, 29 secondsAnd on top of that, if you really look at the charts that Rich and I are showing you, each one is a cousin of each other because they have certain formations. Now, this APN is perfect.
+40:4040 minutes, 40 secondsLook at, as I was talking before about a stage one base. Look at how go back.
+40:4640 minutes, 46 secondsThat's it. How it made that sideways stage one big base. Then look how it broke out into stage 2A. Show them that
+40:5540 minutes, 55 secondsyou got Look at the volume. how at that time the volume did come in and boom, it it worked. It's been a big winner. And
+41:0341 minutes, 3 secondseven when it corrected because it's not going to go straight up, look how it respected the 50-day moving average.
+41:1041 minutes, 10 secondsIt amazes me after all these years how technicals still work. And yes, you have
+41:1741 minutes, 17 secondsto be sharper and faster than in the 80s and 70s, but it still works. But, you know, we're earning our money the oldfashioned way.
+41:2441 minutes, 24 secondsYep. And would this secondary consolidation still be stage 2A? How long is a stage No, no, no, no. Let's go through this.
+41:3141 minutes, 31 secondsThat's a great question. 2A was when it first broke out. Gotcha. Then it's in stage two. Now, after this kind of a
+41:3841 minutes, 38 secondsmove, I think we're nearing stage 2B, late in stage two for sure. It's still a hold, but now if you want to put new
+41:4641 minutes, 46 secondsmoney to work, I'd rather f show them where it first broke out. I'd rather do find another stock hopefully that's
+41:5341 minutes, 53 secondsfirst moving into 2A where the riskreward is more in our favor. This is more like okay we've hopped on let's ride it but we're taking a little more risk as it becomes extended.
+42:0442 minutes, 4 secondsAwesome. Perfect. Yeah know extension from the 50-day right here a little bit similar to that and it's already had a heck of a move.
+42:1042 minutes, 10 secondsYep. Perfect. All right. He's ARDT. Look at the volume coming in recently this and this is great again. Take a look the
+42:1842 minutes, 18 secondsbeautiful base. Look how it first broke out, you know, a few months ago from the base. Now look how in the last few days
+42:2742 minutes, 27 secondsin the middle of a very, very bad market. It's in the right group. Healthc care boom. Look at how it gave a reby recommendation, a reconfirmation there.
+42:3942 minutes, 39 secondsAnd look how that was on Wednesday when it broke out through that little ceiling on Wednesday as you rightly point out.
+42:4642 minutes, 46 secondsLook at the volume coming in. That's a tiger in the tank. And then on Thursday, look at the upside gap. Happily, this has been another great win for us.
+42:5542 minutes, 55 secondsWell, on Thursday, the rest of the market is just and that's amazing. While the market crashed on Thursday, look at how this
+43:0343 minutes, 3 secondsneedle in the hay stack did its own thing. And again, it's not coincidental that it wasn't this chart wasn't in the
+43:1143 minutes, 11 secondssemiconductor group. It was in the healthcare group. That's another thing.
+43:1543 minutes, 15 secondsWe're talking about a lot of things here.
+Chapter 8: Long Case Studies: Technical Setup Breakdown
+43:1843 minutes, 18 secondsI wrote in my book, The Forest for the Trees approach. We can come back to that later, but basically I first want to have the market where possible behind
+43:2743 minutes, 27 secondsme, then a good group, and then boom, you look at the individual stock. And if you have two, this is an important lesson for them. If you have two equally
+43:3543 minutes, 35 secondsbullish charts, but let's say one was in a crummy group and one is in a group that we're very bullish on, I know where I put my money.
+43:4343 minutes, 43 secondsYep. Perfect. And just to laser in on another concept here for this one. Um, was the buy point right through these highs here on this day? And where would
+43:5143 minutes, 51 secondsyou kind of put your stop loss? Is it below this kind of mini cons? Actually two buy points. First shown when it came out and went into 2A when it broke that is it right here.
+44:0244 minutes, 2 secondsYeah. Yeah. Yeah. Okay. And you had a little increase in volume, but that was a long-term buy. Then it moved up. Then it reconsolidated. And yes, you're spot
+44:1044 minutes, 10 secondson coming through that line. Perfect horizontal line on volume.
+44:1744 minutes, 17 secondsThat was a repeat buy signal. And you got to be honest. You didn't know it was going to be as dynamic as this. But again, using common sense, when I used
+44:2544 minutes, 25 secondsto be on the seminar circuit, I kided around and said common sense is a rare commodity on Wall Street. When you use
+44:3244 minutes, 32 secondscommon sense, the market is crashing and this is breaking out on volume. You don't have to be an Einstein to think like, hey, something's going on there.
+44:4144 minutes, 41 secondsYep. Perfect. All right, let's jump to BSY here. Another beautiful stage one.
+44:4744 minutes, 47 secondsAnd is the breakout buy point right around this area where where were you guys kind of Exactly. Well, long-term investors
+44:5444 minutes, 54 secondsstarted doing buying where we first put it out. It came through the 200 day there. Show them. Yeah. Not there. The next one. Yeah. Right. Right. Right.
+45:0345 minutes, 3 secondsOkay. came out through there and then after it made that little reconfiguration there and then it broke out and the volume started picking up.
+45:1045 minutes, 10 secondsBoom. And then when you went through go above the prior important high to the left which was a couple of months ago.
+45:1945 minutes, 19 secondsNo, no. Go to Yeah. Yeah. Right there. Go up. Yeah. Yeah. Yeah. Yeah. Yeah.
+45:2345 minutes, 23 secondsThat's it. When it moved above there, that's when it really become super interesting. And look how after that
+45:3145 minutes, 31 secondslittle rally there, where did it correction hold? Right on the level. And then the rest is history.
+45:3745 minutes, 37 secondsAnd look at the low volume on the pullback. Just very constructive price and volume.
+45:4145 minutes, 41 secondsRight. Terrific. And this is what people don't learn. So this is why I want to show them today chart after chart when
+45:4845 minutes, 48 secondsyou really can learn proper pattern recognition. Yeah, I'm not going to lie and say it's easy,
+45:5445 minutes, 54 secondsbut the game becomes so much more fil and so much more profitable.
+46:0046 minutesPerfect. And on the sell side, you know, we got really extended here. We had a big downside reversal bar for traders.
+46:0646 minutes, 6 secondsThat might be a 100%. Again, you know, trees don't grow to the sky. And look, that's you you always raise good points. Look at that
+46:1446 minutes, 14 secondsgap that took place on Thursday. Now most people don't understand a gap that
+46:2146 minutes, 21 secondshappens ear when it's first yeah great a gap that's happening early in a move that's very favorable that's the start
+46:3046 minutes, 30 secondsbut when a gap happens well into a move that's usually a sign of a little bit of exhaustion and from a trading point it's
+46:3846 minutes, 38 secondsnot the end of the stock but from a trading point of view between it's well above its 200 day MA boom you have a big
+46:4746 minutes, 47 secondsrun. Boom. You have a gap. Hey, profit taking is not a dirty word. That's what you have to do in this market. You do some incremental reducing. Not blowing, but reducing.
+46:5646 minutes, 56 secondsPerfect. Well, let's run through a bunch more example here. Here's Costco breaking through the 200 day moving average right here. Acting great. Um, yeah. Break us down. Anything else?
+47:0547 minutes, 5 secondsAnd this is great because we were negative on Costco. Okay. And again, nobody's gonna be perfect, but look how
+47:1347 minutes, 13 secondsCostco fouled up, turned negative, broke down, and look how when it came down to its
+47:2047 minutes, 20 secondslow, oh, it was a disaster. But then show them a little baby base that formed there. And we didn't buy it, but we
+47:2947 minutes, 29 secondscovered shorts in that little reverse head and shoulder bottom. Yeah, you got it right down there.
+47:3547 minutes, 35 secondsMhm. So it start, you know, things have foreshadowing. It started to shape up.
+47:3947 minutes, 39 secondsThen it moved above the 50-day MA. Oh, then there was a little upside gap there. Oh, then boom, it suddenly moves
+47:4647 minutes, 46 secondsabove the 150 and 200. Okay, you know that's the bell ringing and then take a
+47:5247 minutes, 52 secondslook after it has its first big run. The correction held well above the 200 day MA and then boom, another upside gap.
+48:0048 minutesAnd that's good because that gap wasn't late. That's an early gap. But now take a look after we've had another beautiful
+48:0848 minutes, 8 secondsmove on Thursday. Look at you have again just like with the prior chart. This is
+48:1448 minutes, 14 secondsa trader trick. A little bit of a reduce because you've now got extended. You
+48:2148 minutes, 21 secondshave a gap and then boom in the next day not surprisingly it's down while the market's up. Perfect. Well, let's run through these. We got a plenty to cover
+48:2948 minutes, 29 secondshere. So, here's EPA, EPAM, and uh a nice transition from stage four almost into stage one and now popping
+48:3848 minutes, 38 secondsabove the 200 day moving average and a nice gap up here on Thursday.
+48:4148 minutes, 41 secondsExactly. Exactly. And we had traders just take a few chips off, but coming back in and trying to cover the gap and show them right there where a pullback
+48:5048 minutes, 50 secondsis likely to hold would be by the gap there.
+48:5348 minutes, 53 secondsThat will be another chance to buy again. And it's in a good group.
+48:5848 minutes, 58 secondsinformation technology is a good group and this is another interesting thing people believe so many shibiliths in the
+49:0549 minutes, 5 secondsmarket cliches they think oh all gaps have to be covered not true I would say probably 85% maybe 90% of gaps get
+49:1449 minutes, 14 secondsfilled and that's the way it is but the 10 or 15% don't get filled on the upside or downside lead to very as you know
+49:2249 minutes, 22 secondswell it you will know it's a ve very powerful signal and most people think absolutely fold. I remember when I was
+49:3049 minutes, 30 secondsfirst coming into the market back and I was playing losing money before I became really good with the technicals in 1962.
+49:3849 minutes, 38 secondsThe Cuban missile crisis there's a gap at like 565 in the Dow was never filled.
+49:4549 minutes, 45 secondsPeople wait for that to be filled and missed a lot.
+49:4749 minutes, 47 secondsYep. Awesome. All right, we got GDYN, another information technology. We're seeing that group acting great. And look at this. Look at this move. Wow.
+49:5649 minutes, 56 secondsOh, great. This is one of our big winners even in a tough market. Okay.
+50:0050 minutesNow again first show them so you get the feel. That's what I want to inculcate to people today to get a feel. I can teach
+50:0850 minutes, 8 secondspeople to be mechanical stage two stage one but a feel is something different when you start to see like ooh a big
+50:1750 minutes, 17 secondsbase. Hey it's now getting ready to break out. Oh upside
+50:2450 minutes, 24 secondsgap. Oo good volume. The whole thing worked perfectly. One last thing on GDYN. We've had clients do some profit
+50:3250 minutes, 32 secondstaking. Again, common sense. I love the stock. Trees don't grow to the sky. When you see something that extended, profit
+50:4050 minutes, 40 secondstaking is not a dirty word. And I think it'll become first of how trim it. I think it become a buy again where you have your line as it tries to come in
+Chapter 9: Shorting Strategy: Spotting Stage 4 Breakdown Signals
+50:4850 minutes, 48 secondstoward the gap. I don't think it's going to cover the gap. As it comes in there, buy it again. Let's move forward. per IBTA here.
+50:5650 minutes, 56 secondsSame song, different verse again. Volume breakout, boom, short-term extended.
+51:0251 minutes, 2 secondsTake some chips off coming in. I don't think it's going to cover the gap as it comes in toward the gap. Good chance to buy it again. Let's look at another winner.
+51:0951 minutes, 9 secondsJust uh quickly, was the buy point through the 50 SMA on volume on this on this gap up here or Yes. Yes, that was the first buy point.
+51:1651 minutes, 16 secondsAnd show them the second buy point of recent vintage.
+51:1951 minutes, 19 secondsYep. Perfect. All right. We've got MCK here, another healthcare name.
+51:2451 minutes, 24 secondsAgain, not a coincidence. That group is very pregnant, ready to pop. Great long-term, terrific. Short-term, it got
+51:3251 minutes, 32 secondsextended. We did some trimming. I think it's going to come in. And show them.
+51:3651 minutes, 36 secondsThis is another thing. Show them, Rich, where it's likely to pull back to. Okay.
+51:4151 minutes, 41 secondsWhen you get that feel, that's good. I think the prior go up toward the re the recent high toward the recent breakout. Yeah. You
+51:5051 minutes, 50 secondsgot to go to the little left. Yeah, there's a symmetry to these moves. So, it broke out. It should not come all the
+51:5751 minutes, 57 secondsway back to the recent low. It should only come toward that prior high. If it comes in too far, that would tell you,
+52:0452 minutes, 4 secondsyou know what, it's not as good. You don't want to buy more.
+52:0752 minutes, 7 secondsPerfect. And you've got a little 4B minus here a little bit and then uh through the 200 day moving average.
+52:1252 minutes, 12 secondsWhere were you guys kind of looking to accumulate either from an investor or trading perspective? Well, originally we wanted it when it first went into stage
+52:1952 minutes, 19 seconds2A coming out through there. And then when you had the upside gap and it broke out a second time, show them over the air right here.
+52:2852 minutes, 28 secondsRight. Right there. And that was the third time. But now I think at this point I'd this is now becoming a later
+52:3652 minutes, 36 secondsstage two. I'd hold it, but I'd look for something that's a little bit more timely.
+52:4052 minutes, 40 secondsPerfect. All right. Well, and we've had a lot of these. Now, let's go on and see the point I want to make today. In the middle of this market, it is truly a split market and they should
+52:5052 minutes, 50 secondsnot just talk about quote unquote the market. Let's look at some of our cells that have worked out fantastically. Yep. So, here we go. Look at ACMR.
+52:5952 minutes, 59 secondsYep. And this was an information technology.
+53:0253 minutes, 2 secondsIt bucked the group. Take a look how it went from the penthouse to the outhouse.
+53:0853 minutes, 8 secondsLook at way back when it was a terrific looking stock. how it first broke a little head and shoulder formation in
+53:1553 minutes, 15 secondsthere. Then it broke the 50-day MA, then the rallies were failing near the 50-day
+53:2153 minutes, 21 secondsMA, then boom, it broke the 200. You do not want to bargain hunt in this stock. Boom.
+53:2753 minutes, 27 secondsPerfect. Where would be the short sell that you guys were looking for here? Is it as soon as it broke the 200 day MA?
+53:3353 minutes, 33 secondsGotcha. Perfect. All right, we got ADA, another infoch, right? Take a look. And that shows even the group you had good and bad. Same
+53:4153 minutes, 41 secondsthing. Look at this series of lower peaks.
+53:4553 minutes, 45 secondsThat was an early warning. And then when it broke below, you see there the the longerterm moving average. Boom. It went
+53:5353 minutes, 53 secondsto heck and again with a downside gap. Let's look at another one.
+53:5853 minutes, 58 secondsAMKR. Another infoch. It's amazing how even in the same group you've got you've got such split action. Right. Exactly.
+54:0554 minutes, 5 secondsShow them. This is beautiful. It really is like the hunchback of Notre Dame.
+54:0954 minutes, 9 secondsLook at the head and shoulder formation there. You You know, you had the left a series of on the left side of like triple left shoulder, then you ran up to the head.
+54:2054 minutes, 20 secondsMhm. Then you had downside gap right here.
+54:2254 minutes, 22 secondsRight. Right. Right. Then you had the off right shoulder and then boom, you have a downside gap. Each of these
+54:2854 minutes, 28 secondsthings, look, wasn't waiting for the election or any news. It's been forecasting for quite a while. It doesn't happen overnight.
+54:3854 minutes, 38 secondsPerfect. All right, we've got as here. Yep. Another one. Top. Yep.
+54:4454 minutes, 44 secondsLook at how And this is why you have to be on top of it. Take a look how if you made when it made that new high there,
+54:5154 minutes, 51 secondsit was looking okay. Then look at how it quickly first had the downside gap which is showing them right. That was a
+54:5954 minutes, 59 secondswarning. Then it starts crashing and it breaks below the long-term moving average. Then you have one more last gas
+55:0755 minutes, 7 secondsrally and it just gets slightly above the 200 day. Then boom, it breaks one more time and it's done. Each of these
+55:1455 minutes, 14 secondsthings and that's why you have to be so fast this market. Each of these things are rather predictable.
+55:1955 minutes, 19 secondsYep. And resistance at the 50-day all these times. All the look at it. It's like a magnet.
+55:2555 minutes, 25 secondsYep. Perfect. All right. We've got BLK here.
+55:2855 minutes, 28 secondsYep. Again, take a look. First you have the latest rally that went to up. didn't make a new high. Okay, you watch it
+55:3755 minutes, 37 secondscarefully. Then it comes down and it broke that important 200 day MA and it did it on a gap and volume starts to
+55:4555 minutes, 45 secondspick up and it's not surprising that you Houston, we've got a problem.
+55:5055 minutes, 50 secondsYep. And on on a short as it breaks below the 200 day moving average, where are you covering the short if you're wrong uh to make sure you're preserving
+55:5855 minutes, 58 secondsmost of your capital? Well, I would above the 150 I would take at least half off.
+56:0656 minutes, 6 secondsAbove the 50, I take the other half off.
+56:0856 minutes, 8 secondsGot since it's so close. And now we did cover some on Thursday and Friday because again, just like trees don't
+56:1656 minutes, 16 secondsgrow to the sky, oversold doesn't go forever down, but you sure don't want to buy this. Yep. Perfect. And I love kind of the feel that you can express here
+56:2556 minutes, 25 secondswith the charts. there's like a eb and flow the the normal action that what should happen and we're never going to be right but you have an expectation
+56:3356 minutes, 33 secondsright and but that's the amazing thing I really think if you have the proper discipline we can be right eight out of 10 times and you know what keep that up
+56:4156 minutes, 41 secondsand at the end of the year all you need is a creative accountant there you go perfect all right we've got Camt here another info
+56:5056 minutes, 50 secondsyep okay look at the series show them the series of lower peaks Mhm. Show them the declining 50-day.
+56:5956 minutes, 59 secondsYep.
+57:0057 minutesNow look, then it breaks the 150, the 200, and oh, it's just terrible. And the
+57:0757 minutes, 7 secondsamazing thing, look at the heavy volume in the last few days. So many people are rushing to buy bargains. And this is why
+57:1657 minutes, 16 secondspeople, there's two reasons people lose so much in a bare market. First, because they don't get out properly. But then they compound the felony because as I
+57:2457 minutes, 24 secondssaid before, Rich, oh, if I bought it at 50, it must be a better buy at 40. They average down and that's such a
+Chapter 10: Managing Pullbacks and Secondary Consolidations
+57:3257 minutes, 32 secondsdestructive tactic. I like to average up. I think that's the healthy way to play the market.
+57:3757 minutes, 37 secondsExcellent. Completely agree. All right, we've got uh industrials, cat, cat, this been another great shot for us.
+57:4457 minutes, 44 secondsTake a look and again show them sort of like the hunchback of Notre Dame. You have the funny head and shoulder, big left shoulder, head and then just a
+57:5357 minutes, 53 secondslittle right shoulder. You had the warning, you broke the 50. The 50 quickly starts declining. Rallies are failing near the 50 and then boom, once
+58:0258 minutes, 2 secondsthere you broke that's 4A. Once you broke the 200 day, it hasn't stopped falling. It's a disaster.
+58:0858 minutes, 8 secondsExcellent. And we've got ECG. This this had been a great one that I've been watching all through this uptrend. But uh yeah, from the penthouse to the ow
+58:1658 minutes, 16 secondshouse real quick with this right and again it didn't happen Monday going to Tuesday. Look at all the
+58:2358 minutes, 23 secondsforeshadowing the series of lower highs breaking first the 50 the 50 rolling over. I mean this is what we're doing
+58:3158 minutes, 31 secondsfor them today. This is I'm telling I'm going to be egocentric. I think we are doing a great thing because we're not only predicting that I think yeah we
+58:3958 minutes, 39 secondscould have a short-term rally. I think the months ahead are going to be very trying, but we're also doing a teaching lesson where if they can take this away
+58:4758 minutes, 47 secondsfrom what we're doing today, they're going to be better than they were last week.
+58:5158 minutes, 51 secondsExcellent. That's the goal. Perfect. Do you want to do a few more of these and then jump on? Yep. All right. So, we've got FIX here.
+58:5758 minutes, 57 secondsOh, I'd love to look at this because this is one of our great shorts. Take a look. This again is classic. By now, they should be able to tell us what's
+59:0659 minutes, 6 secondswrong. Look at the series of lower highs. And as I said before, the bigger the top, the bigger the drop. Look at how extended that stage three top is.
+59:1759 minutes, 17 secondsAnd then boom, breaking 50 days, 50 days declining. Once it broke below the 200, this is a disaster. We've covered the
+59:2559 minutes, 25 secondsshort now because there's a word in Yiddish, gnoo, which means enough. This is gnoo. But the bottom bottom line is this will be a sale up again.
+59:3359 minutes, 33 secondsExcellent. All right. We've got uh GIL here, consumer discretionary. Same song, different verse. Look at it.
+59:4259 minutes, 42 secondsHow it's rolling that it breaks and all of the declines and that oh, you even have a downside gap here. And the wild
+59:4959 minutes, 49 secondsthing, look at the heavy volume. This is what I started to allude to before.
+59:5459 minutes, 54 secondsThis is what costs you in a bare market beside having bad things. So many people are rushing in. Yep.
+1:00:001 hourTo buy bargains and average down. This is crazy when you can put money to healthy things to buy unhealthy like
+1:00:081 hour, 8 secondsthis to me is getting hit in 20 and blackjack.
+1:00:121 hour, 12 secondsExcellent. And then this next one is an interesting one obviously because with the AI narrative, you know, they're on the forefront of their of all that, but of course we got to listen to the chart.
+1:00:211 hour, 21 secondsSo break it break down Google and let's because this is this was got us a lot of good appreciation. But
+1:00:291 hour, 29 secondsanyway, take a look and just show everybody how it made this distributional top. It topped out many
+1:00:361 hour, 36 secondsmonths ago even when the cues were making new highs. These are all hints
+1:00:431 hour, 43 secondsthat the market gives us despite the new high and the cues. This wasn't coming close to a new high. Then take a look
+1:00:501 hour, 50 secondshow it was hugging its 200 day moving average. And once it broke the 200 day moving average done. So now we've covered short. It'll have a bounce. It's a sale up. I would not want to buy it.
+1:01:011 hour, 1 minute, 1 secondAll right. Perfect. Stan, let's jump to some current charts to kind of help everybody see exactly what you're looking for. First up, we've got ADMA, another healthcare name.
+1:01:091 hour, 1 minute, 9 secondsYeah, this is good because Rich, if we've done our job, we've shown them how they should now look at things and we've
+1:01:171 hour, 1 minute, 17 secondsshown, hey, we were winners, but anybody can show history. Now, let's say what potentially can they be winners in the
+1:01:251 hour, 1 minute, 25 secondsfuture. So, I'm going to give you and there's no guarantees, but I'm going to give what I think is some good buy. So, here we go. The ADMA in the healthc care
+1:01:321 hour, 1 minute, 32 secondsgroup. Great. Boom. It's it did its initial thing. We're popped down in good volume. It's going to come back in. I
+1:01:391 hour, 1 minute, 39 secondsthink it won't cover the whole um whole gap as it comes in. I'd be a buyer in ADMA. You don't have to do it first thing Monday morning. But this is
+1:01:471 hour, 1 minute, 47 secondssomething the next three four days I think you should buy weakness. Okay? And don't just buy and cherry pick just one.
+1:01:531 hour, 1 minute, 53 secondsYou got to do a couple. Three out of four will work. Next. Yeah, we got P A here.
+1:01:581 hour, 1 minute, 58 secondsI think this is terrific. We went and we theoretically showed them what a stage 2A stock should look like. Here it is in
+1:02:061 hour, 2 minutes, 6 secondsreality. You take a look. Wow. Not only is it breaking out of its base, has low
+1:02:121 hour, 2 minutes, 12 secondsrisk. Look at the volume coming in. I think this is a tiger in the tank. You start right here and coming in so you'll
+1:02:201 hour, 2 minutes, 20 secondsbuy more. I think that's a textbook example.
+1:02:231 hour, 2 minutes, 23 secondsPerfect. And it's also an information technology.
+1:02:251 hour, 2 minutes, 25 secondsYep. Here's CCSI breaking above this base here.
+1:02:291 hour, 2 minutes, 29 secondsRight. A little extended near term. So again, don't run out Monday morning buy it, but as it comes in, it should not cover the gap. I think the market gets
+1:02:371 hour, 2 minutes, 37 secondshit in the next couple of days. You can do accumulating as it comes in, but understand everyone I'm giving you, I think, is a great one at the right
+1:02:441 hour, 2 minutes, 44 secondsmoment, but try to be timely. And I think something like P is the most timely. This has if you were to buy it
+1:02:521 hour, 2 minutes, 52 secondsright away is a little more risk but I think three or four days from now it can be bought.
+1:02:561 hour, 2 minutes, 56 secondsExcellent. All right let's jump to KD here. Another one really nice long stage one here breaking above that key level now pulling back in towards that.
+1:03:051 hour, 3 minutes, 5 secondsRight. So we did our initial buying already and as it comes in I say the odds are very strong will not cover the gap as it comes in. You drew the line
+1:03:141 hour, 3 minutes, 14 secondsthere. You can be the specialist as it comes in. I think that's the place to do more buying. I know you like to do both, but do you prefer the buys as it first
+1:03:221 hour, 3 minutes, 22 secondsbreaks through the level or as it's pulling back?
+1:03:251 hour, 3 minutes, 25 secondsI like to do both, half and half, because first you want, you don't want to be the last kid on the block. You want to be early at the party. So, that's number one. But then you want to
+1:03:331 hour, 3 minutes, 33 secondssee, oh, you weren't a whips sword. It's not wrong. So, you usually get one more chance, and if it acts as an obedient child, as it should, then you have a good reason to buy some more.
+1:03:421 hour, 3 minutes, 42 secondsExcellent. All right, we've got maze here poking above this level, right? And it's in a good not coincidentally it's in the health care
+1:03:501 hour, 3 minutes, 50 secondsgroup and I think here back to a little bit lower it's a good buy but each of these if you take a look while they're
+1:03:571 hour, 3 minutes, 57 secondsne never guarantees in life these are good probability bets again talking my
+1:04:041 hour, 4 minutes, 4 secondsblackjack analogy um and I like to play a little blackjack these that I'm recommending and what I have happily had
+1:04:101 hour, 4 minutes, 10 secondswinners on to me are me having 11 versus the dealer having a six you double down without thinking. And that's what I try to get people to do.
+Chapter 11: Evaluating Downside Risk in Low-Beta Stocks
+1:04:191 hour, 4 minutes, 19 secondsBe robotic like that. Look at good stuff and do what you should do. And if it doesn't work, like if you lose that one hand, fine. You lose. But in the
+1:04:271 hour, 4 minutes, 27 secondsmajority of cases, you're going to win doubling down and blackjack. It's the same thing here on any individual case
+1:04:351 hour, 4 minutes, 35 secondswill be wrong and it won't work, but the majority will be right. And then the other thing, oh, I started to allude to before I forgot to finish my thought was I had said when I read the Nicholas
+1:04:431 hour, 4 minutes, 43 secondsDarvis book, yeah, you're going to make a million dollars a minute. The bottom line is that everybody else's book that I read talks about, oh, I've made all
+1:04:521 hour, 4 minutes, 52 secondsthis money. I'm the only one that I've ever I don't mean to brag, but I only had a chapter in what happens when you lose. I think that's important because I
+1:05:001 hour, 5 minuteswrote in there and I believe it. How you handle a losing position makes you a winner in the market. Because trust me,
+1:05:071 hour, 5 minutes, 7 secondswe're all going to have some losses and those people that dig in and I'm going to win and I'm going to average down and I'm going to show them. They're going to
+1:05:161 hour, 5 minutes, 16 secondsget killed. But if you say, "Hey, it didn't work." Boom. It's like a street car. I got the next street car that comes along. It's fine. You can make it
+1:05:231 hour, 5 minutes, 23 secondsup in another stock. So that's what I want to get across. And if it doesn't work, you you chuck it and you move on.
+1:05:301 hour, 5 minutes, 30 secondsWhy do you think people dig in? Is it like an ego thing?
+1:05:321 hour, 5 minutes, 32 secondsIt's 100%. You got it. It's an ego thing. Some people can't admit being wrong. I think it's so important to realize, hey, none of us were put here
+1:05:411 hour, 5 minutes, 41 secondswith a playbook. We're not going to always be right. If you're always going to try to be right, you're either never going to do anything or you're going to lie to yourself. I think the real answer
+1:05:501 hour, 5 minutes, 50 secondsis accept life. It's not always, it's like a roller coaster. Not always the upside, but how you handle when it's coming down is what makes you a winner.
+1:06:001 hour, 6 minutesAnd that's part of the journey. And people think that it's a knock on them.
+1:06:051 hour, 6 minutes, 5 secondsOh, I made a mistake. I'm going to at the end of the day be right. And I without naming names, I can tell you some of the big institutions that I deal with, ego gets in the way.
+1:06:151 hour, 6 minutes, 15 secondsPerfect. All right. We've got uh PLNT here.
+1:06:191 hour, 6 minutes, 19 secondsOkay. Now, this is a little different. I don't like it as a trade and I'm very early here because it's already used up
+1:06:271 hour, 6 minutes, 27 secondsa lot of energy just to get to its 200 day moving average and it may even fail right now. But we covered the short and
+1:06:361 hour, 6 minutes, 36 secondsthis has been a loser for a long time and show them Rich the reverse head and shoulder bottom here. Well, I was showing the the top.
+1:06:441 hour, 6 minutes, 44 secondsOkay, first let's Okay, you're great.
+1:06:461 hour, 6 minutes, 46 secondsYou're better than me. Show them the top. Boom. We had the big top and the and and the bigger the top, the bigger the drop. It did its thing. But now you see and it doesn't happen overnight.
+1:06:571 hour, 6 minutes, 57 secondsYou're making that reverse head and shoulder bottom. And I think it probably needs a little more time and failure,
+1:07:051 hour, 7 minutes, 5 secondsbut maybe two or three weeks from now after it does preparatory work and then it breaks out. People have hated this
+1:07:121 hour, 7 minutes, 12 secondsstock for and rightfully so for a long time. I think this could turn into a winner, but I would not be doing this Monday morning.
+1:07:181 hour, 7 minutes, 18 secondsExcellent. All right, next up we've got our way here just poking above that 200 day moving average.
+1:07:231 hour, 7 minutes, 23 secondsYeah, this this is timely. Boom. Here we go. First breaking out. Um I think it's a very interesting little stock. And
+1:07:321 hour, 7 minutes, 32 secondsagain, I'm very riskaverse. So I take a look, say, hey, if I'm wrong, what am I going to lose? So the downside is
+1:07:401 hour, 7 minutes, 40 secondsminimal. And if it works out in the months ahead, I think we'll do a victory lap together. Awesome. Well, Stan, I think we've thrown a lot of tennis balls
+1:07:471 hour, 7 minutes, 47 secondsat him and what stood out to to me here is how much you're focused on, you know, the healthcare names, all of that. Uh,
+1:07:541 hour, 7 minutes, 54 secondscould you re reiterate why the forest to the trees approach is so critical and focusing on the best groups to be long,
+1:08:011 hour, 8 minutes, 1 secondthe worst groups to be short, why that's such an important part of Well, first, great question. First, being a pragmatist, if you take a look,
+Chapter 12: The Top-Down Approach: Group Strength vs. Individual Stocks
+1:08:091 hour, 8 minutes, 9 secondsthat's where the winners and the losers are. But then conceptually, if you think about it, I think it has something to do
+1:08:161 hour, 8 minutes, 16 secondswith the way the market has become constructed in recent years where there's a lot of ETFs, so they buy a whole group, they sell a whole group.
+1:08:261 hour, 8 minutes, 26 secondsBut again, I care less about why. I see it working and I just say that's what I've got to do.
+1:08:331 hour, 8 minutes, 33 secondsExcellent. And then you you've said you've said it a couple times already, but the tape tells all. I'd love for you to just expand on that. If if you had to
+1:08:411 hour, 8 minutes, 41 secondsexplain to somebody completely new to trading or maybe they've got a little bit of experience, what would you say to them to help them understand that
+1:08:491 hour, 8 minutes, 49 secondssentence and the depth that's actually behind those those simple words?
+1:08:521 hour, 8 minutes, 52 secondsOkay. I think what it really could be summed up with people think if I read the newspaper and I see the news, boom,
+1:09:001 hour, 9 minutesI'm going to be able to make a lot of and that's not going to work because usually the news has already been baked
+1:09:061 hour, 9 minutes, 6 secondsinto the cake. So I've learned and it's amazing like people will often say why did the market go down you know and like
+1:09:151 hour, 9 minutes, 15 secondsI kid around and say more sellers than buyers the reality is that the market is supply and demand okay and it's a I
+1:09:241 hour, 9 minutes, 24 secondsthink 80% of the market is psychology and I kid around I say I think the market is the greatest manic depressive
+1:09:301 hour, 9 minutes, 30 secondsin history you can see oh they love semiconductors oh it was unbelievable suddenly when they're going down now Oh
+1:09:381 hour, 9 minutes, 38 secondsmy god. So I think that the only way to truly survive is to understand the news
+1:09:461 hour, 9 minutes, 46 secondsis baked into the market. And that reason I say the tape tells all the price that you see on the tape is really
+1:09:551 hour, 9 minutes, 55 secondsthe sum total of what everybody thinks they know and they think about a stock.
+1:10:011 hour, 10 minutes, 1 secondAnd it's kind of like I guess I talk an analogy. So you have a tugofwar. There's one side pulling the rope one way, the other side the other. And the whole gig
+1:10:101 hour, 10 minutes, 10 secondsis to see which side is winning the race. If it's equal and not moving, it's making a base. It's neutral. Do nothing.
+1:10:181 hour, 10 minutes, 18 secondsWhen you start to see one side, the winners pulling it, oh, that's going to be a buy. You start to see the the bad
+1:10:261 hour, 10 minutes, 26 secondsguys pulling it. Oh, that's going to be a sell. So, it's all supply and demand.
+1:10:311 hour, 10 minutes, 31 secondsAnd that's why the tape tells all. And another reason so many times you'll I laugh at it. They'll always want to have
+1:10:381 hour, 10 minutes, 38 secondsan answer why. You'll see the same excuse in the news on Monday telling why the market went down. On Thursday
+1:10:461 hour, 10 minutes, 46 secondsthey'll use that for why the market went up. So to me, just listen to the tape. I love that. And I love the tug-of-war analogy because um it's so it's so
+1:10:551 hour, 10 minutes, 55 secondsvisual. And if you think about it, you know, we've talked a lot about gaps today. Gap ups, gap downs. That's almost like in tugof-war when there's a a jump
+1:11:021 hour, 11 minutes, 2 secondsone way or the other. It's like it's a little signal that like says, "Okay, this side's really gaining momentum." So, I I love that analogy and uh Stan,
+1:11:111 hour, 11 minutes, 11 secondsthis has been fantastic. Uh you know, it's always my pleasure working with you, Rich.
+1:11:151 hour, 11 minutes, 15 secondsI I've learned so much from talking with you, from your book, from doing the master class together, uh from reading Global Trend Alert. Um you know, I you know, I've learned so much from you.
+1:11:241 hour, 11 minutes, 24 secondsIt's been great. Um, and I think you got a special deal for folks watching today if they want to.
+1:11:291 hour, 11 minutes, 29 secondsRight. I did I did this once before and a lot of people were very very intrigued by it. So, here we go. Anybody who thinks that, yeah, I'd like to know what
+1:11:371 hour, 11 minutes, 37 secondsit is, but I don't even want them to sign up today. But if they'd like to get because to me, they kind of see what we've got, but I'd like to experience
+1:11:461 hour, 11 minutes, 46 secondsit. So, the bottom line is anybody who's really interested, but please, if there's no way that you're serious, don't. But if you're interested and
+1:11:541 hour, 11 minutes, 54 secondsyou'd like to make a serious evaluation together, just send off to my assistant
+1:12:001 hour, 12 minutesMelissa Melissa Melissa at global trendalert.net.
+1:12:071 hour, 12 minutes, 7 secondsOkay? And I'm going to give them because I love you guys. I'm going to give them one month for free so they can see in
+1:12:151 hour, 12 minutes, 15 secondsreal time how I think the magic act can help them. If not, hey, that's fine. If so, I think that we can win together.
+1:12:241 hour, 12 minutes, 24 secondsAwesome. And for everybody, if you haven't read this book as well, check that out. There's some great resources there. Uh, and we'll put that info for Melissa down below in the description,
+Chapter 13: Why the Tape Tells All: Final Trading Wisdom
+1:12:321 hour, 12 minutes, 32 secondsso you can check that out. Um, Stan, obviously, this has been a real treat. Uh, any last words for folks out there?
+1:12:391 hour, 12 minutes, 39 secondsUh, maybe they're just, you know, getting used to the market. They they experienced that mini bull market we had, then been uh, you know, hurt a lot by the shop, and now they're experiencing their first correction.
+1:12:481 hour, 12 minutes, 48 secondsWhat advice do you have for traders out there to advance?
+1:12:511 hour, 12 minutes, 51 secondsMy my advice is you they need well you always need technicals but you need them more than ever because there's a reason
+1:12:581 hour, 12 minutes, 58 secondswhy this is another cliche that we used to use back in the old days. Don't confuse brains and a bull market.
+1:13:061 hour, 13 minutes, 6 secondsAlmost anybody unless they're really terrible can make money in a bull market. Even though even being sloppy
+1:13:131 hour, 13 minutes, 13 secondsalthough you should never be sloppy in a bare market there's no room for sloppy and market's going to draw you know is
+1:13:221 hour, 13 minutes, 22 secondsgoing to drive people out of business and I see it happening even here to some institutions so they need to get with the program
+1:13:291 hour, 13 minutes, 29 secondsneed rules study learn station analysis you got you need discipline that's all y awesome stan well thanks so much for your time uh to everybody watching I
+1:13:371 hour, 13 minutes, 37 secondshope you guys really enjoyed uh I know this will be one that I personally go back take a ton of notes So, uh, you know, if you if you've done so,
+1:13:441 hour, 13 minutes, 44 secondsexcellent. And share them on X as well once you've got them. So, thanks so much for watching and we'll see you guys in the next one. Cheers. [music]
+1:13:581 hour, 13 minutes, 58 seconds[music]
+
+Sync to video time

@@ -15,6 +15,7 @@ const StudyLabTab = lazy(() => import('./components/StudyLabTab'));
 const LearnTab = lazy(() => import('./components/LearnTab'));
 const JournalTab = lazy(() => import('./components/JournalTab'));
 import { api, API_BASE } from './utils/api';
+import { clearStockCache } from './components/stock-view/stockCache';
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -342,6 +343,9 @@ function App() {
   }, []);
 
 
+  const selectedStockRef = useRef(null);
+  selectedStockRef.current = selectedStock;
+
   // Monitor sync updates
   useEffect(() => {
     if (syncStatus.status === 'running') {
@@ -352,13 +356,23 @@ function App() {
       if (syncIntervalRef.current) {
         clearInterval(syncIntervalRef.current);
         syncIntervalRef.current = null;
+        // Clear in-memory stock & SPY chart caches so newly synced bars load fresh
+        stockCacheRef.current.clear();
+        clearStockCache();
+        window.dispatchEvent(new CustomEvent('pt-data-synced'));
+        // If StockDetailDrawer is currently open, reload its active stock prices
+        if (selectedStockRef.current) {
+          handleSelectStock(selectedStockRef.current);
+        }
         // Re-fetch datasets upon completion
         fetchSummary();
+        fetchWatchlists();
         fetchTradingDates().then((dates) => {
-          if (dates && dates.length > 0) {
-            setSelectedDate(dates[0]);
+          const latestDt = dates && dates.length > 0 ? dates[0] : undefined;
+          if (latestDt) {
+            setSelectedDate(latestDt);
           }
-          fetchCandidates();
+          fetchCandidates(latestDt);
         });
       }
     }
@@ -434,6 +448,9 @@ function App() {
       });
       if (res.ok) {
         const data = await res.json();
+        stockCacheRef.current.clear();
+        clearStockCache();
+        window.dispatchEvent(new CustomEvent('pt-data-synced'));
         const dates = await fetchTradingDates();
         const latestDt = (dates && dates.length > 0) ? dates[0] : (data?.target_date || selectedDate);
         if (dates && dates.length > 0) {

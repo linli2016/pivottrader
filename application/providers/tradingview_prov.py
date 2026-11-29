@@ -249,3 +249,92 @@ class TradingViewScannerProvider(AbstractDataProvider):
         fund_df, _ = self.fetch_bulk_fundamentals(target_symbols=symbols)
         return fund_df
 
+    def fetch_bulk_daily_quotes(self, target_symbols: Optional[List[str]] = None) -> Dict[str, Dict[str, Any]]:
+        """
+        Fetches current/latest regular session OHLCV quotes in bulk across all US equities
+        using TradingView's public scanner endpoint. Useful as a zero-rate-limit fallback
+        when Yahoo Finance chart/quote endpoints throttle.
+
+        Returns a dict mapping symbol -> quote dict compatible with Yahoo Finance quote format:
+            {
+                "symbol": sym,
+                "regularMarketPrice": close,
+                "regularMarketOpen": open,
+                "regularMarketDayHigh": high,
+                "regularMarketDayLow": low,
+                "regularMarketVolume": volume,
+            }
+        """
+        target_set = (
+            {s.strip().upper() for s in target_symbols if s and s.strip()}
+            if target_symbols is not None
+            else None
+        )
+        quote_cols = ["name", "open", "high", "low", "close", "volume"]
+        payload_base = {
+            "filter": [
+                {"left": "exchange", "operation": "in_range", "right": ["NYSE", "NASDAQ", "AMEX"]},
+            ],
+            "options": {"lang": "en"},
+            "markets": ["america"],
+            "symbols": {"query": {"types": []}, "tickers": []},
+            "columns": quote_cols,
+            "sort": {"sortBy": "volume", "sortOrder": "desc"},
+        }
+
+        quotes_map: Dict[str, Dict[str, Any]] = {}
+        offset = 0
+        page_size = 5000
+        total_count = None
+
+        while True:
+            payload = dict(payload_base, range=[offset, offset + page_size])
+            rows = []
+            for attempt in range(2):
+                try:
+                    resp = requests.post(self.SCAN_URL, headers=self.HEADERS, json=payload, timeout=12)
+                    resp.raise_for_status()
+                    body = resp.json()
+                    if total_count is None:
+                        total_count = int(body.get("totalCount") or 0)
+                    rows = body.get("data") or []
+                    break
+                except Exception:
+                    if attempt == 0:
+                        time.sleep(0.5)
+            if not rows:
+                break
+
+            for item in rows:
+                d = item.get("d")
+                if not d or len(d) < 6:
+                    continue
+                raw_sym = str(d[0] or "").strip().upper().replace("/", "-")
+                if not raw_sym or (target_set is not None and raw_sym not in target_set):
+                    continue
+                c_val = _clean_float(d[4])
+                if c_val is None or c_val <= 0:
+                    continue
+                o_val = _clean_float(d[1]) or c_val
+                h_val = _clean_float(d[2]) or max(c_val, o_val)
+                l_val = _clean_float(d[3]) or min(c_val, o_val)
+                v_val = _clean_float(d[5]) or 0.0
+                if raw_sym not in quotes_map:
+                    quotes_map[raw_sym] = {
+                        "symbol": raw_sym,
+                        "regularMarketPrice": float(c_val),
+                        "regularMarketOpen": float(o_val),
+                        "regularMarketDayHigh": float(max(h_val, o_val, c_val)),
+                        "regularMarketDayLow": float(min(l_val, o_val, c_val)),
+                        "regularMarketVolume": int(v_val),
+                    }
+
+            if target_set is not None and len(quotes_map) >= len(target_set):
+                break
+            offset += len(rows)
+            if (total_count is not None and offset >= total_count) or len(rows) < page_size:
+                break
+
+        return quotes_map
+
+

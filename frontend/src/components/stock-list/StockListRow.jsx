@@ -10,6 +10,7 @@ export const SETUP_TAG_META = {
   EP: { id: 'EP', label: 'EP', name: 'Post EP', icon: '💥', color: '#ec4899' },
   SHORT: { id: 'SHORT', label: 'Short', name: 'Short Setup', icon: '🐻', color: '#f43f5e' },
   Quallamaggie: { id: 'Quallamaggie', label: 'Quallamaggie', name: 'Quallamaggie', icon: '🚀', color: '#38bdf8' },
+  'Martin Luk': { id: 'Martin Luk', label: 'Martin Luk', name: 'Martin Luk', icon: '📦', color: '#14b8a6' },
   Others: { id: 'Others', label: 'Others', name: 'Others', icon: '📁', color: '#94a3b8' },
 };
 

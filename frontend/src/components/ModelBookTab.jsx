@@ -71,6 +71,13 @@ export default function ModelBookTab({
 
   useEffect(() => {
     fetchWatchlistItems();
+    const handleDataSynced = () => {
+      priceCacheRef.current.clear();
+      pendingRequestsRef.current.clear();
+      fetchWatchlistItems();
+    };
+    window.addEventListener('pt-data-synced', handleDataSynced);
+    return () => window.removeEventListener('pt-data-synced', handleDataSynced);
   }, [fetchWatchlistItems]);
 
   const handleToggleWatchlist = async (symbol) => {

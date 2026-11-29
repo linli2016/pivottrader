@@ -133,6 +133,29 @@ const StockView = forwardRef(function StockView({
     };
   }, [symbol, externalPrices, externalDetail]);
 
+  // Listen for pt-data-synced to refresh internal prices when externalPrices are not supplied
+  useEffect(() => {
+    if (!symbol || externalPrices !== null) return;
+    let isMounted = true;
+    const handleDataSynced = () => {
+      fetchStockBundle(symbol, { forceRefresh: true })
+        .then((bundle) => {
+          if (!isMounted) return;
+          setInternalPrices(bundle.prices || []);
+          if (externalDetail === null) {
+            setInternalDetail(bundle.detail || null);
+            setInternalPeersData(bundle.peersData || null);
+          }
+        })
+        .catch(() => {});
+    };
+    window.addEventListener('pt-data-synced', handleDataSynced);
+    return () => {
+      isMounted = false;
+      window.removeEventListener('pt-data-synced', handleDataSynced);
+    };
+  }, [symbol, externalPrices, externalDetail]);
+
   const prices = externalPrices !== null ? externalPrices : internalPrices;
   const detail = externalDetail !== null ? externalDetail : internalDetail;
   const peersData = externalPeersData !== null ? externalPeersData : internalPeersData;

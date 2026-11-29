@@ -82,21 +82,33 @@ class IBKRFlexClient:
         if from_date and to_date:
             params["fd"] = str(from_date).replace("-", "").strip()
             params["td"] = str(to_date).replace("-", "").strip()
-        content = self._get(
-            f"{self.base_url}/SendRequest",
-            params,
-        )
-        root = _parse_xml(content)
-        status = (root.findtext("Status") or "").strip()
-        if status != "Success":
-            code = (root.findtext("ErrorCode") or "").strip()
-            msg = (root.findtext("ErrorMessage") or "Unknown Flex error").strip()
-            raise FlexError(f"Flex SendRequest failed ({code}): {msg}", code=code)
-        ref_code = (root.findtext("ReferenceCode") or "").strip()
-        url = (root.findtext("Url") or f"{self.base_url}/GetStatement").strip()
-        if not ref_code:
-            raise FlexError("Flex SendRequest succeeded but returned no ReferenceCode")
-        return ref_code, url
+        deadline = time.monotonic() + self.max_wait
+        attempt = 0
+        while True:
+            content = self._get(
+                f"{self.base_url}/SendRequest",
+                params,
+            )
+            root = _parse_xml(content)
+            status = (root.findtext("Status") or "").strip()
+            if status != "Success":
+                code = (root.findtext("ErrorCode") or "").strip()
+                msg = (root.findtext("ErrorMessage") or "Unknown Flex error").strip()
+                if code in RETRYABLE_CODES and time.monotonic() < deadline:
+                    wait_sec = min(self.poll_interval * (1.5 ** attempt), 15.0)
+                    attempt += 1
+                    logger.info(
+                        f"Flex SendRequest temporarily throttled ({code}: {msg}); "
+                        f"retrying in {wait_sec:.1f}s..."
+                    )
+                    time.sleep(wait_sec)
+                    continue
+                raise FlexError(f"Flex SendRequest failed ({code}): {msg}", code=code)
+            ref_code = (root.findtext("ReferenceCode") or "").strip()
+            url = (root.findtext("Url") or f"{self.base_url}/GetStatement").strip()
+            if not ref_code:
+                raise FlexError("Flex SendRequest succeeded but returned no ReferenceCode")
+            return ref_code, url
 
     def get_statement(self, ref_code: str, url: str) -> bytes:
         deadline = time.monotonic() + self.max_wait

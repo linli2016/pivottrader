@@ -159,6 +159,76 @@ class TestSyncPriceModes(unittest.TestCase):
             self.assertEqual(row[5], 150.0) # close
             self.assertEqual(row[6], 0)     # volume filled with 0
 
+    @patch("yfinance.download")
+    @patch("application.providers.yfinance_prov.YFinanceProvider.get_market_session_status")
+    def test_fetch_daily_bars_post_market_skips_quote_api_when_target_bar_present(self, mock_status, mock_download):
+        mock_status.return_value = {
+            "state": "POST_MARKET",
+            "target_date": "2026-11-24",
+            "trading_date": "2026-11-24",
+            "base_date": "2026-11-24",
+            "reason": "Post-market active"
+        }
+        completed_df = pd.DataFrame([{
+            "Date": pd.Timestamp("2026-11-24"),
+            "Open": 200.0, "High": 205.0, "Low": 198.0, "Close": 203.5, "Volume": 900000,
+            "Stock Splits": 0.0
+        }])
+        mock_download.return_value = completed_df
+
+        with patch("yfinance.data.YfData.get_raw_json") as mock_json:
+            bars = self.provider.fetch_daily_bars(["AAPL"], start_date="2026-11-20")
+            # Because 2026-11-24 is already present in yf.download output in POST_MARKET,
+            # get_raw_json on v7/finance/quote must NOT be called at all.
+            mock_json.assert_not_called()
+            self.assertFalse(bars.empty)
+            self.assertEqual(bars.iloc[-1]["date"], datetime.date(2026, 11, 24))
+            self.assertEqual(bars.iloc[-1]["close"], 203.5)
+
+    @patch("yfinance.download")
+    @patch("application.providers.yfinance_prov.YFinanceProvider.get_market_session_status")
+    @patch("application.providers.tradingview_prov.TradingViewScannerProvider.fetch_bulk_daily_quotes")
+    def test_fetch_daily_bars_falls_back_to_tradingview_when_yahoo_rate_limited(
+        self, mock_tv_quotes, mock_status, mock_download
+    ):
+        mock_status.return_value = {
+            "state": "POST_MARKET",
+            "target_date": "2026-11-24",
+            "trading_date": "2026-11-24",
+            "base_date": "2026-11-24",
+            "reason": "Post-market active"
+        }
+        # Simulate Yahoo rate-limiting yf.download so target_date (2026-11-24) is missing
+        prev_df = pd.DataFrame([{
+            "Date": pd.Timestamp("2026-11-23"),
+            "Open": 180.0, "High": 182.0, "Low": 179.0, "Close": 181.0, "Volume": 400000,
+            "Stock Splits": 0.0
+        }])
+        mock_download.return_value = prev_df
+
+        # TradingView bulk fallback returns today's bar
+        mock_tv_quotes.return_value = {
+            "PODD": {
+                "symbol": "PODD",
+                "regularMarketPrice": 185.25,
+                "regularMarketOpen": 181.50,
+                "regularMarketDayHigh": 186.00,
+                "regularMarketDayLow": 181.00,
+                "regularMarketVolume": 650000,
+            }
+        }
+
+        with patch("yfinance.data.YfData.get_raw_json", side_effect=Exception("Too Many Requests. Rate limited.")):
+            bars = self.provider.fetch_daily_bars(["PODD"], start_date="2026-11-20")
+            # Should only call yf.download once (no slow sub-batch retry needed because TV fallback resolved PODD)
+            self.assertEqual(mock_download.call_count, 1)
+            self.assertEqual(len(bars), 2)
+            today_bar = bars[bars["date"] == datetime.date(2026, 11, 24)]
+            self.assertEqual(len(today_bar), 1)
+            self.assertEqual(today_bar.iloc[0]["close"], 185.25)
+            self.assertEqual(today_bar.iloc[0]["volume"], 650000)
+
+
 
 if __name__ == "__main__":
     unittest.main()

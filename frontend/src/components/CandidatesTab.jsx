@@ -795,7 +795,18 @@ export default function CandidatesTab({
 
   React.useEffect(() => {
     fetchWatchlistItems();
-  }, [fetchWatchlistItems]);
+    const handleDataSynced = () => {
+      priceCacheRef.current.clear();
+      pendingRequestsRef.current.clear();
+      globalStockDataCache.clear();
+      fetchWatchlistItems();
+      if (currentCandidateRef.current?.symbol) {
+        fetchBrowsePrices(currentCandidateRef.current.symbol);
+      }
+    };
+    window.addEventListener('pt-data-synced', handleDataSynced);
+    return () => window.removeEventListener('pt-data-synced', handleDataSynced);
+  }, [fetchWatchlistItems, fetchBrowsePrices]);
 
   const handleToggleWatchlist = React.useCallback(async (symbol, flagColor = undefined) => {
     if (!symbol) return;

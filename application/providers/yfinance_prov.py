@@ -164,8 +164,9 @@ class YFinanceProvider(AbstractDataProvider):
                     if any(term in name.upper() for term in ["ADR", "SPONS ADR", "SPONS. ADR", "DEPOSITARY", "DEPOSITORY", "RECEIPT"]):
                         continue
                         
-                    # 4. Heuristic SPAC filters
-                    if any(term in name.upper() for term in ["ACQUISITION CORP", "ACQUISITION CORP.", "SPAC", "BLANK CHECK", "ACQUISITION II"]):
+                    # 4. Heuristic SPAC filters (use word boundary for SPAC so 'SPACE' / 'AEROSPACE' companies like ASTS are not excluded)
+                    name_upper = name.upper()
+                    if any(term in name_upper for term in ["ACQUISITION CORP", "ACQUISITION CORP.", "BLANK CHECK", "ACQUISITION II"]) or " SPAC " in f" {name_upper} ":
                         continue
 
                     mc_val = None
@@ -320,6 +321,19 @@ class YFinanceProvider(AbstractDataProvider):
         is_market_open = (session_state == "REGULAR")
         is_post_market = (session_state == "POST_MARKET")
 
+        # Lazy-loaded bulk quote cache from TradingView scanner when Yahoo Finance throttles
+        tv_bulk_quotes_cache: Optional[Dict[str, Dict[str, Any]]] = None
+
+        def _get_tv_fallback_quotes() -> Dict[str, Dict[str, Any]]:
+            nonlocal tv_bulk_quotes_cache
+            if tv_bulk_quotes_cache is None:
+                try:
+                    from application.providers.tradingview_prov import TradingViewScannerProvider
+                    tv_bulk_quotes_cache = TradingViewScannerProvider().fetch_bulk_daily_quotes()
+                except Exception:
+                    tv_bulk_quotes_cache = {}
+            return tv_bulk_quotes_cache
+
         total = len(symbols)
         for i in range(0, len(symbols), batch_size):
             batch = symbols[i:i+batch_size]
@@ -333,70 +347,165 @@ class YFinanceProvider(AbstractDataProvider):
             try:
                 # yf.download performs multi-threaded requests
                 df = yf.download(batch, start=start_date, group_by='ticker', threads=True, progress=False, actions=True)
-                
-                # Fetch official regular market quotes for the batch from Yahoo Finance quote endpoint
-                # (provides real official Close/Open/High/Low/Volume for today's session even when chart endpoint returns None)
-                quotes_map = {}
-                params = {"symbols": ",".join(batch), "formatted": "false"}
-                for attempt in range(3):
-                    try:
-                        if not data_mgr or attempt > 0:
-                            from yfinance.data import YfData
-                            data_mgr = YfData()
-                        endpoint = "https://query1.finance.yahoo.com/v7/finance/quote" if attempt % 2 == 0 else "https://query2.finance.yahoo.com/v7/finance/quote"
-                        q_data = data_mgr.get_raw_json(endpoint, params=params)
-                        if q_data and "quoteResponse" in q_data:
-                            quotes_map = {q["symbol"]: q for q in q_data["quoteResponse"].get("result", []) if "symbol" in q}
-                            if quotes_map:
+                is_multi = hasattr(df.columns, 'levels') and len(df.columns.levels) > 1
+
+                # Identify symbols missing target_dt from yf.download (e.g. post-market chart delay or chart rate-limit)
+                def _df_has_target_dt(s_df: pd.DataFrame) -> bool:
+                    if s_df is None or s_df.empty or "Close" not in s_df.columns:
+                        return False
+                    s_clean = s_df.dropna(subset=["Close"])
+                    if s_clean.empty:
+                        return False
+                    if "Date" in s_clean.columns:
+                        idx_dates = pd.to_datetime(s_clean["Date"]).dt.date
+                    else:
+                        idx_dates = pd.to_datetime(s_clean.index).date
+                    return (idx_dates == target_dt).any()
+
+                def _batch_missing_target(cur_df: pd.DataFrame, cur_multi: bool) -> List[str]:
+                    missing = []
+                    for s in batch:
+                        if cur_df is None or cur_df.empty:
+                            missing.append(s)
+                        elif cur_multi:
+                            if s not in cur_df.columns.levels[0] or not _df_has_target_dt(cur_df[s]):
+                                missing.append(s)
+                        else:
+                            if not _df_has_target_dt(cur_df):
+                                missing.append(s)
+                    return missing
+
+                missing_target_syms = _batch_missing_target(df, is_multi)
+
+                # Only hit the v7/finance/quote endpoint if:
+                # - market is currently open (need live intraday price override), OR
+                # - symbols in the batch are actually missing target_dt from yf.download
+                quotes_map: Dict[str, Dict[str, Any]] = {}
+                need_quote_syms = batch if is_market_open else missing_target_syms
+                last_quote_err = None
+
+                if need_quote_syms:
+                    params = {"symbols": ",".join(need_quote_syms), "formatted": "false"}
+                    for attempt in range(2):
+                        try:
+                            if not data_mgr or attempt > 0:
+                                from yfinance.data import YfData
+                                data_mgr = YfData()
+                                if attempt > 0:
+                                    try:
+                                        with data_mgr._cookie_lock:
+                                            data_mgr._crumb = None
+                                            data_mgr._cookie = None
+                                    except Exception:
+                                        pass
+                            endpoint = (
+                                "https://query1.finance.yahoo.com/v7/finance/quote"
+                                if attempt % 2 == 0
+                                else "https://query2.finance.yahoo.com/v7/finance/quote"
+                            )
+                            q_data = data_mgr.get_raw_json(endpoint, params=params)
+                            if q_data and "quoteResponse" in q_data:
+                                quotes_map = {
+                                    q["symbol"]: q
+                                    for q in q_data["quoteResponse"].get("result", [])
+                                    if "symbol" in q
+                                }
+                                if quotes_map:
+                                    break
+                        except Exception as qe:
+                            last_quote_err = qe
+                            err_str = str(qe).lower()
+                            if "rate limit" in err_str or "too many requests" in err_str or "429" in err_str:
                                 break
+                            if attempt == 0:
+                                time.sleep(1.0)
+
+                # If symbols are STILL missing target_dt in both df and quotes_map (e.g. Yahoo rate-limited batch):
+                # 1. First check TradingView bulk quote cache (instant, zero Yahoo rate-limit impact)
+                still_missing_target = [s for s in missing_target_syms if s not in quotes_map]
+                if still_missing_target and (
+                    is_market_open
+                    or is_post_market
+                    or len(still_missing_target) > len(batch) // 2
+                    or any(b in still_missing_target for b in ("SPY", "QQQ", "IWM"))
+                ):
+                    tv_quotes = _get_tv_fallback_quotes()
+                    if tv_quotes:
+                        for s_sym in list(still_missing_target):
+                            if s_sym in tv_quotes:
+                                quotes_map[s_sym] = tv_quotes[s_sym]
+                        still_missing_target = [s for s in missing_target_syms if s not in quotes_map]
+
+                # 2. If any symbols still remain missing after TV fallback, cool down and retry smaller sub-batches
+                if still_missing_target and (
+                    is_market_open
+                    or is_post_market
+                    or len(still_missing_target) > len(batch) // 2
+                    or any(b in still_missing_target for b in ("SPY", "QQQ", "IWM"))
+                ):
+                    is_rate_limited = last_quote_err is not None and (
+                        "rate limit" in str(last_quote_err).lower()
+                        or "too many requests" in str(last_quote_err).lower()
+                        or "429" in str(last_quote_err).lower()
+                    )
+                    cooldown_sec = 8.0 if is_rate_limited else 2.5
+                    print(
+                        f"\n[YFINANCE] Notice: Batch {batch[0]} missing {target_dt} bars for {len(still_missing_target)}/{len(batch)} tickers "
+                        f"(quote fallback err: {last_quote_err}). Cooling down {cooldown_sec:.1f}s and retrying..."
+                    )
+                    time.sleep(cooldown_sec)
+                    try:
+                        from yfinance.data import YfData
+                        data_mgr = YfData()
+                        with data_mgr._cookie_lock:
+                            data_mgr._crumb = None
+                            data_mgr._cookie = None
                     except Exception:
                         pass
-                    
-                    if not quotes_map and attempt == 2:
-                        # Fallback to direct requests with browser headers
+
+                    sub_chunk = 25
+                    for s_idx in range(0, len(still_missing_target), sub_chunk):
+                        sub_syms = still_missing_target[s_idx:s_idx + sub_chunk]
                         try:
-                            import requests
-                            url = "https://query2.finance.yahoo.com/v7/finance/quote"
-                            headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-                            resp = requests.get(url, params=params, headers=headers, timeout=6)
-                            if resp.status_code == 200:
-                                res_json = resp.json()
-                                quotes_map = {q["symbol"]: q for q in res_json.get("quoteResponse", {}).get("result", []) if "symbol" in q}
+                            sub_df = yf.download(sub_syms, start=start_date, group_by='ticker', threads=False, progress=False, actions=True)
+                            if sub_df is not None and not sub_df.empty:
+                                sub_multi = hasattr(sub_df.columns, 'levels') and len(sub_df.columns.levels) > 1
+                                for s_sym in sub_syms:
+                                    s_part = sub_df[s_sym] if (sub_multi and s_sym in sub_df.columns.levels[0]) else (sub_df if not sub_multi else pd.DataFrame())
+                                    if not s_part.empty and _df_has_target_dt(s_part):
+                                        last_row = s_part.dropna(subset=["Close"]).iloc[-1]
+                                        quotes_map[s_sym] = {
+                                            "symbol": s_sym,
+                                            "regularMarketPrice": float(last_row["Close"]),
+                                            "regularMarketOpen": float(last_row.get("Open", last_row["Close"])),
+                                            "regularMarketDayHigh": float(last_row.get("High", last_row["Close"])),
+                                            "regularMarketDayLow": float(last_row.get("Low", last_row["Close"])),
+                                            "regularMarketVolume": int(last_row.get("Volume", 0) or 0),
+                                        }
                         except Exception:
                             pass
+                        time.sleep(1.0)
 
-                    if not quotes_map and attempt < 2:
-                        time.sleep(1.0 * (attempt + 1))
-
-                # Extra safeguard: if any symbols in batch missed quote, attempt quick targeted retrieval
-                missing_in_batch = [s for s in batch if s not in quotes_map]
-                if missing_in_batch and (is_market_open or is_post_market):
+                # 3. Dedicated v8/finance/chart fallback for benchmark ETFs (SPY, QQQ, IWM) if still missing target_dt
+                for b_sym in [s for s in batch if s in ("SPY", "QQQ", "IWM") and s in still_missing_target and s not in quotes_map]:
                     try:
-                        import requests
-                        url = "https://query2.finance.yahoo.com/v7/finance/quote"
-                        params_m = {"symbols": ",".join(missing_in_batch[:100]), "formatted": "false"}
-                        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-                        m_resp = requests.get(url, params=params_m, headers=headers, timeout=5)
-                        if m_resp.status_code == 200:
-                            m_json = m_resp.json()
-                            for q in m_json.get("quoteResponse", {}).get("result", []):
-                                if "symbol" in q:
-                                    quotes_map[q["symbol"]] = q
-                    except Exception:
-                        pass
-
-                # Extra safeguard for benchmark ETFs if batch failed to retrieve them
-                benchmarks_in_batch = [s for s in batch if s in ("QQQ", "SPY", "IWM") and s not in quotes_map]
-                for b_sym in benchmarks_in_batch:
-                    try:
-                        import requests
-                        url = f"https://query2.finance.yahoo.com/v7/finance/quote?symbols={b_sym}&formatted=false"
-                        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-                        b_resp = requests.get(url, headers=headers, timeout=5)
-                        if b_resp.status_code == 200:
-                            b_res = b_resp.json().get("quoteResponse", {}).get("result", [])
-                            if b_res:
-                                quotes_map[b_sym] = b_res[0]
+                        chart_url = f"https://query2.finance.yahoo.com/v8/finance/chart/{b_sym}?range=5d&interval=1d"
+                        headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
+                        c_resp = requests.get(chart_url, headers=headers, timeout=6)
+                        if c_resp.status_code == 200:
+                            c_res = c_resp.json().get("chart", {}).get("result", [])
+                            if c_res:
+                                meta = c_res[0].get("meta", {})
+                                reg_p = meta.get("regularMarketPrice")
+                                if reg_p and float(reg_p) > 0:
+                                    quotes_map[b_sym] = {
+                                        "symbol": b_sym,
+                                        "regularMarketPrice": float(reg_p),
+                                        "regularMarketOpen": float(meta.get("regularMarketOpen") or reg_p),
+                                        "regularMarketDayHigh": float(meta.get("regularMarketDayHigh") or reg_p),
+                                        "regularMarketDayLow": float(meta.get("regularMarketDayLow") or reg_p),
+                                        "regularMarketVolume": int(meta.get("regularMarketVolume") or 0),
+                                    }
                     except Exception:
                         pass
 
@@ -405,7 +514,6 @@ class YFinanceProvider(AbstractDataProvider):
                 
                 # Process batch DataFrame regardless of batch size
                 batch_syms = batch
-                is_multi = hasattr(df.columns, 'levels') and len(df.columns.levels) > 1
 
                 for sym in batch_syms:
                     if is_multi:
@@ -901,6 +1009,44 @@ class YFinanceProvider(AbstractDataProvider):
 
         sys.stdout.write("\n")
         sys.stdout.flush()
+
+        # If Yahoo quote endpoint was rate-limited or missed symbols, fallback to TradingView bulk scanner quotes
+        returned_syms = {q.get("symbol") for q in quotes if q.get("symbol")}
+        missing_syms = [s for s in symbols if s not in returned_syms]
+        if missing_syms:
+            try:
+                from application.providers.tradingview_prov import TradingViewScannerProvider
+                tv_quotes = TradingViewScannerProvider().fetch_bulk_daily_quotes(target_symbols=missing_syms)
+                for s_sym in missing_syms:
+                    if s_sym in tv_quotes:
+                        quotes.append(tv_quotes[s_sym])
+                        returned_syms.add(s_sym)
+            except Exception:
+                pass
+
+            # Dedicated v8/finance/chart fallback for any remaining missing symbols (e.g. SPY/QQQ ETFs)
+            still_missing = [s for s in missing_syms if s not in returned_syms]
+            for b_sym in still_missing[:25]:
+                try:
+                    chart_url = f"https://query2.finance.yahoo.com/v8/finance/chart/{b_sym}?range=5d&interval=1d"
+                    headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
+                    c_resp = requests.get(chart_url, headers=headers, timeout=5)
+                    if c_resp.status_code == 200:
+                        c_res = c_resp.json().get("chart", {}).get("result", [])
+                        if c_res:
+                            meta = c_res[0].get("meta", {})
+                            reg_p = meta.get("regularMarketPrice")
+                            if reg_p and float(reg_p) > 0:
+                                quotes.append({
+                                    "symbol": b_sym,
+                                    "regularMarketPrice": float(reg_p),
+                                    "regularMarketOpen": float(meta.get("regularMarketOpen") or reg_p),
+                                    "regularMarketDayHigh": float(meta.get("regularMarketDayHigh") or reg_p),
+                                    "regularMarketDayLow": float(meta.get("regularMarketDayLow") or reg_p),
+                                    "regularMarketVolume": int(meta.get("regularMarketVolume") or 0),
+                                })
+                except Exception:
+                    pass
 
         for q in quotes:
             sym = q.get("symbol")

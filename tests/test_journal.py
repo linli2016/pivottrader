@@ -1037,6 +1037,32 @@ class TestIBKRFlexClient(unittest.TestCase):
             )
             self.assertEqual(content, b"<FlexQueryResponse></FlexQueryResponse>")
 
+    def test_send_request_retries_on_1018_rate_limit(self):
+        mock_session = MagicMock()
+        throttled_resp = MagicMock()
+        throttled_resp.content = (
+            b"<FlexStatementResponse><Status>Fail</Status>"
+            b"<ErrorCode>1018</ErrorCode>"
+            b"<ErrorMessage>Too many requests have been made from this token. Please try again shortly.</ErrorMessage>"
+            b"</FlexStatementResponse>"
+        )
+        throttled_resp.raise_for_status.return_value = None
+
+        success_resp = MagicMock()
+        success_resp.content = (
+            b"<FlexStatementResponse><Status>Success</Status>"
+            b"<ReferenceCode>987654321</ReferenceCode>"
+            b"<Url>https://ndcdyn.interactivebrokers.com/AccountManagement/FlexWebService/GetStatement</Url>"
+            b"</FlexStatementResponse>"
+        )
+        success_resp.raise_for_status.return_value = None
+
+        mock_session.get.side_effect = [throttled_resp, success_resp]
+        client = IBKRFlexClient("dummy_token", "12345", session=mock_session, poll_interval=0.01, max_wait=1.0)
+        ref_code, url = client.send_request()
+        self.assertEqual(ref_code, "987654321")
+        self.assertEqual(mock_session.get.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

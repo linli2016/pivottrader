@@ -147,6 +147,19 @@ class TestScreenerConfigurations(unittest.TestCase):
         sql, _, _, _, _, _ = ScanExpressionEngine.transpile_to_sql(sc["expression"])
         self.assertIn("b.dist_from_52w_high <= 15.0", sql)
 
+        rev_sc = setup_service.get_setup_by_id("ema_reversal")
+        self.assertIsNotNone(rev_sc)
+        self.assertEqual(rev_sc.get("id"), "ema_reversal")
+        self.assertIn("SCREENER_GAINERS", rev_sc.get("expression", ""))
+        self.assertIn("EMA_10", rev_sc.get("expression", ""))
+        self.assertIn("EMA_20", rev_sc.get("expression", ""))
+        self.assertIn("EMA_50", rev_sc.get("expression", ""))
+        self.assertIn("CLOSE_RANGE", rev_sc.get("expression", ""))
+        rev_sql, _, _, _, _, _ = ScanExpressionEngine.transpile_to_sql(rev_sc["expression"])
+        self.assertIn("b.ema_10", rev_sql)
+        self.assertIn("b.ema_20", rev_sql)
+        self.assertIn("b.ema_50", rev_sql)
+
     def test_episodic_pivot_and_parabolic_config(self):
         from application.services.setup_service import setup_service
         from application.engine.expression import ScanExpressionEngine

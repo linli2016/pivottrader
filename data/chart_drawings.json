@@ -587,6 +587,24 @@
       },
       "color": "#ffffff",
       "width": 1
+    },
+    {
+      "id": "line_1795408853519_b6io4",
+      "type": "line",
+      "p1": {
+        "logical": 1939,
+        "price": 111.36200184401027,
+        "time": "2020-09-04",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1997,
+        "price": 134.9548799657003,
+        "time": "2020-11-27",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
     }
   ],
   "W": [
@@ -1269,6 +1287,97 @@
       },
       "color": "#ffffff",
       "width": 1
+    }
+  ],
+  "SWBI": [
+    {
+      "id": "line_1795411442314_fhuqg",
+      "type": "line",
+      "p1": {
+        "logical": 683,
+        "price": 11.89104231190267,
+        "time": "2015-09-10",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 755,
+        "price": 11.660405983530435,
+        "time": "2015-12-22",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "AZTA": [
+    {
+      "id": "line_1795662009086_rq7oq",
+      "type": "line",
+      "p1": {
+        "logical": 3489,
+        "price": 49.86598826386257,
+        "time": "2026-11-11",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 3508,
+        "price": 46.18699317727537,
+        "time": "2026-11-25",
+        "offsetFromBar": 9
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "line_1795662014954_sc13j",
+      "type": "line",
+      "p1": {
+        "logical": 3491,
+        "price": 43.29249064468261,
+        "time": "2026-11-13",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 3507,
+        "price": 45.795350291653115,
+        "time": "2026-11-25",
+        "offsetFromBar": 8
+      },
+      "color": "#ffffff",
+      "width": 1
+    }
+  ],
+  "QS": [
+    {
+      "id": "line_1795975385701_uif7h",
+      "type": "line",
+      "p1": {
+        "logical": 1302,
+        "price": 14.079922351850746,
+        "time": "2025-10-22",
+        "offsetFromBar": 0
+      },
+      "p2": {
+        "logical": 1327,
+        "price": 16.17149347123802,
+        "time": "2025-11-26",
+        "offsetFromBar": 0
+      },
+      "color": "#ffffff",
+      "width": 1
+    },
+    {
+      "id": "text_1795975407042_mange",
+      "type": "text",
+      "p": {
+        "logical": 1322,
+        "price": 17.599825335634474,
+        "time": "2025-11-19",
+        "offsetFromBar": 0
+      },
+      "text": "Short, stopped out",
+      "color": "#ffffff",
+      "fontSize": 12
     }
   ]
 }
