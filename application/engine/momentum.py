@@ -166,7 +166,8 @@ class MomentumEngine:
                     LAG(close, 63) OVER (PARTITION BY symbol ORDER BY date) as close_3m,
                     LAG(close, 126) OVER (PARTITION BY symbol ORDER BY date) as close_6m,
                     LAG(close, 189) OVER (PARTITION BY symbol ORDER BY date) as close_9m,
-                    LAG(close, 252) OVER (PARTITION BY symbol ORDER BY date) as close_12m
+                    LAG(close, 252) OVER (PARTITION BY symbol ORDER BY date) as close_12m,
+                    FIRST_VALUE(close) OVER (PARTITION BY symbol ORDER BY date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) as first_close
                 FROM price_lags_raw
             ),
             price_lags_derived AS (
@@ -199,11 +200,11 @@ class MomentumEngine:
                     ROUND((peak_high_3d - lowest_low_3d) / NULLIF(close, 0) * 100.0, 2) as pivot_spread_pct,
                     ROUND((peak_close_3d - lowest_close_3d) / NULLIF(close, 0) * 100.0, 2) as pivot_close_clustering_pct,
                     ROUND(volume / NULLIF(vol_50d_ma, 0), 2) as pivot_vol_ratio,
-                    (close - COALESCE(close_1m, close)) / NULLIF(COALESCE(close_1m, close), 0) * 100.0 as ret_1m,
-                    (close - COALESCE(close_3m, close)) / NULLIF(COALESCE(close_3m, close), 0) * 100.0 as ret_3m,
-                    (close - COALESCE(close_6m, close)) / NULLIF(COALESCE(close_6m, close), 0) * 100.0 as ret_6m,
-                    (close - COALESCE(close_9m, close)) / NULLIF(COALESCE(close_9m, close), 0) * 100.0 as ret_9m,
-                    (close - COALESCE(close_12m, close)) / NULLIF(COALESCE(close_12m, close), 0) * 100.0 as ret_12m,
+                    (close - COALESCE(close_1m, first_close, close)) / NULLIF(COALESCE(close_1m, first_close, close), 0) * 100.0 as ret_1m,
+                    (close - COALESCE(close_3m, first_close, close)) / NULLIF(COALESCE(close_3m, first_close, close), 0) * 100.0 as ret_3m,
+                    (close - COALESCE(close_6m, first_close, close)) / NULLIF(COALESCE(close_6m, first_close, close), 0) * 100.0 as ret_6m,
+                    (close - COALESCE(close_9m, first_close, close)) / NULLIF(COALESCE(close_9m, first_close, close), 0) * 100.0 as ret_9m,
+                    (close - COALESCE(close_12m, first_close, close)) / NULLIF(COALESCE(close_12m, first_close, close), 0) * 100.0 as ret_1y,
                     ROUND((open - prev_close) / NULLIF(prev_close, 0) * 100.0, 2) as gap_pct,
                     ROUND(volume / NULLIF(vol_50d_ma, 0), 2) as rel_vol_50d
                 FROM price_lags_base
@@ -292,12 +293,13 @@ class MomentumEngine:
                     ret_1m,
                     ret_3m,
                     ret_6m,
+                    ret_1y,
                     gap_pct,
                     rel_vol_50d,
                     (COALESCE(ret_3m, 0) * 0.4) + 
                     (COALESCE(ret_6m, 0) * 0.2) + 
                     (COALESCE(ret_9m, 0) * 0.2) + 
-                    (COALESCE(ret_12m, 0) * 0.2) as rs_score
+                    (COALESCE(ret_1y, 0) * 0.2) as rs_score
                 FROM stage2_streaks
             ),
             percentile_ranks AS (
@@ -331,6 +333,7 @@ class MomentumEngine:
                     ret_1m,
                     ret_3m,
                     ret_6m,
+                    ret_1y,
                     gap_pct,
                     rel_vol_50d,
                     rs_score,
@@ -369,6 +372,7 @@ class MomentumEngine:
                 ret_1m = src.ret_1m,
                 ret_3m = src.ret_3m,
                 ret_6m = src.ret_6m,
+                ret_1y = src.ret_1y,
                 gap_pct = src.gap_pct,
                 rel_vol_50d = src.rel_vol_50d,
                 rs_score = src.rs_score,
@@ -412,6 +416,7 @@ class MomentumEngine:
                     ret_1m,
                     ret_3m,
                     ret_6m,
+                    ret_1y,
                     gap_pct,
                     rel_vol_50d,
                     -- Rolling 30-day peak high and its date and row index
@@ -457,6 +462,7 @@ class MomentumEngine:
                     ret_1m,
                     ret_3m,
                     ret_6m,
+                    ret_1y,
                     gap_pct,
                     rel_vol_50d,
                     sma_50,
@@ -785,6 +791,7 @@ class MomentumEngine:
                     b.ret_1m,
                     b.ret_3m,
                     b.ret_6m,
+                    b.ret_1y,
                     b.ema_10,
                     b.ema_20,
                     b.ema_50,
@@ -857,6 +864,7 @@ class MomentumEngine:
                     CASE WHEN p.ret_1m IS NOT NULL AND p.prev_close > 0 THEN ROUND(((1.0 + p.ret_1m / 100.0) * (curr.close / p.prev_close) - 1.0) * 100.0, 2) ELSE p.ret_1m END AS ret_1m,
                     CASE WHEN p.ret_3m IS NOT NULL AND p.prev_close > 0 THEN ROUND(((1.0 + p.ret_3m / 100.0) * (curr.close / p.prev_close) - 1.0) * 100.0, 2) ELSE p.ret_3m END AS ret_3m,
                     CASE WHEN p.ret_6m IS NOT NULL AND p.prev_close > 0 THEN ROUND(((1.0 + p.ret_6m / 100.0) * (curr.close / p.prev_close) - 1.0) * 100.0, 2) ELSE p.ret_6m END AS ret_6m,
+                    CASE WHEN p.ret_1y IS NOT NULL AND p.prev_close > 0 THEN ROUND(((1.0 + p.ret_1y / 100.0) * (curr.close / p.prev_close) - 1.0) * 100.0, 2) ELSE p.ret_1y END AS ret_1y,
                     CASE WHEN p.ema_10 IS NOT NULL THEN ROUND(curr.close * (2.0 / 11.0) + p.ema_10 * (9.0 / 11.0), 2) ELSE curr.close END AS ema_10,
                     CASE WHEN p.ema_20 IS NOT NULL THEN ROUND(curr.close * (2.0 / 21.0) + p.ema_20 * (19.0 / 21.0), 2) ELSE curr.close END AS ema_20,
                     CASE WHEN p.ema_50 IS NOT NULL THEN ROUND(curr.close * (2.0 / 51.0) + p.ema_50 * (49.0 / 51.0), 2) ELSE p.sma_50 END AS ema_50,
@@ -926,6 +934,7 @@ class MomentumEngine:
                 ret_1m = c.ret_1m,
                 ret_3m = c.ret_3m,
                 ret_6m = c.ret_6m,
+                ret_1y = c.ret_1y,
                 ema_10 = c.ema_10,
                 ema_20 = c.ema_20,
                 ema_50 = c.ema_50,
@@ -965,11 +974,13 @@ class MomentumEngine:
         """
         if conn is not None:
             conn.execute("ALTER TABLE daily_bars ADD COLUMN IF NOT EXISTS vol_20d_ma DOUBLE;")
+            conn.execute("ALTER TABLE daily_bars ADD COLUMN IF NOT EXISTS ret_1y DOUBLE;")
             conn.execute(update_query, [target_date])
             res = conn.execute(count_query, [target_date]).fetchone()
             return res[0] if res else 0
         with self.get_connection() as db_conn:
             db_conn.execute("ALTER TABLE daily_bars ADD COLUMN IF NOT EXISTS vol_20d_ma DOUBLE;")
+            db_conn.execute("ALTER TABLE daily_bars ADD COLUMN IF NOT EXISTS ret_1y DOUBLE;")
             db_conn.execute(update_query, [target_date])
             res = db_conn.execute(count_query, [target_date]).fetchone()
             return res[0] if res else 0

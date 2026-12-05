@@ -163,7 +163,7 @@ export default function TradeChart({
       .map((b) => ({ time: b.time, value: b.sma_50 }));
     if (smaData.length > 0) {
       const smaSeries = chart.addSeries(LineSeries, {
-        color: 'rgba(56, 189, 248, 0.55)',
+        color: '#00E676', // MA 3 (Medium / 50 SMA): Vivid Mint Green
         lineWidth: 1,
         lineStyle: LineStyle.Solid,
         priceLineVisible: false,
@@ -181,7 +181,7 @@ export default function TradeChart({
         lineWidth: 1,
         lineStyle: LineStyle.Dashed,
         axisLabelVisible: true,
-        title: `Entry: $${fmtNum(trade.avg_entry)}`,
+        title: '',
       });
     }
 
@@ -193,7 +193,7 @@ export default function TradeChart({
         lineWidth: 1,
         lineStyle: LineStyle.Dotted,
         axisLabelVisible: true,
-        title: `Stop: $${fmtNum(effectiveStop)}`,
+        title: '',
       });
     }
 
@@ -204,7 +204,7 @@ export default function TradeChart({
         lineWidth: 1,
         lineStyle: LineStyle.Dashed,
         axisLabelVisible: true,
-        title: `Exit: $${fmtNum(trade.avg_exit)}`,
+        title: '',
       });
     }
 

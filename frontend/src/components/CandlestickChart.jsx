@@ -2746,7 +2746,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const ema10Series = chart.addSeries(LineSeries, {
-        color: 'rgb(189, 15, 15)',
+        color: '#FF5252', // MA 1 (Fastest): Bright Coral Red
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2754,7 +2754,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const ema20Series = chart.addSeries(LineSeries, {
-        color: 'rgb(255, 152, 0)',
+        color: '#29B6F6', // MA 2 (Fast): Bright Sky Blue
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2762,7 +2762,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const sma50Series = chart.addSeries(LineSeries, {
-        color: 'rgb(255, 235, 59)',
+        color: '#00E676', // MA 3 (Medium): Vivid Mint Green
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2770,7 +2770,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const sma150Series = chart.addSeries(LineSeries, {
-        color: 'rgb(0, 255, 255)',
+        color: '#FFD740', // MA 4 (Slow): Bright Gold
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2778,7 +2778,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const sma220Series = chart.addSeries(LineSeries, {
-        color: '#ffffff',
+        color: '#FFFFFF', // MA 5 (Slowest): Pure White
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -3040,7 +3040,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
             }
           });
         } else if (isWeekly) {
-          // On weekly chart: only show 3 SMAs: 10w (yellow), 30w (cyan), and 40w (white).
+          // On weekly chart: only show 3 SMAs: 10w (mint green), 30w (gold), and 40w (white).
           // Hide short-term EMAs (10, 20).
           ema10Series.setData([]);
           if (ema10Series.options().visible !== false) {
@@ -3069,7 +3069,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
             sma220Series.applyOptions({ visible: sma40Data.length > 0 });
           }
         } else if (isMonthly) {
-          // On monthly chart: show 10m (yellow) SMA and 20m (cyan) SMA, hide short EMAs & 40w
+          // On monthly chart: show 10m (mint green) SMA and 20m (gold) SMA, hide short EMAs & 40w
           ema10Series.setData([]);
           if (ema10Series.options().visible !== false) {
             ema10Series.applyOptions({ visible: false });
@@ -3342,7 +3342,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
           lineWidth: 1,
           lineStyle: LineStyle.Dashed,
           axisLabelVisible: true,
-          title: `Entry: $${Number(tradePriceLines.avg_entry).toFixed(2)}`,
+          title: '',
         }));
       }
       if (tradePriceLines.initial_stop && !isNaN(Number(tradePriceLines.initial_stop))) {
@@ -3352,7 +3352,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
           lineWidth: 1,
           lineStyle: LineStyle.Dotted,
           axisLabelVisible: true,
-          title: `Stop: $${Number(tradePriceLines.initial_stop).toFixed(2)}`,
+          title: '',
         }));
       }
       if (tradePriceLines.avg_exit && !isNaN(Number(tradePriceLines.avg_exit))) {
@@ -3362,7 +3362,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
           lineWidth: 1,
           lineStyle: LineStyle.Dashed,
           axisLabelVisible: true,
-          title: `Exit: $${Number(tradePriceLines.avg_exit).toFixed(2)}`,
+          title: '',
         }));
       }
     }

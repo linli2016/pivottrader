@@ -85,6 +85,7 @@ const CHEAT_SHEET_CATEGORIES = [
       { sym: 'RET_1M', label: '1M Return %', desc: '1-month percentage gain' },
       { sym: 'RET_3M', label: '3M Return %', desc: '3-month percentage gain' },
       { sym: 'RET_6M', label: '6M Return %', desc: '6-month percentage gain' },
+      { sym: 'RET_1Y', label: '1Y Return %', desc: '1-year percentage gain' },
     ]
   },
   {

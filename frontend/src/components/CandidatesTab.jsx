@@ -233,7 +233,15 @@ export default function CandidatesTab({
   }, [fetchAllWatchlistSymbols, watchlists]);
 
   const [previewGroupModal, setPreviewGroupModal] = React.useState(null);
-  const [sortBy, setSortBy] = React.useState(() => activeScreenerId === 'watchlist_rvol' ? 'proj_rvol' : 'rs_rank');
+  const [sortBy, setSortBy] = React.useState(() =>
+    activeScreenerId === 'watchlist_rvol'
+      ? 'proj_rvol'
+      : activeScreenerId === 'potent'
+        ? 'chg_pct_desc'
+        : activeScreenerId === '1y'
+          ? 'ret_1y'
+          : 'rs_rank'
+  );
   const [isLiveSyncing, setIsLiveSyncing] = React.useState(false);
 
   // Sync default state when folder or screener changes
@@ -249,13 +257,21 @@ export default function CandidatesTab({
         setSortBy('proj_rvol');
       } else if (activeScreenerId === 'zanger_monster_growth' || activeScreenerId === 'zanger_hyper_growth') {
         setSortBy('eps_growth');
+      } else if (activeScreenerId === 'potent') {
+        setSortBy('chg_pct_desc');
+      } else if (activeScreenerId === '1y') {
+        setSortBy('ret_1y');
       } else if (
         sortBy === 'proj_rvol' ||
         sortBy === 'proj_rvol_asc' ||
         sortBy === 'eps_growth' ||
         sortBy === 'eps_growth_asc' ||
         sortBy === 'sales_growth' ||
-        sortBy === 'sales_growth_asc'
+        sortBy === 'sales_growth_asc' ||
+        sortBy === 'chg_pct_desc' ||
+        sortBy === 'chg_pct_asc' ||
+        sortBy === 'ret_1y' ||
+        sortBy === 'ret_1y_asc'
       ) {
         setSortBy('rs_rank');
       }
@@ -400,6 +416,12 @@ export default function CandidatesTab({
   }, [activeFolderId, activeExpression]);
 
   const candidateTableColumns = React.useMemo(() => {
+    if (activeScreenerId === '1y') {
+      return ['symbol', 'ret_1y', 'rs_rank', 'ext_atr_50'];
+    }
+    if (activeScreenerId === 'potent') {
+      return ['symbol', 'today_pct', 'rs_rank', 'ext_atr_50'];
+    }
     if (isFundamentalGrowthActive && isProjRvolActive) {
       return ['symbol', 'proj_rvol', 'eps_growth', 'sales_growth', 'rs_rank'];
     }
@@ -410,7 +432,7 @@ export default function CandidatesTab({
       return ['symbol', 'proj_rvol', 'rs_rank', 'ext_atr_50'];
     }
     return ['symbol', 'rs_rank', 'ext_atr_50'];
-  }, [isFundamentalGrowthActive, isProjRvolActive]);
+  }, [activeScreenerId, isFundamentalGrowthActive, isProjRvolActive]);
 
   const baseCandidates = React.useMemo(() => {
     let list = filteredCandidates || [];
@@ -489,6 +511,10 @@ export default function CandidatesTab({
         return copy.sort((a, b) => ((b.today_pct ?? b.chg_pct) ?? -999) - ((a.today_pct ?? a.chg_pct) ?? -999));
       case 'chg_pct_asc':
         return copy.sort((a, b) => ((a.today_pct ?? a.chg_pct) ?? 999) - ((b.today_pct ?? b.chg_pct) ?? 999));
+      case 'ret_1y':
+        return copy.sort((a, b) => (b.ret_1y ?? -999999) - (a.ret_1y ?? -999999));
+      case 'ret_1y_asc':
+        return copy.sort((a, b) => (a.ret_1y ?? 999999) - (b.ret_1y ?? 999999));
       default:
         return copy;
     }
@@ -1045,9 +1071,9 @@ export default function CandidatesTab({
   };
 
   const handleExportTradingView = async () => {
-    const targetSymbols = (isSelectMode && selectedSymbols && selectedSymbols.size > 0)
-      ? Array.from(selectedSymbols).map((s) => String(s).toUpperCase())
-      : displayedCandidates.map((c) => (c.symbol || '').toUpperCase()).filter(Boolean);
+    const targetSymbols = displayedCandidates
+      .map((c) => (c.symbol || '').toUpperCase())
+      .filter(Boolean);
 
     if (targetSymbols.length === 0) {
       triggerToast("No candidates to copy");

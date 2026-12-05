@@ -945,7 +945,8 @@ class DatabaseService:
                     s.float_shares,
                     s.market_cap,
                     {vol20_sel_sql},
-                    {ivp_sel_sql}
+                    {ivp_sel_sql},
+                    db.ret_1y
                 FROM {from_table}
                 LEFT JOIN prev_bars pb ON db.symbol = pb.symbol
                 LEFT JOIN latest_fundamentals f ON db.symbol = f.symbol AND f.rn = 1
@@ -1102,7 +1103,8 @@ class DatabaseService:
                     "sales_ttm_yoy_growth": float(row[83]) if len(row) > 83 and row[83] is not None else None,
                     "float_shares": float(row[84]) if len(row) > 84 and row[84] is not None else None,
                     "market_cap": float(row[85]) if len(row) > 85 and row[85] is not None else None,
-                    "vol_20d_ma": vol_20d_ma
+                    "vol_20d_ma": vol_20d_ma,
+                    "ret_1y": row[88] if len(row) > 88 else None
                 })
 
             if not candidates:
@@ -1820,7 +1822,7 @@ class DatabaseService:
             
             # Get latest RS, ATR, TI65, and Volume metrics (fast lookup with index)
             latest_bar = conn.execute("""
-                SELECT rs_score, rs_rank, atr_20d, ti_65, COALESCE(dollar_vol_50d_ma, close * vol_50d_ma) as dollar_vol_50d_ma, vol_50d_ma, adr_20d, ret_1m, ret_3m, ret_6m, is_52w_high, high_52w, low_52w, dist_from_52w_high, er_20d
+                SELECT rs_score, rs_rank, atr_20d, ti_65, COALESCE(dollar_vol_50d_ma, close * vol_50d_ma) as dollar_vol_50d_ma, vol_50d_ma, adr_20d, ret_1m, ret_3m, ret_6m, is_52w_high, high_52w, low_52w, dist_from_52w_high, er_20d, ret_1y
                 FROM daily_bars
                 WHERE symbol = ?
                 ORDER BY date DESC
@@ -1842,6 +1844,7 @@ class DatabaseService:
             low_52w = float(latest_bar[12]) if latest_bar and len(latest_bar) > 12 and latest_bar[12] is not None else None
             dist_from_52w_high = float(latest_bar[13]) if latest_bar and len(latest_bar) > 13 and latest_bar[13] is not None else None
             er_20d = float(latest_bar[14]) if latest_bar and len(latest_bar) > 14 and latest_bar[14] is not None else None
+            ret_1y = latest_bar[15] if latest_bar and len(latest_bar) > 15 else None
 
             if er_20d is None:
                 closes_rows = conn.execute("""
@@ -1871,6 +1874,7 @@ class DatabaseService:
                 "ret_1m": ret_1m,
                 "ret_3m": ret_3m,
                 "ret_6m": ret_6m,
+                "ret_1y": ret_1y,
                 "is_rs_blue_dot": bool(is_rs_blue_dot) if is_rs_blue_dot is not None else False,
                 "dollar_vol_50d_ma": dollar_vol_50d_ma,
                 "vol_50d_ma": vol_50d_ma,
@@ -1890,7 +1894,8 @@ class DatabaseService:
                     "er_20d": er_20d,
                     "ret_1m": ret_1m,
                     "ret_3m": ret_3m,
-                    "ret_6m": ret_6m
+                    "ret_6m": ret_6m,
+                    "ret_1y": ret_1y
                 },
                 "market_cap": meta_dict.get("market_cap"),
                 "next_earnings_date": meta_dict.get("next_earnings_date"),
@@ -3638,6 +3643,7 @@ class DatabaseService:
                         db.ret_1m,
                         db.ret_3m,
                         db.ret_6m,
+                        db.ret_1y,
                         db.atr_20d,
                         db.er_20d,
                         COALESCE(db.is_52w_high, false) as is_rs_blue_dot,
@@ -3675,6 +3681,7 @@ class DatabaseService:
                         db.ret_1m,
                         db.ret_3m,
                         db.ret_6m,
+                        db.ret_1y,
                         db.atr_20d,
                         db.er_20d,
                         COALESCE(db.is_52w_high, false) as is_rs_blue_dot,
@@ -3793,7 +3800,8 @@ class DatabaseService:
                     ROUND(((lb.close - lb.sma_50) / NULLIF(lb.sma_50, 0)) / NULLIF(lb.atr_20d / 100.0, 0), 2) as ext_atr_50,
                     ts.tags,
                     lb.er_20d,
-                    ts.flag_color
+                    ts.flag_color,
+                    lb.ret_1y
                 FROM target_symbols ts
                 JOIN symbols s ON ts.symbol = s.symbol
                 LEFT JOIN all_latest_bars lb ON s.symbol = lb.symbol
@@ -3858,7 +3866,8 @@ class DatabaseService:
                     "ext_atr_50": row[40] if len(row) > 40 else None,
                     "tags": [t.strip() for t in (row[41] or "").split(",") if t.strip()] if len(row) > 41 and row[41] else [],
                     "er_20d": float(row[42]) if len(row) > 42 and row[42] is not None else None,
-                    "flag_color": str(row[43]).strip().lower() if len(row) > 43 and row[43] else None
+                    "flag_color": str(row[43]).strip().lower() if len(row) > 43 and row[43] else None,
+                    "ret_1y": row[44] if len(row) > 44 else None
                 }
                 for row in rows
             ]

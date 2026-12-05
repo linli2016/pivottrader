@@ -825,7 +825,7 @@ export default function StudyLabTab({
   // Export CSV
   const handleExportCSV = () => {
     if (displayedCandidates.length === 0) return;
-    const headers = ['Symbol', 'Date', 'Name', 'Sector', 'Industry', 'Close', 'ADR20d', 'RS_Rank', 'TI65', 'ER20', 'Ret_1M', 'Ret_3M', 'Ret_6M', 'Inst_Holders'];
+    const headers = ['Symbol', 'Date', 'Name', 'Sector', 'Industry', 'Close', 'ADR20d', 'RS_Rank', 'TI65', 'ER20', 'Ret_1M', 'Ret_3M', 'Ret_6M', 'Ret_1Y', 'Inst_Holders'];
     const rows = displayedCandidates.map(c => [
       c.symbol,
       c.setup_date || c.date || '',
@@ -840,6 +840,7 @@ export default function StudyLabTab({
       c.ret_1m ?? '',
       c.ret_3m ?? '',
       c.ret_6m ?? '',
+      c.ret_1y ?? '',
       c.inst_holders_count ?? ''
     ]);
 

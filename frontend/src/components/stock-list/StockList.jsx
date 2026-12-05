@@ -206,6 +206,10 @@ export default function StockList({
         return copy.sort((a, b) => (b.rs_rank ?? -999) - (a.rs_rank ?? -999));
       case 'rs_rank_asc':
         return copy.sort((a, b) => (a.rs_rank ?? 999) - (b.rs_rank ?? 999));
+      case 'ret_1y':
+        return copy.sort((a, b) => (b.ret_1y ?? -999999) - (a.ret_1y ?? -999999));
+      case 'ret_1y_asc':
+        return copy.sort((a, b) => (a.ret_1y ?? 999999) - (b.ret_1y ?? 999999));
       case 'proj_rvol':
         return copy.sort((a, b) => ((b.proj_rvol ?? b.rel_vol_50d) ?? -999) - ((a.proj_rvol ?? a.rel_vol_50d) ?? -999));
       case 'proj_rvol_asc':

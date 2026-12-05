@@ -9,6 +9,7 @@ const COLUMN_DEFAULTS = {
   proj_rvol: { label: 'RVOL', align: 'right', sortable: true, sortAsc: 'proj_rvol_asc', sortDesc: 'proj_rvol', tooltip: 'Projected end-of-day Relative Volume (U-shaped intraday curve). Click to sort.' },
   eps_growth: { label: 'EPS%', align: 'right', sortable: true, sortAsc: 'eps_growth_asc', sortDesc: 'eps_growth', tooltip: 'Latest Quarter Diluted EPS YoY Growth % (Zanger Rule >= 40%). Click to sort.' },
   sales_growth: { label: 'Sales%', align: 'right', sortable: true, sortAsc: 'sales_growth_asc', sortDesc: 'sales_growth', tooltip: 'Latest Quarter Revenue/Sales YoY Growth % (Zanger Rule >= 40%). Click to sort.' },
+  ret_1y: { label: '1Y%', align: 'right', sortable: true, sortAsc: 'ret_1y_asc', sortDesc: 'ret_1y', tooltip: '1-Year Return % (252 trading days, or since IPO if < 252 days). Click to sort.' },
   ext_atr_50: { label: '50-ATR', align: 'center', sortable: true, sortAsc: 'ext_atr_50_asc', sortDesc: 'ext_atr_50_desc', tooltip: 'Extension from 50 SMA in multiples of 20-day ATR (Jeff Sun Guardrail <= 4x). Click to sort.' },
   date: { label: 'Date', align: 'right', sortable: true, sortAsc: 'date_asc', sortDesc: 'date_desc' },
   price: { label: 'Price', align: 'right', sortable: true, sortAsc: 'price_asc', sortDesc: 'price_desc' },

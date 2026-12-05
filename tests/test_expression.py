@@ -143,7 +143,7 @@ class TestScanExpressionEngine(unittest.TestCase):
         self.assertIn("DENSE_RANK() OVER (ORDER BY b.ret_1m DESC NULLS LAST) <= 50", res["qualify_sql"])
 
     def test_all_gainers_compound_top_qualify(self):
-        expr = "C >= 5.0 AND DOLLAR_VOL >= 10000000 AND ((RET_1M >= 20.0 AND TOP(RET_1M, 50)) OR (RET_3M >= 30.0 AND TOP(RET_3M, 50)) OR (RET_6M >= 50.0 AND TOP(RET_6M, 50)))"
+        expr = "C >= 5.0 AND DOLLAR_VOL >= 10000000 AND ((RET_1M >= 20.0 AND TOP(RET_1M, 50)) OR (RET_3M >= 30.0 AND TOP(RET_3M, 50)) OR (RET_6M >= 50.0 AND TOP(RET_6M, 50)) OR (RET_1Y >= 100.0 AND TOP(RET_1Y, 50)))"
         res = ScanExpressionEngine.validate(expr)
         self.assertTrue(res["valid"])
         self.assertIn("b.close >= 5.0", res["sql"])
@@ -152,7 +152,8 @@ class TestScanExpressionEngine(unittest.TestCase):
         self.assertIn("DENSE_RANK() OVER (ORDER BY b.ret_1m DESC NULLS LAST) <= 50", res["qualify_sql"])
         self.assertIn("DENSE_RANK() OVER (ORDER BY b.ret_3m DESC NULLS LAST) <= 50", res["qualify_sql"])
         self.assertIn("DENSE_RANK() OVER (ORDER BY b.ret_6m DESC NULLS LAST) <= 50", res["qualify_sql"])
-        self.assertEqual(sorted(res["variables"]), ["C", "DOLLAR_VOL", "RET_1M", "RET_3M", "RET_6M"])
+        self.assertIn("DENSE_RANK() OVER (ORDER BY b.ret_1y DESC NULLS LAST) <= 50", res["qualify_sql"])
+        self.assertEqual(sorted(res["variables"]), ["C", "DOLLAR_VOL", "RET_1M", "RET_1Y", "RET_3M", "RET_6M"])
 
     def test_rank_function(self):
         expr = "C >= 5.0 AND RANK(RET_1M) <= 10"

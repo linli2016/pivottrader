@@ -1309,44 +1309,6 @@
       "width": 1
     }
   ],
-  "AZTA": [
-    {
-      "id": "line_1795662009086_rq7oq",
-      "type": "line",
-      "p1": {
-        "logical": 3489,
-        "price": 49.86598826386257,
-        "time": "2026-11-11",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 3508,
-        "price": 46.18699317727537,
-        "time": "2026-11-25",
-        "offsetFromBar": 9
-      },
-      "color": "#ffffff",
-      "width": 1
-    },
-    {
-      "id": "line_1795662014954_sc13j",
-      "type": "line",
-      "p1": {
-        "logical": 3491,
-        "price": 43.29249064468261,
-        "time": "2026-11-13",
-        "offsetFromBar": 0
-      },
-      "p2": {
-        "logical": 3507,
-        "price": 45.795350291653115,
-        "time": "2026-11-25",
-        "offsetFromBar": 8
-      },
-      "color": "#ffffff",
-      "width": 1
-    }
-  ],
   "QS": [
     {
       "id": "line_1795975385701_uif7h",

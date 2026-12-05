@@ -353,6 +353,7 @@ class LeaderboardService:
                         ROUND(d.ret_1m, 2) as ret_1m,
                         ROUND(d.ret_3m, 2) as ret_3m,
                         ROUND(d.ret_6m, 2) as ret_6m,
+                        ROUND(d.ret_1y, 2) as ret_1y,
                         COALESCE(d.gap_pct, 0.0) as gap_pct,
                         {extra_target_select}
                     FROM daily_bars d
@@ -439,7 +440,8 @@ class LeaderboardService:
                     t.rs_line,
                     t.is_rs_52w_high,
                     t.is_rs_blue_dot,
-                    t.is_rs_ath
+                    t.is_rs_ath,
+                    t.ret_1y
                 FROM target_universe t
                 LEFT JOIN prev_closes p ON t.symbol = p.symbol
                 LEFT JOIN w1_closes w1 ON t.symbol = w1.symbol
@@ -520,6 +522,7 @@ class LeaderboardService:
                     is_rs_52w = bool(r[29]) if len(r) > 29 and r[29] is not None else False
                     is_blue_dot = bool(r[30]) if len(r) > 30 and r[30] is not None else False
                     is_ath = bool(r[31]) if len(r) > 31 and r[31] is not None else False
+                    ret_1y = round(float(r[32]), 2) if len(r) > 32 and r[32] is not None else None
 
                     # Status categorizations based on playbook
                     # Days at Highs: 30-120 sweet spot, <30 fresh breakout, >120 extended/mature
@@ -568,6 +571,7 @@ class LeaderboardService:
                         "ret_1m": ret_1m,
                         "ret_3m": ret_3m,
                         "ret_6m": ret_6m,
+                        "ret_1y": ret_1y,
                         "ret_ytd": ret_ytd,
                         "gap_pct": gap_pct,
                         "rs_line": rs_line,

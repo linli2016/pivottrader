@@ -725,6 +725,30 @@ VARIABLE_CATALOG: Dict[str, Dict[str, Any]] = {
         "category": "trend",
         "description": "Trading days elapsed since 52-week high"
     },
+    "CHG_PCT": {
+        "sql": "ROUND((b.close - b.lag_c1) / NULLIF(b.lag_c1, 0) * 100.0, 2)",
+        "type": "numeric",
+        "is_lag": True,
+        "label": "Daily Change %",
+        "category": "price",
+        "description": "1-day percentage price change vs prior close"
+    },
+    "CHANGE_PCT": {
+        "sql": "ROUND((b.close - b.lag_c1) / NULLIF(b.lag_c1, 0) * 100.0, 2)",
+        "type": "numeric",
+        "is_lag": True,
+        "label": "Daily Change %",
+        "category": "price",
+        "description": "1-day percentage price change vs prior close"
+    },
+    "RET_1D": {
+        "sql": "ROUND((b.close - b.lag_c1) / NULLIF(b.lag_c1, 0) * 100.0, 2)",
+        "type": "numeric",
+        "is_lag": True,
+        "label": "1-Day Return %",
+        "category": "trend",
+        "description": "1-day percentage return vs prior close"
+    },
     "RET_1W": {
         "sql": "b.ret_1w",
         "type": "numeric",
@@ -761,6 +785,13 @@ VARIABLE_CATALOG: Dict[str, Dict[str, Any]] = {
         "label": "6-Month Return %",
         "category": "trend",
         "description": "6-month percentage return (126 trading days)"
+    },
+    "RET_1Y": {
+        "sql": "b.ret_1y",
+        "type": "numeric",
+        "label": "1-Year Return %",
+        "category": "trend",
+        "description": "1-year percentage return (252 trading days)"
     },
 
     # ---------------- Volatility & Pivot Range ----------------
@@ -1996,6 +2027,8 @@ class ScanExpressionEngine:
         tree, used_variables, has_lags = cls.validate_and_parse(expanded_expr)
         used_variables.update(used_aliases)
         used_variables.update(order_by_vars)
+        if not has_lags and any(VARIABLE_CATALOG.get(v, {}).get("is_lag", False) for v in order_by_vars):
+            has_lags = True
 
         def _node_to_sql(node: ast.AST) -> str:
             if isinstance(node, ast.Expression):

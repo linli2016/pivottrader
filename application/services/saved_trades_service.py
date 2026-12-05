@@ -253,7 +253,7 @@ class SavedTradesService:
                             VALUES {values_sql}
                         ),
                         filtered_bars AS (
-                            SELECT symbol, date, rs_score, rs_rank, adr_20d, ti_65, ret_1m, ret_3m, ret_6m
+                            SELECT symbol, date, rs_score, rs_rank, adr_20d, ti_65, ret_1m, ret_3m, ret_6m, ret_1y
                             FROM daily_bars
                             WHERE symbol IN ({placeholders})
                         )
@@ -265,7 +265,8 @@ class SavedTradesService:
                             d.ti_65,
                             d.ret_1m,
                             d.ret_3m,
-                            d.ret_6m
+                            d.ret_6m,
+                            d.ret_1y
                         FROM targets t
                         ASOF LEFT JOIN filtered_bars d
                           ON t.symbol = d.symbol AND t.target_date >= d.date
@@ -284,6 +285,7 @@ class SavedTradesService:
                             "ret_1m": round(float(r[5]), 1) if r[5] is not None else None,
                             "ret_3m": round(float(r[6]), 1) if r[6] is not None else None,
                             "ret_6m": round(float(r[7]), 1) if r[7] is not None else None,
+                            "ret_1y": round(float(r[8]), 1) if len(r) > 8 and r[8] is not None else None,
                         }
                 except Exception as be:
                     logger.warning(f"Failed to enrich daily_bars metrics for saved trades: {be}")

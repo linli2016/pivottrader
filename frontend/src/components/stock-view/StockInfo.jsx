@@ -117,6 +117,7 @@ export default function StockInfo({
   const ret1m = stock?.ret_1m ?? stockDetail?.ret_1m ?? null;
   const ret3m = stock?.ret_3m ?? stockDetail?.ret_3m ?? null;
   const ret6m = stock?.ret_6m ?? stockDetail?.ret_6m ?? null;
+  const ret1y = stock?.ret_1y ?? stockDetail?.ret_1y ?? null;
 
   // Weinstein Stage
   const stageNum = stock?.stage_num ?? stockDetail?.stage_num ?? null;
@@ -829,6 +830,22 @@ export default function StockInfo({
             }}
           >
             6M: {ret6m >= 0 ? '+' : ''}{Number(ret6m).toFixed(1)}%
+          </span>
+        )}
+
+        {ret1y !== null && ret1y !== undefined && (
+          <span
+            style={{
+              fontSize: '11px',
+              padding: '2px 7px',
+              borderRadius: '12px',
+              background: 'rgba(245, 158, 11, 0.15)',
+              color: '#fbbf24',
+              border: '1px solid rgba(245, 158, 11, 0.3)',
+              fontWeight: 600,
+            }}
+          >
+            1Y: {ret1y >= 0 ? '+' : ''}{Number(ret1y).toFixed(1)}%
           </span>
         )}
 

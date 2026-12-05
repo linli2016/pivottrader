@@ -421,6 +421,32 @@ export default function StockListRow({
             break;
           }
 
+          case 'ret_1y': {
+            const ret1y = item.ret_1y !== undefined && item.ret_1y !== null ? Number(item.ret_1y) : null;
+            const retColor = ret1y === null
+              ? 'var(--text-muted, #94a3b8)'
+              : ret1y >= 100
+              ? '#fbbf24'
+              : ret1y > 0
+              ? '#34d399'
+              : ret1y < 0
+              ? '#fb7185'
+              : '#cbd5e1';
+            cellStyle = {
+              textAlign: 'right',
+              padding: '6px 5px',
+              fontFamily: 'var(--font-mono, monospace)',
+              fontSize: '10.5px',
+              fontWeight: 700,
+              color: retColor,
+              whiteSpace: 'nowrap',
+            };
+            cellContent = ret1y !== null
+              ? `${ret1y >= 0 ? '+' : ''}${ret1y.toFixed(1)}%`
+              : '—';
+            break;
+          }
+
           case 'date':
             cellStyle = { textAlign: 'right', padding: '6px 6px', fontSize: '11px', color: 'var(--text-muted, #94a3b8)', fontWeight: 500, whiteSpace: 'nowrap' };
             cellContent = item.setup_date || item.date || item.added_at || '—';

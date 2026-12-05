@@ -207,18 +207,18 @@ export default function GroupChart({
       visible: false
     });
 
-    // 3. Weinstein 40-Week (or 200-Day) Moving Average Line (Primary Stage Anchor)
+    // 3. Weinstein 40-Week (or 200-Day) Moving Average Line (Primary Stage Anchor - MA 5 Slowest)
     const primaryMaSeries = chart.addSeries(LineSeries, {
-      color: '#dfe9df',
+      color: '#FFFFFF',
       lineWidth: 1,
       priceLineVisible: false,
       lastValueVisible: false,
       title: ''
     });
 
-    // 4. Secondary 10-Week (or 50-Day) Moving Average Line (Trend Crosses)
+    // 4. Secondary 10-Week (or 50-Day) Moving Average Line (Trend Crosses - MA 3 Medium)
     const secondaryMaSeries = chart.addSeries(LineSeries, {
-      color: 'rgb(255, 152, 0)',
+      color: '#00E676',
       lineWidth: 1,
       priceLineVisible: false,
       lastValueVisible: false,
