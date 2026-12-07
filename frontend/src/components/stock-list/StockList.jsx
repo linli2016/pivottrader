@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import StockListHeader, { StockListBatchBar } from './StockListHeader';
 import StockListFilter from './StockListFilter';
 import StockListTable from './StockListTable';
+import { computeThemeStats, filterItemsByTheme } from './themeFilterUtils';
 import { FLAG_ORDER } from '../../utils/flagConstants';
 import './StockList.css';
 
@@ -34,6 +35,13 @@ export default function StockList({
   selectedIndustry: controlledSelectedIndustry = null,
   onIndustryChange: controlledOnIndustryChange = null,
   industryCounts: propIndustryCounts = null,
+
+  // Theme Filtering (controlled or uncontrolled)
+  showThemeFilter = false,
+  selectedTheme: controlledSelectedTheme = null,
+  onThemeChange: controlledOnThemeChange = null,
+  themeStats: propThemeStats = null,
+
   totalCount: propTotalCount = null,
   filterExtra = null,
 
@@ -92,6 +100,11 @@ export default function StockList({
   const selectedIndustry = controlledSelectedIndustry !== null ? controlledSelectedIndustry : internalSelectedIndustry;
   const setSelectedIndustry = controlledOnIndustryChange || setInternalSelectedIndustry;
 
+  // Internal theme filter if uncontrolled
+  const [internalSelectedTheme, setInternalSelectedTheme] = useState('ALL');
+  const selectedTheme = controlledSelectedTheme !== null ? controlledSelectedTheme : internalSelectedTheme;
+  const setSelectedTheme = controlledOnThemeChange || setInternalSelectedTheme;
+
   // Internal select mode state if uncontrolled
   const [internalIsSelectMode, setInternalIsSelectMode] = useState(false);
   const isSelectMode = controlledIsSelectMode !== null ? controlledIsSelectMode : internalIsSelectMode;
@@ -139,36 +152,45 @@ export default function StockList({
   }, [items]);
 
   const industryCounts = propIndustryCounts || computedIndustryCounts;
+
+  // Compute theme breakdown with deduplicated aggregate counts
+  const computedThemeStats = useMemo(() => computeThemeStats(items), [items]);
+  const themeStats = propThemeStats || computedThemeStats;
+
   const effectiveTotalCount = propTotalCount !== null && propTotalCount !== undefined ? propTotalCount : items.length;
 
-  // Filter items by selected industry
+  // Filter items by selected industry and theme
   const filteredItems = useMemo(() => {
-    if (!selectedIndustry || selectedIndustry === 'ALL') {
-      return items;
+    let list = items;
+    if (selectedIndustry && selectedIndustry !== 'ALL') {
+      if (selectedIndustry === 'MIN_3') {
+        const validIndustries = new Set(
+          industryCounts.filter((ic) => ic.count >= 3).map((ic) => ic.industry)
+        );
+        list = list.filter((item) => {
+          const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
+          return validIndustries.has(ind);
+        });
+      } else if (selectedIndustry === 'LESS_3') {
+        const validIndustries = new Set(
+          industryCounts.filter((ic) => ic.count < 3).map((ic) => ic.industry)
+        );
+        list = list.filter((item) => {
+          const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
+          return validIndustries.has(ind);
+        });
+      } else {
+        list = list.filter((item) => {
+          const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
+          return ind === selectedIndustry;
+        });
+      }
     }
-    if (selectedIndustry === 'MIN_3') {
-      const validIndustries = new Set(
-        industryCounts.filter((ic) => ic.count >= 3).map((ic) => ic.industry)
-      );
-      return items.filter((item) => {
-        const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
-        return validIndustries.has(ind);
-      });
+    if (selectedTheme && selectedTheme !== 'ALL') {
+      list = filterItemsByTheme(list, selectedTheme, themeStats.counts);
     }
-    if (selectedIndustry === 'LESS_3') {
-      const validIndustries = new Set(
-        industryCounts.filter((ic) => ic.count < 3).map((ic) => ic.industry)
-      );
-      return items.filter((item) => {
-        const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
-        return validIndustries.has(ind);
-      });
-    }
-    return items.filter((item) => {
-      const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
-      return ind === selectedIndustry;
-    });
-  }, [items, selectedIndustry, industryCounts]);
+    return list;
+  }, [items, selectedIndustry, industryCounts, selectedTheme, themeStats]);
 
   // Sort items according to sortBy
   const sortedItems = useMemo(() => {
@@ -385,12 +407,16 @@ export default function StockList({
         headerExtra={headerExtra}
       />
 
-      {/* 2. Industry Group Filter & Custom Filter bar */}
+      {/* 2. Industry Group & Theme Filter bar */}
       <StockListFilter
         showIndustryFilter={showIndustryFilter}
         selectedIndustry={selectedIndustry}
         onIndustryChange={setSelectedIndustry}
         industryCounts={industryCounts}
+        showThemeFilter={showThemeFilter}
+        selectedTheme={selectedTheme}
+        onThemeChange={setSelectedTheme}
+        themeStats={themeStats}
         totalCount={effectiveTotalCount}
         filterExtra={filterExtra}
         isSelectMode={isSelectMode}

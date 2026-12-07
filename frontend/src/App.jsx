@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import DashboardTab from './components/DashboardTab';
 import CandidatesTab from './components/CandidatesTab';
 import SettingsTab from './components/SettingsTab';
-import SectorCompareTab from './components/SectorCompareTab';
 import StockDetailDrawer from './components/StockDetailDrawer';
 import WatchlistsTab from './components/WatchlistsTab';
 import LeaderboardTab from './components/LeaderboardTab';
@@ -35,10 +34,10 @@ function App() {
     }
   }, [activeTab]);
 
-  // Global listener for Industry Radar navigation
+  // Global listener for bottom-up Leaderboard navigation
   useEffect(() => {
     const handleNavRadar = () => {
-      setActiveTab('sector-compare');
+      setActiveTab('leaderboard');
     };
     window.addEventListener('pt-navigate-radar', handleNavRadar);
     return () => window.removeEventListener('pt-navigate-radar', handleNavRadar);
@@ -654,7 +653,7 @@ function App() {
               <li
                 className={`nav-item ${activeTab === 'leaderboard' ? 'active' : ''}`}
                 onClick={() => setActiveTab('leaderboard')}
-                title="1. Leaderboard (Near-Highs Playbook: Sector Concentration & Leadership Stocks)"
+                title="1. Leaderboard (Bottom-Up Theme Discovery & Leadership Stocks)"
               >
                 <div className="nav-item-content">
                   <span className="nav-icon">🏆</span>
@@ -662,30 +661,18 @@ function App() {
                 </div>
               </li>
 
-              {/* 2. Themes & Sectors */}
-              <li
-                className={`nav-item ${activeTab === 'sector-compare' ? 'active' : ''}`}
-                onClick={() => setActiveTab('sector-compare')}
-                title="2. Themes & Sectors (Sectors • Industries • Themes)"
-              >
-                <div className="nav-item-content">
-                  <span className="nav-icon">🌐</span>
-                  <span className="nav-label">2. Themes & Sectors</span>
-                </div>
-              </li>
-
-              {/* 3. Screener */}
+              {/* 2. Screener */}
               <li
                 className={`nav-item ${activeTab === 'candidates' ? 'active' : ''}`}
                 onClick={() => {
                   setActiveTab('candidates');
                   selectDefaultFolder();
                 }}
-                title="3. Screener & Setup Scanner"
+                title="2. Screener & Setup Scanner"
               >
                 <div className="nav-item-content">
                   <span className="nav-icon">🎯</span>
-                  <span className="nav-label">3. Screener</span>
+                  <span className="nav-label">2. Screener</span>
                 </div>
                 <span className="nav-badge emerald" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   {loadingCandidates && <span className="spin-icon" style={{ fontSize: '10px' }}>⟳</span>}
@@ -693,28 +680,28 @@ function App() {
                 </span>
               </li>
 
-              {/* 4. Watchlist */}
+              {/* 3. Watchlist */}
               <li
                 className={`nav-item ${activeTab === 'watchlists' ? 'active' : ''}`}
                 onClick={() => setActiveTab('watchlists')}
-                title="4. Watchlist"
+                title="3. Watchlist"
               >
                 <div className="nav-item-content">
                   <span className="nav-icon">📊</span>
-                  <span className="nav-label">4. Watchlist</span>
+                  <span className="nav-label">3. Watchlist</span>
                 </div>
                 <span className="nav-badge emerald">{watchlists.reduce((sum, w) => sum + (w.item_count || 0), 0)}</span>
               </li>
 
-              {/* 5. Trading Journal */}
+              {/* 4. Trading Journal */}
               <li
                 className={`nav-item ${activeTab === 'journal' ? 'active' : ''}`}
                 onClick={() => setActiveTab('journal')}
-                title="5. Trading Journal & IBKR Performance"
+                title="4. Trading Journal & IBKR Performance"
               >
                 <div className="nav-item-content">
                   <span className="nav-icon">📓</span>
-                  <span className="nav-label">5. Trading Journal</span>
+                  <span className="nav-label">4. Trading Journal</span>
                 </div>
               </li>
             </ul>
@@ -855,10 +842,6 @@ function App() {
             watchlists={watchlists}
             fetchWatchlists={fetchWatchlists}
           />
-        )}
-
-        {activeTab === 'sector-compare' && (
-          <SectorCompareTab onSelectStock={handleSelectStock} tradingDates={tradingDates} />
         )}
 
         {activeTab === 'watchlists' && (

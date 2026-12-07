@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import { PnlDistributionChart, EquityCurveChart, fmtMoney, fmtPct, pnlClass } from './JournalCharts';
 import { DailyChart } from './stock-view';
@@ -42,9 +42,10 @@ function rangeForPreset(preset) {
   return {};
 }
 
-// Native modal <dialog> with light-dismiss (closedby="any") + fallback for browsers without closedBy support.
-function Modal({ open, onClose, title, headerActions, children, wide = false }) {
+// Native modal <dialog> with light-dismiss (closedby="any") + pointerdown/pointerup fallback.
+function Modal({ open, onClose, title, headerActions, children, wide = false, flush = false }) {
   const ref = useRef(null);
+  const titleId = useId();
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -60,35 +61,52 @@ function Modal({ open, onClose, title, headerActions, children, wide = false }) 
     if (!d) return undefined;
     const handleClose = () => onCloseRef.current?.();
     d.addEventListener('close', handleClose);
-    let handleClick = null;
+    let handlePointerDown = null;
+    let handlePointerUp = null;
     if (!('closedBy' in HTMLDialogElement.prototype)) {
-      handleClick = (event) => {
-        if (event.target !== d) return;
+      const isOutside = (e) => {
         const r = d.getBoundingClientRect();
-        const inside = r.top <= event.clientY && event.clientY <= r.top + r.height && r.left <= event.clientX && event.clientX <= r.left + r.width;
-        if (!inside) d.close();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
       };
-      d.addEventListener('click', handleClick);
+      let pressedOutside = false;
+      handlePointerDown = (e) => { pressedOutside = isOutside(e); };
+      handlePointerUp = (e) => { if (pressedOutside && isOutside(e)) d.close(); };
+      d.addEventListener('pointerdown', handlePointerDown);
+      d.addEventListener('pointerup', handlePointerUp);
     }
     return () => {
       d.removeEventListener('close', handleClose);
-      if (handleClick) d.removeEventListener('click', handleClick);
+      if (handlePointerDown) d.removeEventListener('pointerdown', handlePointerDown);
+      if (handlePointerUp) d.removeEventListener('pointerup', handlePointerUp);
     };
   }, []);
 
+  const ariaProps = flush
+    ? { 'aria-label': typeof title === 'string' ? title : 'Dialog' }
+    : { 'aria-labelledby': titleId };
+
   return (
-    <dialog ref={ref} closedby="any" className={`jr-dialog ${wide ? 'jr-dialog-wide' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
+    <dialog
+      ref={ref}
+      closedby="any"
+      className={`jr-dialog ${wide ? 'jr-dialog-wide' : ''} ${flush ? 'jr-dialog-flush' : ''}`}
+      {...ariaProps}
+    >
       {open && (
-        <div className="jr-dialog-body">
-          <div className="jr-dialog-header">
-            <h2>{title}</h2>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {headerActions}
-              <button className="btn btn-ghost btn-sm" onClick={() => ref.current?.close()} aria-label="Close">✕</button>
+        flush ? (
+          children
+        ) : (
+          <div className="jr-dialog-body">
+            <div className="jr-dialog-header">
+              <h1 id={titleId} className="jr-dialog-title">{title}</h1>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {headerActions}
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => ref.current?.close()} aria-label="Close">✕</button>
+              </div>
             </div>
+            {children}
           </div>
-          {children}
-        </div>
+        )
       )}
     </dialog>
   );
@@ -475,10 +493,22 @@ function TradeTable({ trades, sort, onSortChange, onOpenTrade, onSelectStock, on
   );
 }
 
-function TradeDetail({ trade, onSaved, allTags, allMistakes = [], onToggleIgnore, onSelectStock, onOpenCalculator, accountNames = {} }) {
+function TradeDetail({
+  trade,
+  onSaved,
+  allTags,
+  allMistakes = [],
+  onToggleIgnore,
+  onSelectStock,
+  onOpenCalculator,
+  accountNames = {},
+  headerActions = null,
+  onClose,
+}) {
   const [notes, setNotes] = useState(trade.notes || '');
   const [mistakes, setMistakes] = useState(trade.mistakes || '');
   const [isEditingNotes, setIsEditingNotes] = useState(false);
+  const [inspectorTab, setInspectorTab] = useState('journal');
   const [tagsText, setTagsText] = useState((trade.tags || []).join(', '));
   const [initialStop, setInitialStop] = useState(
     trade.initial_stop !== null && trade.initial_stop !== undefined ? String(trade.initial_stop) : ''
@@ -674,391 +704,436 @@ function TradeDetail({ trade, onSaved, allTags, allMistakes = [], onToggleIgnore
     return res;
   }, [trade.executions]);
 
+  const accountLabel = trade.account_id
+    ? (accountNames?.[trade.account_id] ? accountNames[trade.account_id] : trade.account_id)
+    : null;
+
+  const dateRangeLabel = trade.status === 'OPEN'
+    ? `Opened ${trade.open_date || '—'}`
+    : `${trade.open_date || '—'} → ${trade.close_date || '—'}`;
+
   return (
-    <div className="jr-detail">
-      {trade.is_ignored && (
-        <div className="jr-ignored-banner">
-          <div>
-            <b>Excluded Trade:</b> This trade is ignored from journal statistics and performance charts
-            {trade.ignored_reason ? ` (${trade.ignored_reason})` : ''}.
+    <div className="jr-td-shell">
+      {/* Unified Top Bar */}
+      <header className="jr-td-topbar">
+        <div className="jr-td-topbar-left">
+          <h1 className="jr-td-symbol">
+            {onSelectStock ? (
+              <button
+                type="button"
+                className="jr-td-symbol-btn"
+                onClick={() => {
+                  onClose?.();
+                  onSelectStock(trade.symbol);
+                }}
+                title={`Open ${trade.symbol} in full Stock View`}
+              >
+                {trade.symbol}
+              </button>
+            ) : (
+              trade.symbol
+            )}
+          </h1>
+          {trade.description && (
+            <span className="jr-td-desc" title={trade.description}>{trade.description}</span>
+          )}
+          <div className="jr-td-badges">
+            <span className={`pill ${trade.direction === 'LONG' ? 'pill-success' : 'pill-danger'}`}>
+              {trade.direction}
+            </span>
+            {trade.is_ignored ? (
+              <span className="pill pill-danger">EXCLUDED</span>
+            ) : trade.status === 'OPEN' ? (
+              <span className="pill pill-warning">OPEN</span>
+            ) : null}
+            {accountLabel && (
+              <span className="pill pill-secondary" title={`IBKR Account: ${trade.account_id}`}>
+                {accountLabel}
+              </span>
+            )}
+            {trade.split_adjusted && (
+              <span className="pill pill-secondary" title={`Executions adjusted for ${trade.split_ratio}:1 stock split`}>
+                {trade.split_ratio}:1 Split
+              </span>
+            )}
+            <span className="jr-td-daterange">{dateRangeLabel}</span>
           </div>
-          <button className="btn btn-secondary btn-sm" onClick={() => onToggleIgnore(trade)}>
+        </div>
+
+        <div className="jr-td-topbar-right">
+          <div className="jr-td-headline-stats">
+            <div className="jr-td-headline-stat">
+              <span className="jr-td-headline-lbl">{trade.status === 'OPEN' ? 'Open P&L' : 'Net P&L'}</span>
+              <span className={`jr-td-headline-val ${pnlClass(effectivePnl)}`}>
+                {effectivePnl !== null ? `${fmtMoney(effectivePnl)} (${fmtPct(effectivePnlPct, 2)})` : '—'}
+              </span>
+            </div>
+            {rMultiple !== null && (
+              <div className="jr-td-headline-stat">
+                <span className="jr-td-headline-lbl">{trade.status === 'OPEN' ? 'Current R' : 'R-Multiple'}</span>
+                <span className={`jr-td-headline-val ${rMultiple >= 0 ? 'jr-pos' : 'jr-neg'}`}>
+                  {rMultiple >= 0 ? '+' : ''}{rMultiple.toFixed(2)}R
+                </span>
+              </div>
+            )}
+          </div>
+
+          {headerActions && (
+            <>
+              <span className="jr-td-divider" aria-hidden="true" />
+              {headerActions}
+            </>
+          )}
+
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm jr-td-close-btn"
+            onClick={onClose}
+            aria-label="Close"
+            title="Close (Esc)"
+          >
+            ✕
+          </button>
+        </div>
+      </header>
+
+      {/* Slim Status Banners (only when applicable) */}
+      {trade.is_ignored && (
+        <div className="jr-td-banner jr-td-banner-danger">
+          <span>
+            <b>Excluded Trade:</b> Ignored from journal statistics and performance charts
+            {trade.ignored_reason ? ` (${trade.ignored_reason})` : ''}.
+          </span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => onToggleIgnore(trade)}>
             ↩ Restore to Journal
           </button>
         </div>
       )}
 
       {trade.incomplete && (
-        <div className="jr-warning">This position was opened before the imported history window. P&amp;L uses IBKR&apos;s FIFO realized P&amp;L; entry details are partial.</div>
+        <div className="jr-td-banner jr-td-banner-warn">
+          Opened before the imported history window. P&amp;L uses IBKR&apos;s FIFO realized P&amp;L; entry details are partial.
+        </div>
       )}
 
-      <div className="jr-detail-columns">
-        {/* LEFT COLUMN: Executions on Top + Full Stock Chart below */}
-        <div className="jr-detail-left">
-          {/* Execution Logs Section */}
-          <div className="jr-panel-card jr-exec-box">
-            <div className="jr-panel-card-header">
-              <div className="jr-panel-card-title">
-                Execution Logs <span className="jr-muted">({combinedExecutions.length})</span>
-              </div>
-              <div className="jr-exec-header-summary">
-                {trade.account_id ? (
-                  <span>
-                    Account: <b>{accountNames?.[trade.account_id] ? `${accountNames[trade.account_id]} (${trade.account_id})` : trade.account_id}</b>
-                  </span>
-                ) : null}
-                <span>Entry: <b>${fmtNum(trade.avg_entry)}</b></span>
-                {trade.avg_exit ? <span>Exit: <b>${fmtNum(trade.avg_exit)}</b></span> : null}
-                <span>Max Qty: <b>{fmtQty(trade.max_position)}</b></span>
-              </div>
+      {/* Main Split Workspace: Full-Height Chart (Left) + Clean Inspector (Right) */}
+      <div className="jr-td-workspace">
+        <div className="jr-td-chart-pane">
+          {loadingPrices ? (
+            <div className="jr-chart-loading">
+              <span className="spin-icon">⟳</span> Loading historical chart bars…
             </div>
-            <div className="jr-exec-scroll custom-scrollbar">
-              <table className="data-table compact-table jr-exec-table">
-                <thead>
-                  <tr>
-                    <th>Date / Time</th>
-                    <th>Action</th>
-                    <th>Side</th>
-                    <th className="jr-num">Qty</th>
-                    <th className="jr-num">Price</th>
-                    <th className="jr-num">Net Cash</th>
-                    <th className="jr-num">Comm</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {combinedExecutions.map((e, i) => (
-                    <tr key={`${e.exec_id}-${i}`} style={{ cursor: 'default' }}>
-                      <td>{e.date_time?.replace('T', ' ')}</td>
-                      <td>{e.action}{e.fraction < 1 ? ` (${(e.fraction * 100).toFixed(0)}%)` : ''}</td>
-                      <td className={e.side === 'BUY' ? 'jr-pos' : 'jr-neg'}><b>{e.side}</b></td>
-                      <td className="jr-num">{fmtQty(e.quantity)}</td>
-                      <td className="jr-num">${fmtNum(e.price, 2)}</td>
-                      <td className="jr-num">{fmtNum(e.net_cash)}</td>
-                      <td className="jr-num">{fmtNum(e.commission)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          ) : prices.length === 0 ? (
+            <div className="jr-empty">
+              No historical price data found for {trade.symbol}. Make sure daily stock prices are synced.
             </div>
-          </div>
-
-          {/* Full Stock Candlestick Chart */}
-          <div className="jr-panel-card jr-chart-box">
-            <div className="jr-chart-container-inner">
-              {loadingPrices ? (
-                <div className="jr-chart-loading">
-                  <span className="spin-icon">⟳</span> Loading historical chart bars…
-                </div>
-              ) : prices.length === 0 ? (
-                <div className="jr-empty">
-                  No historical price data found for {trade.symbol}. Make sure daily stock prices are synced.
-                </div>
-              ) : (
-                <DailyChart
-                  data={prices}
-                  symbol={trade.symbol}
-                  companyName={trade.description || trade.symbol}
-                  asOfDate={trade.open_date}
-                  height="100%"
-                  showScreenshotButton={false}
-                  tradeExecutions={combinedExecutions}
-                  tradePriceLines={tradePriceLines}
-                />
-              )}
-            </div>
-          </div>
+          ) : (
+            <DailyChart
+              data={prices}
+              symbol={trade.symbol}
+              companyName={trade.description || trade.symbol}
+              asOfDate={trade.open_date}
+              height="100%"
+              showScreenshotButton={false}
+              tradeExecutions={combinedExecutions}
+              tradePriceLines={tradePriceLines}
+            />
+          )}
         </div>
 
-        {/* RIGHT PANEL: Risk Card, Statistics, Notes & Tags, Exclude Button */}
-        <div className="jr-detail-right">
-          {/* Trade Overview & Risk Plan Card */}
-          <div className="jr-panel-card jr-overview-card">
-            <div className="jr-panel-card-header">
-              <div className="jr-panel-card-title">
-                Trade Overview
-                <span className={`pill ${trade.direction === 'LONG' ? 'pill-success' : 'pill-danger'}`} style={{ marginLeft: '4px' }}>
-                  {trade.direction}
-                </span>
-                {trade.account_id && (
-                  <span className="pill pill-secondary" style={{ marginLeft: '4px' }} title={`IBKR Account: ${trade.account_id}`}>
-                    Account: {accountNames?.[trade.account_id] ? `${accountNames[trade.account_id]} (${trade.account_id})` : trade.account_id}
-                  </span>
-                )}
-                {trade.is_ignored ? (
-                  <span className="pill pill-danger" style={{ marginLeft: '4px' }}>EXCLUDED</span>
-                ) : trade.status === 'OPEN' ? (
-                  <span className="pill pill-warning" style={{ marginLeft: '4px' }}>OPEN</span>
-                ) : null}
-                {trade.split_adjusted && (
-                  <span className="pill pill-secondary" style={{ marginLeft: '4px' }} title={`Executions adjusted for ${trade.split_ratio}:1 stock split`}>
-                    🔀 {trade.split_ratio}:1 Split
-                  </span>
-                )}
-              </div>
-              <div className="jr-overview-header-metrics">
-                <span>
-                  {trade.status === 'OPEN' ? 'Open P&L: ' : 'P&L: '}
-                  <b className={pnlClass(effectivePnl)}>
-                    {effectivePnl !== null ? `${fmtMoney(effectivePnl)} (${fmtPct(effectivePnlPct, 2)})` : '—'}
-                  </b>
-                </span>
-                {rMultiple !== null ? (
-                  <span>
-                    {trade.status === 'OPEN' ? 'Current R: ' : 'R: '}
-                    <b className={rMultiple >= 0 ? 'jr-pos' : 'jr-neg'}>
-                      {rMultiple >= 0 ? '+' : ''}{rMultiple.toFixed(2)} R
-                    </b>
-                  </span>
-                ) : null}
-              </div>
+        <aside className="jr-td-inspector">
+          {/* Compact Key Metrics Grid */}
+          <div className="jr-td-metrics-grid">
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">Avg Entry</span>
+              <span className="jr-metric-val">${fmtNum(trade.avg_entry)}</span>
             </div>
-
-            {/* Quick Metrics Bar */}
-            <div className="jr-overview-metrics-bar">
-              <div className="jr-metric-item">
-                <span className="jr-metric-lbl">Holding</span>
-                <span className="jr-metric-val">{trade.holding_days ?? '—'}d</span>
-              </div>
-              <div className="jr-metric-item">
-                <span className="jr-metric-lbl">Qty</span>
-                <span className="jr-metric-val">{fmtQty(trade.max_position)}</span>
-              </div>
-              <div className="jr-metric-item">
-                <span className="jr-metric-lbl">Avg Entry</span>
-                <span className="jr-metric-val">${fmtNum(trade.avg_entry)}</span>
-              </div>
-              <div className="jr-metric-item">
-                <span className="jr-metric-lbl">{trade.status === 'OPEN' ? 'Current Price' : 'Avg Exit'}</span>
-                <span className="jr-metric-val">
-                  {trade.status === 'OPEN'
-                    ? (effectiveCurrentPrice ? `$${fmtNum(effectiveCurrentPrice)}` : (trade.avg_exit ? `$${fmtNum(trade.avg_exit)}` : '—'))
-                    : (trade.avg_exit ? `$${fmtNum(trade.avg_exit)}` : '—')}
-                </span>
-              </div>
-              <div className="jr-metric-item">
-                <span className="jr-metric-lbl">Comm</span>
-                <span className="jr-metric-val">{fmtMoney(trade.commission, { sign: false })}</span>
-              </div>
-              <div className="jr-metric-item">
-                <span className="jr-metric-lbl">aRisk</span>
-                <span
-                  className="jr-metric-val"
-                  title={trade.actual_risk_price ? `Worst price: $${fmtNum(trade.actual_risk_price)}${trade.actual_risk_date ? ` (${trade.actual_risk_date})` : ''}` : undefined}
-                >
-                  {trade.actual_risk_pct !== null && trade.actual_risk_pct !== undefined ? (
-                    <span className={trade.initial_risk_pct !== null && trade.actual_risk_pct > trade.initial_risk_pct + 0.05 ? 'jr-arisk-breached' : ''}>
-                      {trade.initial_risk_pct !== null && trade.actual_risk_pct > trade.initial_risk_pct + 0.05 ? '⚠️ ' : ''}{trade.actual_risk_pct.toFixed(1)}%
-                    </span>
-                  ) : '—'}
-                </span>
-              </div>
-              <div className="jr-metric-item">
-                <span className="jr-metric-lbl">MFE</span>
-                <span
-                  className="jr-metric-val"
-                  title={trade.mfe_price ? `Peak price: $${fmtNum(trade.mfe_price)}${trade.mfe_date ? ` (${trade.mfe_date})` : ''}` : undefined}
-                >
-                  {trade.mfe_pct !== null && trade.mfe_pct !== undefined ? (
-                    <span className={trade.mfe_pct > 0.05 ? 'jr-pos' : ''}>
-                      {trade.mfe_pct > 0.05 ? `+${trade.mfe_pct.toFixed(1)}%` : '0.0%'}
-                    </span>
-                  ) : '—'}
-                </span>
-              </div>
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">{trade.status === 'OPEN' ? 'Current' : 'Avg Exit'}</span>
+              <span className="jr-metric-val">
+                {trade.status === 'OPEN'
+                  ? (effectiveCurrentPrice ? `$${fmtNum(effectiveCurrentPrice)}` : (trade.avg_exit ? `$${fmtNum(trade.avg_exit)}` : '—'))
+                  : (trade.avg_exit ? `$${fmtNum(trade.avg_exit)}` : '—')}
+              </span>
             </div>
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">Max Qty</span>
+              <span className="jr-metric-val">{fmtQty(trade.max_position)}</span>
+            </div>
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">Holding</span>
+              <span className="jr-metric-val">{trade.holding_days ?? '—'}d</span>
+            </div>
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">aRisk</span>
+              <span
+                className="jr-metric-val"
+                title={trade.actual_risk_price ? `Worst price: $${fmtNum(trade.actual_risk_price)}${trade.actual_risk_date ? ` (${trade.actual_risk_date})` : ''}` : undefined}
+              >
+                {trade.actual_risk_pct !== null && trade.actual_risk_pct !== undefined ? (
+                  <span className={trade.initial_risk_pct !== null && trade.actual_risk_pct > trade.initial_risk_pct + 0.05 ? 'jr-arisk-breached' : ''}>
+                    {trade.initial_risk_pct !== null && trade.actual_risk_pct > trade.initial_risk_pct + 0.05 ? '⚠️ ' : ''}{trade.actual_risk_pct.toFixed(1)}%
+                  </span>
+                ) : '—'}
+              </span>
+            </div>
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">MFE</span>
+              <span
+                className="jr-metric-val"
+                title={trade.mfe_price ? `Peak price: $${fmtNum(trade.mfe_price)}${trade.mfe_date ? ` (${trade.mfe_date})` : ''}` : undefined}
+              >
+                {trade.mfe_pct !== null && trade.mfe_pct !== undefined ? (
+                  <span className={trade.mfe_pct > 0.05 ? 'jr-pos' : ''}>
+                    {trade.mfe_pct > 0.05 ? `+${trade.mfe_pct.toFixed(1)}%` : '0.0%'}
+                  </span>
+                ) : '—'}
+              </span>
+            </div>
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">Comm</span>
+              <span className="jr-metric-val">{fmtMoney(trade.commission, { sign: false })}</span>
+            </div>
+            <div className="jr-metric-item">
+              <span className="jr-metric-lbl">{trade.status === 'OPEN' ? 'Curr R' : 'R-Mult'}</span>
+              <span className={`jr-metric-val ${rMultiple !== null ? (rMultiple >= 0 ? 'jr-pos' : 'jr-neg') : ''}`}>
+                {rMultiple !== null ? `${rMultiple >= 0 ? '+' : ''}${rMultiple.toFixed(2)}R` : '—'}
+              </span>
+            </div>
+          </div>
 
-            {/* Inline Initial Risk & Stop Calculator */}
-            <div className="jr-stop-inline-bar">
-              <div className="jr-stop-input-wrap">
-                <span className="jr-metric-lbl">
-                  Initial Stop ($)
-                  {stopWarning ? (
-                    <span className="jr-neg" style={{ marginLeft: '6px' }}>⚠️ {stopWarning}</span>
-                  ) : null}
-                </span>
-                <div className="jr-stop-input-row">
-                  <input
-                    type="number"
-                    step="0.01"
-                    className="jr-input jr-stop-input-compact"
-                    value={initialStop}
-                    onChange={(e) => setInitialStop(e.target.value)}
-                    placeholder={trade.direction === 'LONG' ? `< $${fmtNum(trade.avg_entry)}` : `> $${fmtNum(trade.avg_entry)}`}
-                  />
-                </div>
-              </div>
+          {/* Risk Plan / Initial Stop Strip */}
+          <div className="jr-td-risk-section">
+            <div className="jr-td-risk-row">
+              <label className="jr-td-stop-field">
+                <span className="jr-metric-lbl">Initial Stop ($)</span>
+                <input
+                  type="number"
+                  step="0.01"
+                  className="jr-input jr-stop-input-compact"
+                  value={initialStop}
+                  onChange={(e) => setInitialStop(e.target.value)}
+                  placeholder={trade.direction === 'LONG' ? `< ${fmtNum(trade.avg_entry)}` : `> ${fmtNum(trade.avg_entry)}`}
+                />
+              </label>
 
-              <div className="jr-stop-calc-stat">
-                <span className="jr-metric-lbl">Risk / Share</span>
+              <div className="jr-metric-item">
+                <span className="jr-metric-lbl">Risk / Sh</span>
                 <span className="jr-metric-val">
                   {riskPerShare !== null ? `$${fmtNum(riskPerShare)} (${riskPct.toFixed(1)}%)` : '—'}
                 </span>
               </div>
 
-              <div className="jr-stop-calc-stat">
+              <div className="jr-metric-item">
                 <span className="jr-metric-lbl">Total Risk</span>
                 <span className="jr-metric-val">
                   {riskTotal !== null ? fmtMoney(-riskTotal, { sign: false }) : '—'}
                 </span>
               </div>
 
-              <div className="jr-stop-calc-stat">
-                <span className="jr-metric-lbl">{trade.status === 'OPEN' ? 'Current R' : 'R-Multiple'}</span>
-                <span className={`jr-metric-val ${rMultiple !== null ? (rMultiple >= 0 ? 'jr-pos' : 'jr-neg') : ''}`}>
-                  {rMultiple !== null ? `${rMultiple >= 0 ? '+' : ''}${rMultiple.toFixed(2)} R` : '—'}
-                </span>
-              </div>
-
               {onOpenCalculator && (
-                <div className="jr-stop-calc-stat" style={{ alignSelf: 'center' }}>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    style={{ fontSize: '11.5px', padding: '4px 8px', whiteSpace: 'nowrap' }}
-                    onClick={() => onOpenCalculator({
-                      symbol: trade.symbol,
-                      entry: trade.avg_entry,
-                      stop: validStop ? parsedStop : trade.initial_stop,
-                      direction: trade.direction,
-                      account_id: trade.account_id,
-                    })}
-                    title="Open Van Tharp Position Calculator with this trade's setup"
-                  >
-                    🧮 Sizing Calc
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm jr-td-calc-btn"
+                  onClick={() => onOpenCalculator({
+                    symbol: trade.symbol,
+                    entry: trade.avg_entry,
+                    stop: validStop ? parsedStop : trade.initial_stop,
+                    direction: trade.direction,
+                    account_id: trade.account_id,
+                  })}
+                  title="Open Van Tharp Position Sizing Calculator"
+                >
+                  🧮
+                </button>
               )}
             </div>
+            {stopWarning && (
+              <div className="jr-td-stop-warning">⚠️ {stopWarning}</div>
+            )}
           </div>
 
-          {/* Markdown Notes & Tags Card */}
-          <div className="jr-panel-card jr-notes-card">
-            <div className="jr-panel-card-header">
-              <div className="jr-panel-card-title">
-                Journal Notes &amp; Rules
-              </div>
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {/* Inspector Section Tabs: Journal vs Executions */}
+          <div className="jr-td-tabs" role="tablist" aria-label="Trade details sections">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={inspectorTab === 'journal'}
+              className={`jr-td-tab ${inspectorTab === 'journal' ? 'active' : ''}`}
+              onClick={() => setInspectorTab('journal')}
+            >
+              Notes &amp; Review
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={inspectorTab === 'executions'}
+              className={`jr-td-tab ${inspectorTab === 'executions' ? 'active' : ''}`}
+              onClick={() => setInspectorTab('executions')}
+            >
+              Executions <span className="jr-td-tab-count">{combinedExecutions.length}</span>
+            </button>
+          </div>
+
+          {/* Inspector Scrollable Content */}
+          {inspectorTab === 'journal' ? (
+            <div className="jr-td-tab-body jr-td-journal-body custom-scrollbar">
+              {/* Notes */}
+              <div className="jr-td-notes-block">
+                <div className="jr-td-section-head">
+                  <span className="jr-metric-lbl">Journal Notes &amp; Rules</span>
+                  {!isEditingNotes ? (
+                    <button
+                      type="button"
+                      className="jr-td-inline-btn"
+                      onClick={() => setIsEditingNotes(true)}
+                    >
+                      ✏️ Edit
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="jr-td-inline-btn"
+                      onClick={() => setIsEditingNotes(false)}
+                    >
+                      Preview
+                    </button>
+                  )}
+                </div>
+
                 {!isEditingNotes ? (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => setIsEditingNotes(true)}
-                    title="Edit Markdown Notes"
+                  <div
+                    className="jr-notes-view-mode custom-scrollbar"
+                    onDoubleClick={() => setIsEditingNotes(true)}
+                    title="Double click to edit notes"
                   >
-                    ✏️ Edit Notes
-                  </button>
+                    {renderedMarkdown ? (
+                      <div
+                        className="markdown-body jr-markdown-content"
+                        dangerouslySetInnerHTML={{ __html: renderedMarkdown }}
+                      />
+                    ) : (
+                      <div className="jr-notes-placeholder">
+                        Double click or click <b>Edit</b> to write setup analysis, rules evaluation, or trade reflections…
+                      </div>
+                    )}
+                  </div>
                 ) : (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => setIsEditingNotes(false)}
-                  >
-                    Cancel
-                  </button>
+                  <textarea
+                    className="jr-textarea jr-notes-textarea"
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Markdown supported: setup analysis, entry execution, management, exit discipline..."
+                    autoFocus
+                  />
                 )}
               </div>
-            </div>
 
-            {/* View Mode (Rendered Markdown) vs Edit Mode (Textarea) */}
-            {!isEditingNotes ? (
-              <div
-                className="jr-notes-view-mode custom-scrollbar"
-                onDoubleClick={() => setIsEditingNotes(true)}
-                title="Double click to edit notes"
-              >
-                {renderedMarkdown ? (
-                  <div
-                    className="markdown-body jr-markdown-content"
-                    dangerouslySetInnerHTML={{ __html: renderedMarkdown }}
+              {/* Mistakes */}
+              <div className="jr-mistakes-section">
+                <label className="jr-field" style={{ margin: 0 }}>
+                  <span className="jr-metric-lbl" style={{ color: '#fb7185' }}>⚠️ Mistakes Made</span>
+                  <textarea
+                    className="jr-textarea jr-mistakes-input"
+                    rows={2}
+                    value={mistakes}
+                    onChange={(e) => setMistakes(e.target.value)}
+                    placeholder="e.g., Chased extended entry, Oversized, Moved stop, Sold too early..."
                   />
-                ) : (
-                  <div className="jr-notes-placeholder">
-                    No notes entered yet. Double click here or click <b>"✏️ Edit Notes"</b> to add trade reflections, setup criteria, or rules analysis.
+                </label>
+                {allMistakes.length > 0 && (
+                  <div className="jr-tag-suggestions">
+                    {allMistakes.map((m) => (
+                      <button key={m} type="button" className="chip-filter jr-mistake-chip" onClick={() => addMistake(m)}>
+                        +{m}
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
-            ) : (
-              <div className="jr-notes-edit-mode">
-                <textarea
-                  className="jr-textarea jr-notes-textarea"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Markdown supported: write setup analysis, rules evaluation, entry execution, trade management, exit discipline..."
-                  autoFocus
-                />
+
+              {/* Tags */}
+              <div className="jr-tags-section">
+                <label className="jr-field" style={{ margin: 0 }}>
+                  <span className="jr-metric-lbl">Tags (comma separated)</span>
+                  <input
+                    className="jr-input"
+                    value={tagsText}
+                    onChange={(e) => setTagsText(e.target.value)}
+                    placeholder="VCP, Breakout, Pullback, A+ setup"
+                  />
+                </label>
+                {allTags.length > 0 && (
+                  <div className="jr-tag-suggestions">
+                    {allTags.map((tag) => (
+                      <button key={tag} type="button" className="chip-filter" onClick={() => addTag(tag)}>
+                        +{tag}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-
-            {/* Mistakes and Suggestions */}
-            <div className="jr-mistakes-section">
-              <label className="jr-field" style={{ margin: 0 }}>
-                <span className="stat-label" style={{ color: '#fb7185' }}>⚠️ Mistakes Made on Trade</span>
-                <textarea
-                  className="jr-textarea jr-mistakes-input"
-                  rows={2}
-                  value={mistakes}
-                  onChange={(e) => setMistakes(e.target.value)}
-                  placeholder="Log execution or discipline mistakes (e.g., Chased extended entry, Oversized position, Moved stop, Sold too early)..."
-                />
-              </label>
-              {allMistakes.length > 0 && (
-                <div className="jr-tag-suggestions">
-                  {allMistakes.map((m) => (
-                    <button key={m} type="button" className="chip-filter jr-mistake-chip" onClick={() => addMistake(m)}>
-                      +{m}
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
-
-            {/* Tags and Suggestions */}
-            <div className="jr-tags-section">
-              <label className="jr-field" style={{ margin: 0 }}>
-                <span className="stat-label">Tags (comma separated)</span>
-                <input
-                  className="jr-input"
-                  value={tagsText}
-                  onChange={(e) => setTagsText(e.target.value)}
-                  placeholder="vcp, breakout, A+ setup, chased, discipline"
-                />
-              </label>
-              {allTags.length > 0 && (
-                <div className="jr-tag-suggestions">
-                  {allTags.map((tag) => (
-                    <button key={tag} type="button" className="chip-filter" onClick={() => addTag(tag)}>
-                      +{tag}
-                    </button>
+          ) : (
+            <div className="jr-td-tab-body jr-td-exec-body custom-scrollbar">
+              <table className="data-table compact-table jr-exec-table">
+                <thead>
+                  <tr>
+                    <th>Date / Time</th>
+                    <th>Side</th>
+                    <th className="jr-num">Qty</th>
+                    <th className="jr-num">Price</th>
+                    <th className="jr-num">Comm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {combinedExecutions.map((e, i) => (
+                    <tr
+                      key={`${e.exec_id}-${i}`}
+                      style={{ cursor: 'default' }}
+                      title={`${e.action}${e.fraction < 1 ? ` (${(e.fraction * 100).toFixed(0)}%)` : ''} · Net Cash: ${fmtNum(e.net_cash)}`}
+                    >
+                      <td className="jr-td-exec-dt">
+                        <span>{e.date_time?.replace('T', ' ')}</span>
+                        <span className="jr-td-exec-action">
+                          {e.action}{e.fraction < 1 ? ` (${(e.fraction * 100).toFixed(0)}%)` : ''}
+                        </span>
+                      </td>
+                      <td className={e.side === 'BUY' ? 'jr-pos' : 'jr-neg'}><b>{e.side}</b></td>
+                      <td className="jr-num">{fmtQty(e.quantity)}</td>
+                      <td className="jr-num">${fmtNum(e.price, 2)}</td>
+                      <td className="jr-num">{fmtNum(e.commission)}</td>
+                    </tr>
                   ))}
-                </div>
-              )}
+                </tbody>
+              </table>
             </div>
+          )}
 
-            {/* Actions Bar: Exclude Trade on Left, Save Notes on Right */}
-            <div className="jr-notes-save-bar">
+          {/* Sticky Inspector Footer */}
+          <footer className="jr-td-footer">
+            <button
+              type="button"
+              className={`btn btn-sm ${trade.is_ignored ? 'btn-secondary' : 'jr-btn-danger-ghost'}`}
+              onClick={() => onToggleIgnore(trade)}
+              title={trade.is_ignored ? 'Restore trade to journal' : 'Exclude trade from journal statistics'}
+            >
+              {trade.is_ignored ? '↩ Restore' : '🗑 Exclude'}
+            </button>
+
+            <div className="jr-td-footer-save">
+              {status && <span className={`jr-td-save-status ${status.ok ? 'jr-pos' : 'jr-neg'}`}>{status.msg}</span>}
               <button
                 type="button"
-                className={`btn btn-sm ${trade.is_ignored ? 'btn-secondary' : 'jr-btn-danger-ghost'}`}
-                onClick={() => onToggleIgnore(trade)}
-                title={trade.is_ignored ? 'Restore trade to journal' : 'Exclude trade from journal statistics'}
+                className="btn btn-primary btn-sm"
+                onClick={save}
+                disabled={saving}
               >
-                {trade.is_ignored ? '↩ Restore Trade' : '🗑 Exclude Trade'}
+                {saving ? 'Saving…' : 'Save Entry'}
               </button>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                {status && <span className={status.ok ? 'jr-pos' : 'jr-neg'}>{status.msg}</span>}
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={save}
-                  disabled={saving}
-                >
-                  {saving ? 'Saving…' : 'Save Journal Entry'}
-                </button>
-              </div>
             </div>
-          </div>
-        </div>
+          </footer>
+        </aside>
       </div>
     </div>
   );
@@ -2205,34 +2280,8 @@ export default function JournalTab({ onSelectStock }) {
         open={!!activeTrade}
         onClose={() => setActiveTradeId(null)}
         title={activeTrade ? `${activeTrade.symbol} · ${activeTrade.description || 'Trade'}` : 'Trade'}
-        headerActions={
-          activeTrade && sortedTrades.length > 1 ? (
-            <div className="jr-modal-nav-group">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm jr-modal-nav-btn"
-                onClick={handlePrevTrade}
-                disabled={activeIndex <= 0}
-                title="Previous trade in current selection (Hotkey: ←)"
-              >
-                ◀ Prev
-              </button>
-              <span className="jr-modal-nav-counter">
-                {activeIndex + 1} / {sortedTrades.length}
-              </span>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm jr-modal-nav-btn"
-                onClick={handleNextTrade}
-                disabled={activeIndex >= sortedTrades.length - 1}
-                title="Next trade in current selection (Hotkey: →)"
-              >
-                Next ▶
-              </button>
-            </div>
-          ) : null
-        }
         wide
+        flush
       >
         {activeTrade && (
           <TradeDetail
@@ -2245,6 +2294,34 @@ export default function JournalTab({ onSelectStock }) {
             onSelectStock={onSelectStock}
             onOpenCalculator={handleOpenCalculator}
             accountNames={accountNames}
+            onClose={() => setActiveTradeId(null)}
+            headerActions={
+              sortedTrades.length > 1 ? (
+                <div className="jr-modal-nav-group">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm jr-modal-nav-btn"
+                    onClick={handlePrevTrade}
+                    disabled={activeIndex <= 0}
+                    title="Previous trade in current selection (Hotkey: ←)"
+                  >
+                    ◀ Prev
+                  </button>
+                  <span className="jr-modal-nav-counter">
+                    {activeIndex + 1} / {sortedTrades.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm jr-modal-nav-btn"
+                    onClick={handleNextTrade}
+                    disabled={activeIndex >= sortedTrades.length - 1}
+                    title="Next trade in current selection (Hotkey: →)"
+                  >
+                    Next ▶
+                  </button>
+                </div>
+              ) : null
+            }
           />
         )}
       </Modal>

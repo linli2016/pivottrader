@@ -197,6 +197,34 @@ def get_trading_dates():
         logger.error(f"Error in get_trading_dates: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
+def _enrich_candidates_with_themes(candidates: list) -> list:
+    """Attach configured theme names from themes.yaml to each candidate dict."""
+    if not candidates or not isinstance(candidates, list):
+        return candidates
+    try:
+        all_themes = theme_service.load_themes()
+        sym_to_themes: dict = {}
+        for th in all_themes:
+            th_name = (th.get("name") or "").strip()
+            if not th_name:
+                continue
+            for sym in (th.get("symbols") or []):
+                if isinstance(sym, str):
+                    su = sym.strip().upper()
+                    if su:
+                        sym_to_themes.setdefault(su, [])
+                        if th_name not in sym_to_themes[su]:
+                            sym_to_themes[su].append(th_name)
+        for item in candidates:
+            if isinstance(item, dict):
+                su = (item.get("symbol") or "").strip().upper()
+                matched = sym_to_themes.get(su, [])
+                item["themes"] = matched
+                item["theme"] = matched[0] if matched else None
+    except Exception as e:
+        logger.warning(f"Failed to enrich candidates with themes: {e}")
+    return candidates
+
 @router.post("/api/candidates")
 def post_candidates(payload: CandidateFilterSchema):
     """Retrieve candidates satisfying active screening criteria via server-side DuckDB filtering."""
@@ -209,6 +237,7 @@ def post_candidates(payload: CandidateFilterSchema):
             sort_order=payload.sort_order,
             screener_id=payload.screener_id
         )
+        _enrich_candidates_with_themes(data)
         return Response(content=json.dumps(data), media_type="application/json")
     except Exception as e:
         logger.error(f"Error in post_candidates: {e}", exc_info=True)
@@ -219,6 +248,7 @@ def get_candidates(date: Optional[str] = None, expression: Optional[str] = None)
     """Retrieve candidates for a specific target date (default/unfiltered or date query)."""
     try:
         data = db_service.get_candidates(target_date=date, expression=expression)
+        _enrich_candidates_with_themes(data)
         return Response(content=json.dumps(data), media_type="application/json")
     except Exception as e:
         logger.error(f"Error in get_candidates: {e}", exc_info=True)
@@ -363,9 +393,10 @@ def get_leaderboard(
     min_rs: Optional[int] = None,
     max_dist_high: float = 10.0,
     sector: Optional[str] = None,
-    industry: Optional[str] = None
+    industry: Optional[str] = None,
+    theme: Optional[str] = None
 ):
-    """Retrieve Leaderboards (Near 52w High, New Highs, Gainers, Strongest, Pre-Market) and Sector Concentration."""
+    """Retrieve Leaderboards (Near 52w High, New Highs, Gainers, Strongest, Pre-Market) and Sector/Industry/Theme Concentration."""
     try:
         return leaderboard_service.get_leaderboard(
             target_date=date,
@@ -373,7 +404,8 @@ def get_leaderboard(
             min_rs=min_rs,
             max_dist_high=max_dist_high,
             sector=sector,
-            industry=industry
+            industry=industry,
+            theme=theme
         )
     except Exception as e:
         logger.error(f"Error in get_leaderboard: {e}", exc_info=True)
@@ -449,13 +481,32 @@ def get_themes():
 def create_or_update_theme(payload: ThemeCreateUpdateSchema):
     """Create or update a custom theme."""
     try:
-        return theme_service.create_or_update_theme(
+        res = theme_service.create_or_update_theme(
             name=payload.name,
             description=payload.description,
             symbols=payload.symbols
         )
+        group_radar_service.clear_cache()
+        return res
     except Exception as e:
         logger.error(f"Error in create_or_update_theme: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/api/themes/tag")
+def tag_symbols_to_theme(payload: ThemeCreateUpdateSchema):
+    """Append one or more symbols to an existing theme or create a new theme."""
+    try:
+        res = theme_service.add_symbols_to_theme(
+            name=payload.name,
+            symbols=payload.symbols,
+            description=payload.description
+        )
+        group_radar_service.clear_cache()
+        return res
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        logger.error(f"Error in tag_symbols_to_theme: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.delete("/api/themes/{name}")

@@ -1,8 +1,9 @@
 import React from 'react';
 import StockView from './stock-view';
 import { globalStockDataCache } from './stock-view/stockCache';
-import StockList, { StockListSplitter, useStockListResize } from './stock-list';
+import StockList, { StockListSplitter, useStockListResize, computeThemeStats, filterItemsByTheme } from './stock-list';
 import GroupStageChart from './GroupStageChart';
+import ThemeTagModal from './ThemeTagModal';
 import ExpressionCheatSheet from './ExpressionCheatSheet';
 import StockBrandIcon from './StockBrandIcon';
 import { getLocalDateStr } from '../utils/dateUtils';
@@ -193,6 +194,9 @@ export default function CandidatesTab({
   const [showExpressionSection, setShowExpressionSection] = React.useState(false);
   const [exprValidation, setExprValidation] = React.useState({ valid: true, error: null });
   const [selectedIndustry, setSelectedIndustry] = React.useState('ALL');
+  const [selectedTheme, setSelectedTheme] = React.useState('ALL');
+  const [themeTagModalOpen, setThemeTagModalOpen] = React.useState(false);
+  const [themeTagSymbols, setThemeTagSymbols] = React.useState([]);
   
   // Exclude Biotech Filter: Defaults ON for all screeners, persisted in localStorage
   const [excludeBiotech, setExcludeBiotech] = React.useState(() => {
@@ -445,7 +449,7 @@ export default function CandidatesTab({
     return list;
   }, [filteredCandidates, excludeBiotech, isBiotechCandidate, excludeInWatchlist, isWatchlistQuery, allWatchlistSymbols]);
 
-  // Industry/Group Breakdown and Filtering
+  // Industry/Group & Theme Breakdown and Filtering
   const industryCounts = React.useMemo(() => {
     const counts = {};
     baseCandidates.forEach((c) => {
@@ -456,6 +460,8 @@ export default function CandidatesTab({
       .map(([industry, count]) => ({ industry, count }))
       .sort((a, b) => b.count - a.count || a.industry.localeCompare(b.industry));
   }, [baseCandidates]);
+
+  const themeStats = React.useMemo(() => computeThemeStats(baseCandidates), [baseCandidates]);
 
   const displayedCandidates = React.useMemo(() => {
     let list = baseCandidates;
@@ -480,6 +486,9 @@ export default function CandidatesTab({
         const ind = (c.industry || c.group_name || '').trim() || 'Unclassified';
         return ind === selectedIndustry;
       });
+    }
+    if (selectedTheme && selectedTheme !== 'ALL') {
+      list = filterItemsByTheme(list, selectedTheme, themeStats.counts);
     }
     const copy = [...list];
     switch (sortBy) {
@@ -518,7 +527,7 @@ export default function CandidatesTab({
       default:
         return copy;
     }
-  }, [baseCandidates, selectedIndustry, industryCounts, sortBy]);
+  }, [baseCandidates, selectedIndustry, industryCounts, selectedTheme, themeStats, sortBy]);
 
   // Reset selected industry if no longer present in candidates list
   React.useEffect(() => {
@@ -526,6 +535,13 @@ export default function CandidatesTab({
       setSelectedIndustry('ALL');
     }
   }, [industryCounts, selectedIndustry]);
+
+  // Reset selected theme if no longer present in candidates list
+  React.useEffect(() => {
+    if (selectedTheme !== 'ALL' && selectedTheme !== 'ANY' && selectedTheme !== 'MIN_3' && selectedTheme !== 'NONE' && !themeStats.counts.some(tc => tc.theme === selectedTheme)) {
+      setSelectedTheme('ALL');
+    }
+  }, [themeStats, selectedTheme]);
 
   // Keep browseIndex within bounds when list changes
   React.useEffect(() => {
@@ -1287,7 +1303,7 @@ export default function CandidatesTab({
                 color: activeScreenerColor,
                 marginLeft: '4px'
               }}>
-                {displayedCandidates.length}{selectedIndustry !== 'ALL' || excludeBiotech ? ` / ${filteredCandidates.length}` : ''}
+                {displayedCandidates.length}{selectedIndustry !== 'ALL' || selectedTheme !== 'ALL' || excludeBiotech ? ` / ${filteredCandidates.length}` : ''}
               </span>
             </div>
           </div>
@@ -1739,6 +1755,148 @@ export default function CandidatesTab({
       </div>
     )}
 
+      {/* Live Bottom-Up Theme Cluster Bar */}
+      {baseCandidates.length > 0 && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            flexWrap: 'nowrap',
+            overflowX: 'auto',
+            padding: '5px 10px',
+            marginBottom: '8px',
+            borderRadius: '8px',
+            background: 'rgba(15, 23, 42, 0.55)',
+            border: '1px solid var(--border-color)',
+            flexShrink: 0,
+            scrollbarWidth: 'thin'
+          }}
+        >
+          <span
+            style={{
+              fontSize: '10px',
+              fontWeight: 700,
+              color: 'var(--text-muted)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              whiteSpace: 'nowrap',
+              marginRight: '2px'
+            }}
+          >
+            Themes in Scan:
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setSelectedTheme('ALL')}
+            style={{
+              padding: '2px 8px',
+              fontSize: '11px',
+              fontWeight: selectedTheme === 'ALL' ? 700 : 500,
+              borderRadius: '12px',
+              border: selectedTheme === 'ALL' ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.1)',
+              background: selectedTheme === 'ALL' ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255,255,255,0.03)',
+              color: selectedTheme === 'ALL' ? '#38bdf8' : 'var(--text-secondary)',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              flexShrink: 0
+            }}
+          >
+            All ({baseCandidates.length})
+          </button>
+
+          {(themeStats?.counts || []).slice(0, 12).map((tc) => {
+            const isActive = selectedTheme === tc.theme;
+            const isCluster = tc.count >= 3;
+            return (
+              <button
+                key={tc.theme}
+                type="button"
+                onClick={() => setSelectedTheme(prev => (prev === tc.theme ? 'ALL' : tc.theme))}
+                style={{
+                  padding: '2px 8px',
+                  fontSize: '11px',
+                  fontWeight: isActive || isCluster ? 700 : 500,
+                  borderRadius: '12px',
+                  border: isActive
+                    ? '1px solid #10b981'
+                    : isCluster
+                    ? '1px solid rgba(16, 185, 129, 0.4)'
+                    : '1px solid rgba(255,255,255,0.1)',
+                  background: isActive
+                    ? 'rgba(16, 185, 129, 0.24)'
+                    : isCluster
+                    ? 'rgba(16, 185, 129, 0.1)'
+                    : 'rgba(255,255,255,0.03)',
+                  color: isActive ? '#34d399' : isCluster ? '#6ee7b7' : 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }}
+                title={`Filter scan to ${tc.theme} (${tc.count} stocks)`}
+              >
+                {isCluster && <span style={{ fontSize: '9px' }}>🔥</span>}
+                <span>{tc.theme}</span>
+                <span style={{ fontSize: '10px', opacity: 0.85 }}>({tc.count})</span>
+              </button>
+            );
+          })}
+
+          {(themeStats?.unthemedCount || 0) > 0 && (
+            <button
+              type="button"
+              onClick={() => setSelectedTheme(prev => (prev === 'NONE' ? 'ALL' : 'NONE'))}
+              style={{
+                padding: '2px 8px',
+                fontSize: '11px',
+                fontWeight: selectedTheme === 'NONE' ? 700 : 600,
+                borderRadius: '12px',
+                border: selectedTheme === 'NONE' ? '1px solid #f59e0b' : '1px dashed rgba(245, 158, 11, 0.4)',
+                background: selectedTheme === 'NONE' ? 'rgba(245, 158, 11, 0.22)' : 'rgba(245, 158, 11, 0.06)',
+                color: '#fbbf24',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}
+              title="Stocks in this scan with no theme in themes.yaml — spot emerging themes"
+            >
+              ✨ Unthemed ({themeStats.unthemedCount})
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              const syms = currentCandidate?.symbol
+                ? [currentCandidate.symbol]
+                : displayedCandidates.slice(0, 6).map(c => c.symbol);
+              setThemeTagSymbols(syms);
+              setThemeTagModalOpen(true);
+            }}
+            style={{
+              marginLeft: 'auto',
+              padding: '2px 8px',
+              fontSize: '10.5px',
+              fontWeight: 700,
+              borderRadius: '12px',
+              border: '1px solid rgba(16, 185, 129, 0.4)',
+              background: 'rgba(16, 185, 129, 0.14)',
+              color: '#34d399',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              flexShrink: 0
+            }}
+            title="Tag current stock or emerging cluster into a theme in themes.yaml"
+          >
+            🏷️ + Tag Theme
+          </button>
+        </div>
+      )}
+
       {/* Stock Browse Mode Content */}
       {filteredCandidates.length === 0 ? (
         <div className="glass-card" style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary)', marginTop: '20px' }}>
@@ -1777,14 +1935,23 @@ export default function CandidatesTab({
       ) : displayedCandidates.length === 0 ? (
         <div className="glass-card" style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary)', marginTop: '20px' }}>
           <p>
-            {selectedIndustry === 'MIN_3'
-              ? 'No industry/group has at least 3 candidates in this scan.'
-              : selectedIndustry === 'LESS_3'
-              ? 'No industry/group has less than 3 candidates in this scan.'
-              : <>No candidates found in industry/group <strong>"{selectedIndustry}"</strong>.</>}
+            No candidates match the active{' '}
+            {selectedIndustry !== 'ALL' && selectedTheme !== 'ALL'
+              ? <>industry (<strong>{selectedIndustry === 'MIN_3' ? '≥ 3' : selectedIndustry === 'LESS_3' ? '< 3' : selectedIndustry}</strong>) and theme (<strong>{selectedTheme === 'ANY' ? 'Any Theme' : selectedTheme === 'MIN_3' ? '≥ 3' : selectedTheme === 'NONE' ? 'Unthemed' : selectedTheme}</strong>)</>
+              : selectedTheme !== 'ALL'
+              ? <>theme filter (<strong>{selectedTheme === 'ANY' ? 'Any Theme' : selectedTheme === 'MIN_3' ? 'Themes ≥ 3' : selectedTheme === 'NONE' ? 'Unthemed' : selectedTheme}</strong>)</>
+              : <>industry filter (<strong>{selectedIndustry === 'MIN_3' ? 'Industry Groups ≥ 3' : selectedIndustry === 'LESS_3' ? 'Industry Groups < 3' : selectedIndustry}</strong>)</>}
+            .
           </p>
-          <button className="btn btn-secondary btn-sm" onClick={() => setSelectedIndustry('ALL')} style={{ marginTop: '10px' }}>
-            Show All Industry Groups ({baseCandidates.length})
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => {
+              setSelectedIndustry('ALL');
+              setSelectedTheme('ALL');
+            }}
+            style={{ marginTop: '10px' }}
+          >
+            Reset Group &amp; Theme Filters ({baseCandidates.length})
           </button>
         </div>
       ) : (
@@ -1888,7 +2055,7 @@ export default function CandidatesTab({
               gap: '6px'
             }}>
               <h4 style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--accent-color)', textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap', flexShrink: 0 }}>
-                Total ({displayedCandidates.length}{selectedIndustry !== 'ALL' || excludeBiotech || excludeInWatchlist ? ` / ${filteredCandidates.length}` : ''})
+                Total ({displayedCandidates.length}{selectedIndustry !== 'ALL' || selectedTheme !== 'ALL' || excludeBiotech || excludeInWatchlist ? ` / ${filteredCandidates.length}` : ''})
               </h4>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <button
@@ -1983,6 +2150,13 @@ export default function CandidatesTab({
                 setBrowseIndex(0);
               }}
               industryCounts={industryCounts}
+              showThemeFilter={true}
+              selectedTheme={selectedTheme}
+              onThemeChange={(newTheme) => {
+                setSelectedTheme(newTheme);
+                setBrowseIndex(0);
+              }}
+              themeStats={themeStats}
               totalCount={baseCandidates.length}
               hideHeaderSelectButton={true}
               filterExtra={({ isSelectMode, toggleSelectMode }) => (
@@ -2242,6 +2416,17 @@ export default function CandidatesTab({
           </div>
         </div>
       )}
+
+      <ThemeTagModal
+        isOpen={themeTagModalOpen}
+        onClose={() => setThemeTagModalOpen(false)}
+        initialSymbols={themeTagSymbols}
+        onSaved={() => {
+          if (fetchCandidates) {
+            fetchCandidates();
+          }
+        }}
+      />
     </div>
   );
 }

@@ -2540,50 +2540,39 @@ export default function DashboardTab({
               <span className="routine-icon">🏆</span>
             </div>
             <span className="routine-title">1. Leaderboard</span>
-            <span className="routine-desc">Near-Highs leaders & sector money flow</span>
+            <span className="routine-desc">Bottom-up leaders & theme clustering</span>
             <button className="btn btn-secondary btn-sm routine-btn">Open Leaders →</button>
           </div>
 
           {/* Step 2 */}
-          <div className="routine-step-box" onClick={() => setActiveTab && setActiveTab('sector-compare')}>
-            <div className="routine-step-top">
-              <span className="badge badge-outline">STEP 2</span>
-              <span className="routine-icon">🌐</span>
-            </div>
-            <span className="routine-title">2. Themes & Sectors</span>
-            <span className="routine-desc">Find top rotating sectors & industries</span>
-            <button className="btn btn-secondary btn-sm routine-btn">Explore Themes & Sectors →</button>
-          </div>
-
-          {/* Step 3 */}
           <div className="routine-step-box" onClick={() => setActiveTab && setActiveTab('candidates')}>
             <div className="routine-step-top">
-              <span className="badge badge-outline">STEP 3</span>
+              <span className="badge badge-outline">STEP 2</span>
               <span className="routine-icon">🎯</span>
             </div>
-            <span className="routine-title">3. Screener</span>
-            <span className="routine-desc">Filter VCP, Breakout & Leaders setups</span>
+            <span className="routine-title">2. Screener</span>
+            <span className="routine-desc">Filter Breakout, Pullback & Leader setups</span>
             <button className="btn btn-secondary btn-sm routine-btn">Screen Setups →</button>
           </div>
 
-          {/* Step 4 */}
+          {/* Step 3 */}
           <div className="routine-step-box" onClick={() => setActiveTab && setActiveTab('watchlists')}>
             <div className="routine-step-top">
-              <span className="badge badge-outline">STEP 4</span>
+              <span className="badge badge-outline">STEP 3</span>
               <span className="routine-icon">⭐️</span>
             </div>
-            <span className="routine-title">4. Watchlist</span>
+            <span className="routine-title">3. Watchlist</span>
             <span className="routine-desc">Flag Focus & Setup Candidates</span>
             <button className="btn btn-secondary btn-sm routine-btn">Open Watchlist →</button>
           </div>
 
-          {/* Step 5 */}
+          {/* Step 4 */}
           <div className="routine-step-box" onClick={() => setActiveTab && setActiveTab('journal')}>
             <div className="routine-step-top">
-              <span className="badge badge-outline">STEP 5</span>
+              <span className="badge badge-outline">STEP 4</span>
               <span className="routine-icon">📓</span>
             </div>
-            <span className="routine-title">5. Trading Journal</span>
+            <span className="routine-title">4. Trading Journal</span>
             <span className="routine-desc">Review executions, rules & journal trades</span>
             <button className="btn btn-secondary btn-sm routine-btn">Open Journal →</button>
           </div>
@@ -2596,14 +2585,14 @@ export default function DashboardTab({
         <div className="glass-card cockpit-intel-card">
           <div className="cockpit-card-header">
             <div>
-              <span className="cockpit-card-tag">SECTOR & INDUSTRY FLOW</span>
+              <span className="cockpit-card-tag">BOTTOM-UP FLOW</span>
               <h3 className="cockpit-card-title">🌐 Rotation Leaders Snapshot</h3>
             </div>
             <button
               className="btn btn-secondary btn-sm"
-              onClick={() => setActiveTab && setActiveTab('sector-compare')}
+              onClick={() => setActiveTab && setActiveTab('leaderboard')}
             >
-              Full Themes & Sectors →
+              Open Leaderboard →
             </button>
           </div>
 
@@ -2630,8 +2619,8 @@ export default function DashboardTab({
                     <tr
                       key={idx}
                       className="cockpit-table-row"
-                      onClick={() => setActiveTab && setActiveTab('sector-compare')}
-                      title="Click to view in Themes & Sectors"
+                      onClick={() => setActiveTab && setActiveTab('leaderboard')}
+                      title="Click to view in Leaderboard"
                     >
                       <td style={{ fontWeight: 600, color: '#ffffff', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {grp.name}

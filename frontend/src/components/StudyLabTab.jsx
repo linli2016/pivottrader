@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import StockView from './stock-view';
-import StockList, { StockListSplitter, useStockListResize } from './stock-list';
+import StockList, { StockListSplitter, useStockListResize, computeThemeStats, filterItemsByTheme } from './stock-list';
 import StockBrandIcon from './StockBrandIcon';
 import GroupStageChart from './GroupStageChart';
 import { getLocalDateStr } from '../utils/dateUtils';
@@ -258,6 +258,7 @@ export default function StudyLabTab({
 
   // Filters on Candidates List
   const [selectedIndustry, setSelectedIndustry] = useState('ALL');
+  const [selectedTheme, setSelectedTheme] = useState('ALL');
   const [previewGroupModal, setPreviewGroupModal] = useState(null);
 
   // Watchlist integration
@@ -643,6 +644,14 @@ export default function StudyLabTab({
       .sort((a, b) => b.count - a.count || a.industry.localeCompare(b.industry));
   }, [rawCandidates]);
 
+  const themeStats = useMemo(() => computeThemeStats(rawCandidates), [rawCandidates]);
+
+  useEffect(() => {
+    if (selectedTheme !== 'ALL' && selectedTheme !== 'ANY' && selectedTheme !== 'MIN_3' && selectedTheme !== 'NONE' && !themeStats.counts.some(tc => tc.theme === selectedTheme)) {
+      setSelectedTheme('ALL');
+    }
+  }, [themeStats, selectedTheme]);
+
   const displayedCandidates = useMemo(() => {
     let list = rawCandidates || [];
 
@@ -669,6 +678,10 @@ export default function StudyLabTab({
       });
     }
 
+    if (selectedTheme && selectedTheme !== 'ALL') {
+      list = filterItemsByTheme(list, selectedTheme, themeStats.counts);
+    }
+
     const uniqueList = deduplicateByFirstOccurrence(list);
 
     return [...uniqueList].sort((a, b) => {
@@ -678,7 +691,7 @@ export default function StudyLabTab({
       if (cmp !== 0) return cmp;
       return (a.symbol || '').localeCompare(b.symbol || '');
     });
-  }, [rawCandidates, selectedIndustry, industryCounts]);
+  }, [rawCandidates, selectedIndustry, industryCounts, selectedTheme, themeStats]);
 
   const currentCandidate = displayedCandidates[browseIndex] || null;
 
@@ -1178,7 +1191,7 @@ export default function StudyLabTab({
                 color: activeScreenerColor,
                 marginLeft: '4px'
               }}>
-                {displayedCandidates.length}{selectedIndustry !== 'ALL' ? ` / ${rawCandidates.length}` : ''}
+                {displayedCandidates.length}{selectedIndustry !== 'ALL' || selectedTheme !== 'ALL' ? ` / ${rawCandidates.length}` : ''}
               </span>
             </div>
           </div>
@@ -1535,7 +1548,7 @@ export default function StudyLabTab({
             gap: '6px'
           }}>
             <h4 style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--accent-color)', textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap', flexShrink: 0 }}>
-              Total ({displayedCandidates.length}{selectedIndustry !== 'ALL' ? ` / ${rawCandidates.length}` : ''})
+              Total ({displayedCandidates.length}{selectedIndustry !== 'ALL' || selectedTheme !== 'ALL' ? ` / ${rawCandidates.length}` : ''})
             </h4>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
               <button
@@ -1624,6 +1637,13 @@ export default function StudyLabTab({
                 setBrowseIndex(0);
               }}
               industryCounts={industryCounts}
+              showThemeFilter={true}
+              selectedTheme={selectedTheme}
+              onThemeChange={(newTheme) => {
+                setSelectedTheme(newTheme);
+                setBrowseIndex(0);
+              }}
+              themeStats={themeStats}
               totalCount={rawCandidates.length}
               renderCell={(colKey, cand) => {
                 if (colKey === 'symbol') {

@@ -8,3 +8,4 @@ export { default as StockListRow } from './StockListRow';
 export { default as StockListSplitter } from './StockListSplitter';
 export { default as useStockListResize } from './useStockListResize';
 export { useStockListResize as useStockListResizeHook } from './useStockListResize';
+export { getItemThemes, computeThemeStats, filterItemsByTheme } from './themeFilterUtils';

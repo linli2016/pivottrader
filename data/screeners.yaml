@@ -267,7 +267,7 @@ folders:
         icon: "🔥"
         tag: "Other"
         description: "Liquid stocks"
-        expression: "C >= 3.0 AND AVGV50 >= 750_000 AND DOLLAR_VOL >= 10_000_000 AND ADR20 >= 4.5"
+        expression: "C >= 3.0 AND AVGV50 >= 750_000 AND DOLLAR_VOL >= 50_000_000 AND ADR20 >= 4.5"
       - id: "monster_growth"
         name: "Monster Growth 40/40+"
         icon: "🔥"

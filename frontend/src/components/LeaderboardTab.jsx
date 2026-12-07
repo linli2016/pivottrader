@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import GroupChart from './GroupChart';
+import ThemeTagModal from './ThemeTagModal';
+import ThemeChartGrid from './ThemeChartGrid';
 
 const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:8000' : '';
 
@@ -106,8 +108,10 @@ export default function LeaderboardTab({
     }
   };
 
-  // Boards Definitions
+  // Boards Definitions (Bottom-Up Martin Luk Leader Discovery)
   const BOARDS = useMemo(() => [
+    { id: 'liquid_momentum', label: '🔥 Liquid Momentum', defaultRs: 80, defaultSort: 'ret_1m' },
+    { id: 'daily_movers', label: '⚡ Daily Movers', defaultRs: 0, defaultSort: 'change_pct' },
     { id: 'near_52w_high', label: 'Near 52w high', defaultRs: 90, defaultSort: 'rs_rank' },
     { id: 'new_highs', label: 'New highs', defaultRs: 0, defaultSort: 'rs_rank' },
     { id: 'new_rs_highs', label: 'New RS highs', defaultRs: 0, defaultSort: 'rs_rank' },
@@ -116,13 +120,16 @@ export default function LeaderboardTab({
     { id: 'strongest', label: 'Strongest', defaultRs: 90, defaultSort: 'rs_rank' },
   ], []);
 
-  const [selectedBoard, setSelectedBoard] = useState('near_52w_high');
+  const [selectedBoard, setSelectedBoard] = useState('liquid_momentum');
 
   // Filter & Grouping States
-  const [groupViewMode, setGroupViewMode] = useState('sector'); // 'sector' | 'industry'
-  const [minRs, setMinRs] = useState(90); // Default to 90 as per playbook
+  const [groupViewMode, setGroupViewMode] = useState('theme'); // 'sector' | 'industry' | 'theme'
+  const [minRs, setMinRs] = useState(80);
+  const [themeTagModalOpen, setThemeTagModalOpen] = useState(false);
+  const [themeTagSymbols, setThemeTagSymbols] = useState([]);
   const [selectedSector, setSelectedSector] = useState(null);
   const [selectedIndustry, setSelectedIndustry] = useState(null);
+  const [selectedTheme, setSelectedTheme] = useState(null);
   const [filterRsSubMode, setFilterRsSubMode] = useState('all'); // 'all' | 'blue_dot' | 'ath'
   const [filterSweetSpot, setFilterSweetSpot] = useState(false);
   const [filterHealthyAtr, setFilterHealthyAtr] = useState(false);
@@ -140,6 +147,7 @@ export default function LeaderboardTab({
     setSelectedBoard(boardId);
     setSelectedSector(null);
     setSelectedIndustry(null);
+    setSelectedTheme(null);
     setFilterRsSubMode('all');
     const targetBoard = BOARDS.find(b => b.id === boardId);
     if (targetBoard) {
@@ -149,33 +157,50 @@ export default function LeaderboardTab({
     }
   };
 
-  // Group selection helpers ensuring mutual exclusivity (filter by sector OR industry, never both)
+  // Group selection helpers ensuring mutual exclusivity (filter by sector, industry, OR theme)
   const handleSelectSector = (sector) => {
     setSelectedIndustry(null);
+    setSelectedTheme(null);
     setSelectedSector(prev => (prev === sector ? null : sector));
   };
 
   const handleSelectIndustry = (industry) => {
     setSelectedSector(null);
+    setSelectedTheme(null);
     setSelectedIndustry(prev => (prev === industry ? null : industry));
+  };
+
+  const handleSelectTheme = (theme) => {
+    setSelectedSector(null);
+    setSelectedIndustry(null);
+    setSelectedTheme(prev => (prev === theme ? null : theme));
   };
 
   const handleClearGroupFilter = () => {
     setSelectedSector(null);
     setSelectedIndustry(null);
+    setSelectedTheme(null);
   };
 
   const handleSwitchGroupMode = (mode) => {
     setGroupViewMode(mode);
     if (mode === 'sector') {
       setSelectedIndustry(null);
+      setSelectedTheme(null);
     } else if (mode === 'industry') {
       setSelectedSector(null);
+      setSelectedTheme(null);
+    } else if (mode === 'theme') {
+      setSelectedSector(null);
+      setSelectedIndustry(null);
     }
   };
 
-  // Active selected group (Sector or Industry) for Group Stage Chart view
+  // Active selected group (Sector, Industry, or Theme) for Group Stage Chart view
   const activeGroup = useMemo(() => {
+    if (selectedTheme && selectedTheme !== '__unmapped__') {
+      return { type: 'themes', name: selectedTheme, label: `Theme: ${selectedTheme}` };
+    }
     if (selectedIndustry) {
       return { type: 'industries', name: selectedIndustry, label: `Industry: ${selectedIndustry}` };
     }
@@ -183,7 +208,7 @@ export default function LeaderboardTab({
       return { type: 'sectors', name: selectedSector, label: `Sector: ${selectedSector}` };
     }
     return null;
-  }, [selectedSector, selectedIndustry]);
+  }, [selectedSector, selectedIndustry, selectedTheme]);
 
   const topSector = useMemo(() => {
     return data.summary?.top_sector || (data.sector_distribution && data.sector_distribution[0]?.sector) || null;
@@ -268,7 +293,9 @@ export default function LeaderboardTab({
       if (dateToFetch) params.append('date', dateToFetch);
       params.append('board', selectedBoard);
       params.append('min_rs', minRs);
-      if (selectedIndustry) {
+      if (selectedTheme) {
+        params.append('theme', selectedTheme);
+      } else if (selectedIndustry) {
         params.append('industry', selectedIndustry);
       } else if (selectedSector) {
         params.append('sector', selectedSector);
@@ -296,19 +323,20 @@ export default function LeaderboardTab({
     }
   };
 
-  // Reset sector and industry filters when date changes so user sees the new day's overall Money Flow
+  // Reset sector, industry, and theme filters when date changes so user sees the new day's overall Money Flow
   const prevDateRef = useRef(curDateStr);
   useEffect(() => {
     if (prevDateRef.current !== curDateStr) {
       prevDateRef.current = curDateStr;
       setSelectedSector(null);
       setSelectedIndustry(null);
+      setSelectedTheme(null);
     }
   }, [curDateStr]);
 
   useEffect(() => {
     fetchLeaderboard();
-  }, [curDateStr, selectedBoard, minRs, selectedSector, selectedIndustry]);
+  }, [curDateStr, selectedBoard, minRs, selectedSector, selectedIndustry, selectedTheme]);
 
   // Client-side filtering & sorting for smooth instant response
   const displayedStocks = useMemo(() => {
@@ -1028,6 +1056,71 @@ export default function LeaderboardTab({
               </span>
             </span>
           )}
+
+          {selectedTheme && (
+            <span
+              style={{
+                padding: '3px 8px',
+                fontSize: '11px',
+                borderRadius: '4px',
+                background: 'rgba(16, 185, 129, 0.15)',
+                color: '#10b981',
+                border: '1px solid rgba(16, 185, 129, 0.35)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px'
+              }}
+            >
+              <span>Theme: {selectedTheme === '__unmapped__' ? 'Unmapped Leaders' : selectedTheme}</span>
+              <button
+                type="button"
+                onClick={() => setLeaderViewMode('grid')}
+                style={{
+                  cursor: 'pointer',
+                  border: 'none',
+                  borderRadius: '3px',
+                  background: leaderViewMode === 'grid' ? '#38bdf8' : 'rgba(56, 189, 248, 0.22)',
+                  color: leaderViewMode === 'grid' ? '#082f49' : '#38bdf8',
+                  fontSize: '10px',
+                  fontWeight: '600',
+                  padding: '1px 5px',
+                  lineHeight: '14px',
+                  transition: 'all 0.15s ease'
+                }}
+                title="Compare leaders side by side in a 2×2 / 3×3 mini-chart grid"
+              >
+                🧱 Grid
+              </button>
+              {selectedTheme !== '__unmapped__' && (
+                <button
+                  type="button"
+                  onClick={() => setLeaderViewMode('chart')}
+                  style={{
+                    cursor: 'pointer',
+                    border: 'none',
+                    borderRadius: '3px',
+                    background: leaderViewMode === 'chart' ? '#10b981' : 'rgba(16, 185, 129, 0.25)',
+                    color: leaderViewMode === 'chart' ? '#000' : '#10b981',
+                    fontSize: '10px',
+                    fontWeight: '600',
+                    padding: '1px 5px',
+                    lineHeight: '14px',
+                    transition: 'all 0.15s ease'
+                  }}
+                  title="View Group Chart for this Theme"
+                >
+                  📈 Chart
+                </button>
+              )}
+              <span
+                onClick={handleClearGroupFilter}
+                style={{ cursor: 'pointer', fontWeight: 'bold', marginLeft: '2px' }}
+                title="Clear theme filter"
+              >
+                ×
+              </span>
+            </span>
+          )}
         </div>
 
         {/* Ticker Search input */}
@@ -1078,7 +1171,7 @@ export default function LeaderboardTab({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-primary)' }}>Money Flow</span>
               
-              {/* KovaView Sector / Industry Pill Switcher */}
+              {/* KovaView Sector / Industry / Theme Pill Switcher */}
               <div style={{
                 display: 'inline-flex',
                 background: 'rgba(255, 255, 255, 0.05)',
@@ -1089,8 +1182,8 @@ export default function LeaderboardTab({
                 <button
                   onClick={() => handleSwitchGroupMode('sector')}
                   style={{
-                    padding: '2px 9px',
-                    fontSize: '11px',
+                    padding: '2px 7px',
+                    fontSize: '10.5px',
                     fontWeight: '600',
                     borderRadius: '14px',
                     border: 'none',
@@ -1105,8 +1198,8 @@ export default function LeaderboardTab({
                 <button
                   onClick={() => handleSwitchGroupMode('industry')}
                   style={{
-                    padding: '2px 9px',
-                    fontSize: '11px',
+                    padding: '2px 7px',
+                    fontSize: '10.5px',
                     fontWeight: '600',
                     borderRadius: '14px',
                     border: 'none',
@@ -1118,31 +1211,76 @@ export default function LeaderboardTab({
                 >
                   Industry
                 </button>
+                <button
+                  onClick={() => handleSwitchGroupMode('theme')}
+                  style={{
+                    padding: '2px 7px',
+                    fontSize: '10.5px',
+                    fontWeight: '600',
+                    borderRadius: '14px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: groupViewMode === 'theme' ? '#10b981' : 'transparent',
+                    color: groupViewMode === 'theme' ? '#000000' : 'var(--text-secondary)',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  Theme
+                </button>
               </div>
             </div>
 
             {/* Sub-header: Count and Reset */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
               <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                {data.summary.total_universe_qualified ?? data.stocks?.length ?? 0} stocks · {groupViewMode === 'sector' ? `${data.sector_distribution?.length || 0} sectors` : `${data.industry_distribution?.length || 0} groups`}
+                {data.summary.total_universe_qualified ?? data.stocks?.length ?? 0} stocks · {
+                  groupViewMode === 'sector'
+                    ? `${data.sector_distribution?.length || 0} sectors`
+                    : groupViewMode === 'industry'
+                    ? `${data.industry_distribution?.length || 0} groups`
+                    : `${data.theme_distribution?.length || 0} themes`
+                }
               </span>
-              {(selectedSector || selectedIndustry) && (
-                <button
-                  onClick={handleClearGroupFilter}
-                  style={{
-                    padding: '1px 6px',
-                    fontSize: '10px',
-                    background: 'rgba(255,255,255,0.08)',
-                    color: 'var(--text-primary)',
-                    border: 'none',
-                    borderRadius: '3px',
-                    cursor: 'pointer'
-                  }}
-                  title="Clear group filters"
-                >
-                  Reset
-                </button>
-              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                {groupViewMode === 'theme' && (
+                  <button
+                    onClick={() => {
+                      setThemeTagSymbols(selectedTheme === '__unmapped__' ? (data.stocks || []).slice(0, 8).map(s => s.symbol) : []);
+                      setThemeTagModalOpen(true);
+                    }}
+                    style={{
+                      padding: '1px 6px',
+                      fontSize: '10px',
+                      fontWeight: 600,
+                      background: 'rgba(16, 185, 129, 0.16)',
+                      color: '#34d399',
+                      border: '1px solid rgba(16, 185, 129, 0.35)',
+                      borderRadius: '3px',
+                      cursor: 'pointer'
+                    }}
+                    title="Add symbols to an existing theme or create a new theme"
+                  >
+                    + Theme
+                  </button>
+                )}
+                {(selectedSector || selectedIndustry || selectedTheme) && (
+                  <button
+                    onClick={handleClearGroupFilter}
+                    style={{
+                      padding: '1px 6px',
+                      fontSize: '10px',
+                      background: 'rgba(255,255,255,0.08)',
+                      color: 'var(--text-primary)',
+                      border: 'none',
+                      borderRadius: '3px',
+                      cursor: 'pointer'
+                    }}
+                    title="Clear group filters"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -1260,7 +1398,7 @@ export default function LeaderboardTab({
                   No sector concentration data.
                 </div>
               )
-            ) : (
+            ) : groupViewMode === 'industry' ? (
               data.industry_distribution && data.industry_distribution.length > 0 ? (
                 data.industry_distribution.map((ind) => {
                   const isSelected = selectedIndustry === ind.industry;
@@ -1284,6 +1422,22 @@ export default function LeaderboardTab({
                           {ind.industry}
                         </div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', flexShrink: 0 }}>
+                          {ind.delta_5d !== null && ind.delta_5d !== undefined && ind.delta_5d !== 0 && (
+                            <span
+                              style={{
+                                fontSize: '9.5px',
+                                fontWeight: '700',
+                                fontFamily: 'var(--font-mono)',
+                                padding: '0 4px',
+                                borderRadius: '4px',
+                                background: ind.delta_5d > 0 ? 'rgba(16, 185, 129, 0.18)' : 'rgba(244, 63, 94, 0.16)',
+                                color: ind.delta_5d > 0 ? '#34d399' : '#fb7185'
+                              }}
+                              title={`5-day leader count change (5d ago: ${ind.prev_5d_count ?? 0})`}
+                            >
+                              {ind.delta_5d > 0 ? `+${ind.delta_5d}` : ind.delta_5d}
+                            </span>
+                          )}
                           <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: '600' }}>{ind.count}</span>
                           <span style={{ fontSize: '11.5px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#c084fc' : '#10b981' }}>
                             {ind.pct}%
@@ -1357,6 +1511,149 @@ export default function LeaderboardTab({
                   No industry group concentration data.
                 </div>
               )
+            ) : (
+              <>
+                {(data.summary?.unmapped_count ?? 0) > 0 && (
+                  <div
+                    onClick={() => handleSelectTheme('__unmapped__')}
+                    style={{
+                      background: selectedTheme === '__unmapped__' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(245, 158, 11, 0.05)',
+                      border: selectedTheme === '__unmapped__' ? '1px solid rgba(245, 158, 11, 0.6)' : '1px dashed rgba(245, 158, 11, 0.35)',
+                      borderRadius: '6px',
+                      padding: '7px 9px',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease'
+                    }}
+                    title="Leading stocks not yet assigned to any theme in themes.yaml — click to inspect & spot emerging themes"
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div style={{ fontWeight: '700', fontSize: '11.5px', color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <span>✨</span> Unmapped Leaders
+                      </div>
+                      <span style={{ fontSize: '11px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: '#fbbf24' }}>
+                        {data.summary.unmapped_count}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '9.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                      Spot emerging themes not yet in themes.yaml
+                    </div>
+                  </div>
+                )}
+                {data.theme_distribution && data.theme_distribution.length > 0 ? (
+                  data.theme_distribution.map((th) => {
+                    const isSelected = selectedTheme === th.theme;
+
+                    return (
+                      <div
+                        key={th.theme}
+                        style={{
+                          background: isSelected ? 'rgba(16, 185, 129, 0.14)' : 'rgba(255, 255, 255, 0.02)',
+                          border: isSelected ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid var(--border-color)',
+                          borderRadius: '6px',
+                          padding: '7px 9px',
+                          cursor: 'pointer',
+                          transition: 'all 0.15s ease'
+                        }}
+                        onClick={() => handleSelectTheme(th.theme)}
+                      >
+                        {/* Theme Header Row: Theme Name & Velocity / Count / Pct */}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
+                          <div style={{ fontWeight: '600', fontSize: '12px', color: isSelected ? '#10b981' : 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: '6px' }} title={th.description ? `${th.theme}: ${th.description}` : th.theme}>
+                            {th.theme}
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', flexShrink: 0 }}>
+                            {th.delta_5d !== null && th.delta_5d !== undefined && th.delta_5d !== 0 && (
+                              <span
+                                style={{
+                                  fontSize: '9.5px',
+                                  fontWeight: '700',
+                                  fontFamily: 'var(--font-mono)',
+                                  padding: '0 4px',
+                                  borderRadius: '4px',
+                                  background: th.delta_5d > 0 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(244, 63, 94, 0.16)',
+                                  color: th.delta_5d > 0 ? '#34d399' : '#fb7185'
+                                }}
+                                title={`5-day leader count velocity (5d ago: ${th.prev_5d_count ?? 0})`}
+                              >
+                                {th.delta_5d > 0 ? `+${th.delta_5d}` : th.delta_5d}
+                              </span>
+                            )}
+                            <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: '600' }}>{th.count}</span>
+                            <span style={{ fontSize: '11.5px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#34d399' : '#10b981' }}>
+                              {th.pct}%
+                            </span>
+                          </div>
+                        </div>
+
+                      {/* Top Tickers Preview */}
+                      {th.top_stocks && th.top_stocks.length > 0 && (
+                        <div style={{ fontSize: '9.5px', color: '#38bdf8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginTop: '1px' }} title={th.top_stocks.map(s => s.symbol).join(', ')}>
+                          {th.top_stocks.map(s => s.symbol).join(' · ')}
+                        </div>
+                      )}
+
+                      {/* Avg Metrics & Top 20 Badge */}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap', marginTop: '2px', overflow: 'hidden' }}>
+                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', flexShrink: 0 }}>
+                          Avg {th.avg_dist_52w ?? 0}% · {th.avg_days_at_highs ?? 0}d at highs
+                        </span>
+                        {th.top_20_count >= 2 ? (
+                          <span
+                            style={{
+                              fontSize: '9px',
+                              fontWeight: '700',
+                              color: '#f59e0b',
+                              background: 'rgba(245, 158, 11, 0.18)',
+                              border: '1px solid rgba(245, 158, 11, 0.4)',
+                              borderRadius: '10px',
+                              padding: '0.5px 5px',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '2px',
+                              flexShrink: 0
+                            }}
+                            title={`${th.top_20_count} stocks in Top 20 RS Leaders`}
+                          >
+                            🔥 {th.top_20_count} in Top 20
+                          </span>
+                        ) : th.top_20_count === 1 ? (
+                          <span
+                            style={{
+                              fontSize: '9px',
+                              fontWeight: '600',
+                              color: '#38bdf8',
+                              background: 'rgba(56, 189, 248, 0.12)',
+                              borderRadius: '8px',
+                              padding: '0.5px 4px',
+                              flexShrink: 0
+                            }}
+                            title="1 stock in Top 20 RS Leaders"
+                          >
+                            1 in Top 20
+                          </span>
+                        ) : null}
+                      </div>
+
+                      {/* Visual Progress Bar */}
+                      <div style={{ height: '3px', background: 'rgba(255,255,255,0.06)', borderRadius: '2px', overflow: 'hidden', margin: '4px 0 2px 0' }}>
+                        <div
+                          style={{
+                            height: '100%',
+                            width: `${Math.min(100, th.pct * 3.5)}%`,
+                            background: isSelected ? '#10b981' : th.pct >= 15 ? '#10b981' : th.pct >= 8 ? '#f59e0b' : '#64748b',
+                            borderRadius: '2px'
+                          }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })
+              ) : (
+                <div style={{ color: 'var(--text-muted)', fontSize: '12px', textAlign: 'center', padding: '20px' }}>
+                  No theme concentration data.
+                </div>
+              )}
+              </>
             )}
           </div>
         </div>
@@ -1385,6 +1682,13 @@ export default function LeaderboardTab({
                   title="Table View"
                 >
                   📋 Table
+                </button>
+                <button
+                  className={`leaderboard-view-btn ${leaderViewMode === 'grid' ? 'active' : ''}`}
+                  onClick={() => setLeaderViewMode('grid')}
+                  title="Side-by-Side 2×2 / 3×3 Mini-Chart Grid (9/21/50 EMAs) to pick the #1 leader"
+                >
+                  🧱 Chart Grid
                 </button>
                 <button
                   className={`leaderboard-view-btn ${leaderViewMode === 'heatmap' ? 'active' : ''}`}
@@ -1482,6 +1786,18 @@ export default function LeaderboardTab({
                   Reset Filters
                 </button>
               </div>
+            ) : leaderViewMode === 'grid' ? (
+              <ThemeChartGrid
+                stocks={displayedStocks}
+                asOfDate={curDateStr}
+                activeWatchlistSymbols={activeWatchlistSymbols}
+                onToggleWatchlist={handleToggleWatchlist}
+                onSelectStock={onSelectStock}
+                onTagTheme={(sym) => {
+                  setThemeTagSymbols([sym]);
+                  setThemeTagModalOpen(true);
+                }}
+              />
             ) : leaderViewMode === 'heatmap' ? (
               <div style={{ padding: '14px' }}>
                 <div className="leaderboard-heatmap-grid">
@@ -1855,22 +2171,43 @@ export default function LeaderboardTab({
                           </div>
                         </td>
 
-                        {/* Sector · Industry Stack */}
+                        {/* Theme / Sector · Industry Stack */}
                         <td style={{ padding: '6px 5px', overflow: 'hidden' }}>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', lineHeight: 1.2 }}>
-                            <span
-                              style={{
-                                fontSize: '11px',
-                                fontWeight: '600',
-                                color: selectedSector === stock.sector ? '#38bdf8' : 'var(--text-primary)',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                                whiteSpace: 'nowrap'
-                              }}
-                              title={stock.sector}
-                            >
-                              {stock.sector}
-                            </span>
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
+                              <span
+                                style={{
+                                  fontSize: '11px',
+                                  fontWeight: '600',
+                                  color: stock.theme ? '#34d399' : (selectedSector === stock.sector ? '#38bdf8' : 'var(--text-primary)'),
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis',
+                                  whiteSpace: 'nowrap'
+                                }}
+                                title={stock.themes?.length ? `Themes: ${stock.themes.join(', ')} (${stock.sector})` : stock.sector}
+                              >
+                                {stock.theme || stock.sector}
+                              </span>
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setThemeTagSymbols([stock.symbol]);
+                                  setThemeTagModalOpen(true);
+                                }}
+                                style={{
+                                  background: 'transparent',
+                                  border: 'none',
+                                  padding: '0 2px',
+                                  cursor: 'pointer',
+                                  fontSize: '10px',
+                                  opacity: stock.theme ? 0.55 : 0.9,
+                                  flexShrink: 0
+                                }}
+                                title={stock.theme ? `Edit / add ${stock.symbol} to another theme` : `Tag ${stock.symbol} to a theme`}
+                              >
+                                🏷️
+                              </button>
+                            </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
                               <span
                                 style={{
@@ -2088,6 +2425,12 @@ export default function LeaderboardTab({
 
       </div>
 
+      <ThemeTagModal
+        isOpen={themeTagModalOpen}
+        onClose={() => setThemeTagModalOpen(false)}
+        initialSymbols={themeTagSymbols}
+        onSaved={() => fetchLeaderboard()}
+      />
     </div>
   );
 }

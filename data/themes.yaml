@@ -1,251 +1,858 @@
 themes:
-  - name: "AI Compute Silicon"
-    description: "AI chips, accelerators, discrete GPUs, and high-speed silicon connectivity"
-    symbols:
-      - "NVDA"
-      - "AVGO"
-      - "AMD"
-      - "MRVL"
-      - "QCOM"
-      - "INTC"
-      - "TSM"
-      - "ALAB"
-      - "CRDO"
-
-  - name: "AI Cloud & Data Centers"
-    description: "Hyperscalers, cloud hyperscale infrastructure, AI server builders, and networking fabric"
-    symbols:
-      - "MSFT"
-      - "AMZN"
-      - "GOOG"
-      - "META"
-      - "ORCL"
-      - "SMCI"
-      - "DELL"
-      - "ANET"
-      - "HPE"
-
-  - name: "Power & Electrification"
-    description: "Grid modernization, electrical equipment, independent power producers, and utility power"
-    symbols:
-      - "VST"
-      - "CEG"
-      - "GEV"
-      - "ETN"
-      - "PWR"
-      - "HUBB"
-      - "NRG"
-      - "TLN"
-
-  - name: "Nuclear Renaissance"
-    description: "Nuclear reactors, SMR technology, baseload clean energy, and nuclear plant operators"
-    symbols:
-      - "CCJ"
-      - "OKLO"
-      - "SMR"
-      - "BWXT"
-      - "TLN"
-      - "CEG"
-      - "VST"
-      - "NNE"
-      - "LEU"
-      - "FLR"
-      - "GEV"
-
-  - name: "Copper"
-    description: "Copper mining, refined cathode production, and conductive metal infrastructure"
-    symbols:
-      - "FCX"
-      - "SCCO"
-      - "ERO"
-      - "HBM"
-      - "TECK"
-      - "RIO"
-
-  - name: "Uranium & Nuclear Fuel"
-    description: "Uranium exploration, mining, enrichment, and nuclear fuel cycle suppliers"
-    symbols:
-      - "CCJ"
-      - "NXE"
-      - "UEC"
-      - "DNN"
-      - "UUUU"
-      - "URG"
-      - "EU"
-      - "LEU"
-      - "UROY"
-
-  - name: "Rare Earths & Critical Minerals"
-    description: "Neodymium, dysprosium, critical mineral refining, and strategic supply chain elements"
-    symbols:
-      - "MP"
-      - "LAC"
-      - "ALB"
-      - "SQM"
-      - "CRML"
-      - "NB"
-      - "AREC"
-
-  - name: "Gold Miners"
-    description: "Senior and intermediate gold producers, royalty streaming, and exploration"
-    symbols:
-      - "NEM"
-      - "GOLD"
-      - "AEM"
-      - "KGC"
-      - "AU"
-      - "HMY"
-      - "AGI"
-      - "EGO"
-
-  - name: "Silver Miners"
-    description: "Primary silver mining companies, silver streamers, and polymetallic producers"
-    symbols:
-      - "PAAS"
-      - "AG"
-      - "HL"
-      - "EXK"
-      - "FSM"
-      - "CDE"
-
-  - name: "Lithium & Battery Materials"
-    description: "Lithium brine, spodumene extraction, and EV battery cathode chemicals"
-    symbols:
-      - "ALB"
-      - "SQM"
-      - "LAC"
-      - "SGML"
-
-  - name: "Steel & Aluminum"
-    description: "Electric arc furnace steelmakers, flat-rolled steel, and primary aluminum producers"
-    symbols:
-      - "NUE"
-      - "STLD"
-      - "CLF"
-      - "AA"
-      - "RS"
-      - "CMC"
-
-  - name: "Quantum Computing"
-    description: "Quantum hardware processors, quantum algorithms, and photonic computing"
-    symbols:
-      - "IONQ"
-      - "RGTI"
-      - "QBTS"
-      - "QUBT"
-      - "ARQQ"
-
-  - name: "Memory & Storage"
-    description: "DRAM, NAND flash memory, enterprise solid-state drives, and hard disk storage"
-    symbols:
-      - "MU"
-      - "WDC"
-      - "STX"
-      - "NTAP"
-
-  - name: "Semiconductor Equipment"
-    description: "Wafer fab equipment, lithography, etch, deposition, and semiconductor process control"
-    symbols:
-      - "ASML"
-      - "AMAT"
-      - "LRCX"
-      - "KLAC"
-      - "TER"
-
-  - name: "Cybersecurity"
-    description: "Cloud security, zero-trust network access, endpoint protection, and identity governance"
-    symbols:
-      - "CRWD"
-      - "PANW"
-      - "FTNT"
-      - "NET"
-      - "ZS"
-      - "S"
-      - "TENB"
-
-  - name: "AI Software & Data"
-    description: "Enterprise AI platforms, cloud data warehouses, document search, and analytics software"
-    symbols:
-      - "PLTR"
-      - "SNOW"
-      - "AI"
-      - "MDB"
-      - "ESTC"
-      - "DDOG"
-
-  - name: "Crypto & Blockchain"
-    description: "Bitcoin treasury holdings, crypto asset exchanges, and high-efficiency proof-of-work miners"
-    symbols:
-      - "MSTR"
-      - "COIN"
-      - "MARA"
-      - "RIOT"
-      - "CLSK"
-      - "CIFR"
-      - "HUT"
-      - "IREN"
-
-  - name: "Fintech"
-    description: "Digital consumer banking, modern retail brokerage, point-of-sale credit, and neobanks"
-    symbols:
-      - "SOFI"
-      - "AFRM"
-      - "UPST"
-      - "HOOD"
-      - "NU"
-      - "PYPL"
-
-  - name: "Space Economy"
-    description: "Small-sat launch services, lunar landers, space manufacturing, and Earth observation"
-    symbols:
-      - "RKLB"
-      - "LUNR"
-      - "RDW"
-      - "BKSY"
-      - "PL"
-      - "SPCE"
-
-  - name: "Defense & Aerospace"
-    description: "Tactical defense systems, military aircraft, autonomous loitering drones, and naval shipbuilding"
-    symbols:
-      - "LMT"
-      - "RTX"
-      - "NOC"
-      - "GD"
-      - "LHX"
-      - "HII"
-      - "KTOS"
-      - "AVAV"
-
-  - name: "Gene Editing & Genomics"
-    description: "CRISPR therapeutics, base editing, in-vivo gene correction, and next-gen DNA sequencing"
-    symbols:
-      - "CRSP"
-      - "BEAM"
-      - "NTLA"
-      - "EDIT"
-      - "PACB"
-
-  - name: "GLP-1 & Obesity"
-    description: "Incretin mimetics, GLP-1/GIP dual agonists, oral weight loss drugs, and metabolic therapies"
-    symbols:
-      - "LLY"
-      - "NVO"
-      - "VKTX"
-      - "ALT"
-      - "TNDM"
-
-  - name: "Robotics & Automation"
-    description: "Surgical robotics, industrial automation, machine vision, and automated testing robotics"
-    symbols:
-      - "ISRG"
-      - "ROK"
-      - "CGNX"
-      - "TER"
-
-  - name: "EV & Autonomy"
-    description: "Electric vehicle manufacturers, autonomous driving software, and next-gen fleet mobility"
-    symbols:
-      - "TSLA"
-      - "RIVN"
-      - "LCID"
+- name: AI Compute Silicon
+  description: AI chips, accelerators, discrete GPUs, and high-speed silicon connectivity
+  symbols:
+  - NVDA
+  - AVGO
+  - AMD
+  - MRVL
+  - QCOM
+  - INTC
+  - TSM
+  - ALAB
+  - CRDO
+  - MU
+  - MPWR
+  - NXPI
+  - ADI
+  - TXN
+  - MCHP
+  - 'ON'
+  - STM
+  - GFS
+  - SWKS
+  - LSCC
+  - SLAB
+  - RMBS
+  - SITM
+  - MXL
+- name: AI Cloud & Data Centers
+  description: Hyperscalers, cloud hyperscale infrastructure, AI server builders,
+    and networking fabric
+  symbols:
+  - MSFT
+  - AMZN
+  - GOOG
+  - META
+  - ORCL
+  - SMCI
+  - DELL
+  - ANET
+  - HPE
+  - CLS
+  - CSCO
+  - NTNX
+  - IBM
+  - AKAM
+  - FSLY
+  - DOCN
+  - EQIX
+- name: Power & Electrification
+  description: Grid modernization, electrical equipment, independent power producers,
+    and utility power
+  symbols:
+  - VST
+  - CEG
+  - GEV
+  - ETN
+  - PWR
+  - HUBB
+  - NRG
+  - TLN
+  - NEE
+  - SO
+  - DUK
+  - AEP
+  - EXC
+  - AES
+  - BE
+  - PLUG
+  - FCEL
+  - GNRC
+  - EMR
+  - PH
+  - NVT
+  - AYI
+  - WSC
+  - MYRG
+- name: Nuclear Renaissance
+  description: Nuclear reactors, SMR technology, baseload clean energy, and nuclear
+    plant operators
+  symbols:
+  - CCJ
+  - OKLO
+  - SMR
+  - BWXT
+  - TLN
+  - CEG
+  - VST
+  - NNE
+  - LEU
+  - FLR
+  - GEV
+  - MIR
+  - CW
+  - PEG
+  - ETR
+  - D
+  - SO
+  - DUK
+- name: Copper
+  description: Copper mining, refined cathode production, and conductive metal infrastructure
+  symbols:
+  - FCX
+  - SCCO
+  - ERO
+  - HBM
+  - TECK
+  - RIO
+- name: Uranium & Nuclear Fuel
+  description: Uranium exploration, mining, enrichment, and nuclear fuel cycle suppliers
+  symbols:
+  - CCJ
+  - NXE
+  - UEC
+  - DNN
+  - UUUU
+  - URG
+  - EU
+  - LEU
+  - UROY
+  - LTBR
+  - ASPI
+- name: Rare Earths & Critical Minerals
+  description: Neodymium, dysprosium, critical mineral refining, and strategic supply
+    chain elements
+  symbols:
+  - MP
+  - LAC
+  - ALB
+  - SQM
+  - CRML
+  - NB
+  - AREC
+  - USAR
+  - PPTA
+  - TMC
+  - UAMY
+- name: Gold Miners
+  description: Senior and intermediate gold producers, royalty streaming, and exploration
+  symbols:
+  - NEM
+  - GOLD
+  - AEM
+  - KGC
+  - AU
+  - HMY
+  - AGI
+  - EGO
+  - B
+  - WPM
+  - FNV
+  - RGLD
+  - IAG
+  - OR
+  - TFPM
+  - CDE
+  - SSRM
+- name: Silver Miners
+  description: Primary silver mining companies, silver streamers, and polymetallic
+    producers
+  symbols:
+  - PAAS
+  - AG
+  - HL
+  - EXK
+  - FSM
+  - CDE
+  - WPM
+  - AYA
+- name: Lithium & Battery Materials
+  description: Lithium brine, spodumene extraction, next-gen cells, and EV battery
+    materials
+  symbols:
+  - ALB
+  - SQM
+  - LAC
+  - SGML
+  - LAR
+  - QS
+  - ENVX
+  - AMPX
+  - MVST
+  - SLDP
+  - EOSE
+  - FLNC
+- name: Steel & Aluminum
+  description: Electric arc furnace steelmakers, flat-rolled steel, specialty alloys,
+    and aluminum producers
+  symbols:
+  - NUE
+  - STLD
+  - CLF
+  - AA
+  - RS
+  - CMC
+  - MT
+  - CENX
+  - KALU
+  - ATI
+  - CRS
+  - WOR
+  - SXC
+- name: Quantum Computing
+  description: Quantum hardware processors, quantum algorithms, post-quantum security,
+    and photonic computing
+  symbols:
+  - IONQ
+  - RGTI
+  - QBTS
+  - QUBT
+  - ARQQ
+  - LAES
+  - IBM
+  - GOOG
+  - MSFT
+  - HON
+- name: Memory & Storage
+  description: DRAM, NAND flash memory, enterprise solid-state drives, and hard disk
+    storage
+  symbols:
+  - MU
+  - WDC
+  - STX
+  - NTAP
+  - SNDK
+  - SMTC
+  - RMBS
+  - NLST
+  - CRSR
+  - SMCI
+- name: Semiconductor Equipment
+  description: Wafer fab equipment, lithography, etch, deposition, and semiconductor
+    process control
+  symbols:
+  - ASML
+  - AMAT
+  - LRCX
+  - KLAC
+  - TER
+  - ENTG
+  - ONTO
+  - ACLS
+  - COHU
+  - CAMT
+  - KLIC
+  - FORM
+  - ICHR
+  - UCTT
+  - VECO
+  - MKSI
+  - AEIS
+  - PLAB
+  - NVMI
+- name: Cybersecurity
+  description: Cloud security, zero-trust network access, endpoint protection, and
+    identity governance
+  symbols:
+  - CRWD
+  - PANW
+  - FTNT
+  - NET
+  - ZS
+  - S
+  - TENB
+  - OKTA
+  - QLYS
+  - RPD
+  - RBRK
+  - CHKP
+  - VRNS
+  - RDWR
+  - GEN
+  - SAIL
+  - OSPN
+  - BB
+  - TLS
+  - NTSK
+- name: AI Software & Data
+  description: Enterprise AI platforms, cloud data warehouses, document search, and
+    analytics software
+  symbols:
+  - PLTR
+  - SNOW
+  - AI
+  - MDB
+  - ESTC
+  - DDOG
+  - NOW
+  - CRM
+  - ADBE
+  - ORCL
+  - SAP
+  - APP
+  - GTLB
+  - DT
+  - PATH
+  - IOT
+  - APPN
+  - BRZE
+  - BOX
+  - AMPL
+  - PEGA
+  - DOCU
+  - HUBS
+  - TEAM
+  - MNDY
+  - FROG
+  - KVYO
+  - FRSH
+  - TWLO
+  - SOUN
+  - BBAI
+- name: Crypto & Blockchain
+  description: Bitcoin treasury holdings, crypto asset exchanges, and high-efficiency
+    proof-of-work miners
+  symbols:
+  - MSTR
+  - COIN
+  - MARA
+  - RIOT
+  - CLSK
+  - CIFR
+  - HUT
+  - IREN
+  - WULF
+  - CORZ
+  - BTDR
+  - BTBT
+  - HIVE
+  - HOOD
+  - XYZ
+  - GLXY
+  - BMNR
+  - CRCL
+  - BULL
+- name: Fintech
+  description: Digital consumer banking, modern retail brokerage, point-of-sale credit,
+    and neobanks
+  symbols:
+  - SOFI
+  - AFRM
+  - UPST
+  - HOOD
+  - NU
+  - PYPL
+  - XYZ
+  - TOST
+  - FOUR
+  - SEZL
+  - DAVE
+  - STNE
+  - PAGS
+  - OPRT
+  - BILL
+  - FLYW
+  - MQ
+  - RELY
+  - DLO
+  - INTU
+  - FIS
+  - GPN
+  - KLAR
+  - CHYM
+- name: Space Economy
+  description: Small-sat launch services, satellite constellations, lunar landers,
+    and Earth observation
+  symbols:
+  - RKLB
+  - LUNR
+  - RDW
+  - BKSY
+  - PL
+  - SPCE
+  - ASTS
+  - IRDM
+  - GSAT
+  - SATS
+  - VSAT
+  - SPIR
+  - MNTS
+  - MDA
+  - KRMN
+  - FLY
+  - LHX
+  - NOC
+  - LMT
+- name: Defense & Aerospace
+  description: Tactical defense systems, military aircraft, autonomous drones, and
+    aerospace primes
+  symbols:
+  - LMT
+  - RTX
+  - NOC
+  - GD
+  - LHX
+  - HII
+  - KTOS
+  - AVAV
+  - LDOS
+  - BAH
+  - SAIC
+  - CACI
+  - PLTR
+  - BA
+  - GE
+  - TDG
+  - HEI
+  - HWM
+  - TXT
+  - CW
+  - DRS
+  - AXON
+  - ESLT
+- name: Gene Editing & Genomics
+  description: CRISPR therapeutics, base editing, liquid biopsy, and next-gen DNA
+    sequencing
+  symbols:
+  - CRSP
+  - BEAM
+  - NTLA
+  - EDIT
+  - PACB
+  - ILMN
+  - TWST
+  - GH
+  - NTRA
+  - TEM
+  - TXG
+  - SDGR
+  - ABSI
+  - CDNA
+  - GRAL
+  - VCYT
+  - MYGN
+  - BNGO
+- name: GLP-1 & Obesity
+  description: Incretin mimetics, GLP-1/GIP dual agonists, oral weight loss drugs,
+    and metabolic therapies
+  symbols:
+  - LLY
+  - NVO
+  - VKTX
+  - ALT
+  - TNDM
+  - AMGN
+  - AZN
+  - HIMS
+  - WW
+  - DXCM
+  - PODD
+- name: Robotics & Automation
+  description: Surgical robotics, industrial automation, machine vision, lidar, and
+    warehouse robotics
+  symbols:
+  - ISRG
+  - ROK
+  - CGNX
+  - TER
+  - SYM
+  - SERV
+  - RR
+  - PATH
+  - EMR
+  - HON
+  - ZBRA
+  - NOVT
+  - AZTA
+  - OUST
+  - MBLY
+  - TSLA
+- name: EV & Autonomy
+  description: Electric vehicle manufacturers, autonomous driving software, and next-gen
+    fleet mobility
+  symbols:
+  - TSLA
+  - RIVN
+  - LCID
+  - MBLY
+  - AUR
+  - UBER
+  - LYFT
+  - QS
+  - CHPT
+  - EVGO
+  - BLNK
+  - APTV
+  - ALV
+  - INVZ
+- name: Optical Networking & Photonics
+  description: Coherent optics, optical transceivers, lasers, fiber interconnects,
+    and high-speed AI networking
+  symbols:
+  - COHR
+  - LITE
+  - AAOI
+  - FN
+  - CIEN
+  - GLW
+  - AXTI
+  - POET
+  - LWLG
+  - IPGP
+  - VIAV
+  - EXTR
+  - ANET
+  - CRDO
+  - ALAB
+  - MTSI
+  - MRVL
+  - AVGO
+  - OPTX
+- name: Data Center Infrastructure & Cooling
+  description: Thermal management, liquid cooling, electrical switchgear, mechanical
+    contractors, and EMS builders
+  symbols:
+  - VRT
+  - MOD
+  - NVT
+  - FIX
+  - EME
+  - CLS
+  - ETN
+  - GEV
+  - PWR
+  - MTZ
+  - DY
+  - IESC
+  - STRL
+  - JBL
+  - FLEX
+  - TT
+  - CARR
+  - JCI
+  - LII
+  - EQIX
+  - IRM
+- name: Neoclouds & AI Compute Hosting
+  description: Dedicated GPU cloud providers, HPC colocation, and AI data center hosting
+    operators
+  symbols:
+  - NBIS
+  - CRWV
+  - APLD
+  - IREN
+  - WULF
+  - CORZ
+  - CIFR
+  - HUT
+  - BTDR
+  - GLXY
+  - SMCI
+  - ORCL
+  - DELL
+- name: Drones & eVTOL
+  description: Tactical unmanned aerial systems, counter-drone tech, and electric
+    vertical takeoff aircraft
+  symbols:
+  - KTOS
+  - AVAV
+  - RCAT
+  - ONDS
+  - DPRO
+  - JOBY
+  - ACHR
+  - EVTL
+  - EH
+  - AIRO
+- name: MedTech & Medical Devices
+  description: Cardiovascular, surgical, diabetes, ophthalmic, and minimally invasive
+    medical technologies
+  symbols:
+  - ISRG
+  - BSX
+  - SYK
+  - MDT
+  - EW
+  - ABT
+  - PODD
+  - DXCM
+  - GKOS
+  - TMDX
+  - INSP
+  - PEN
+  - RMD
+  - ALGN
+  - STE
+  - IDXX
+  - GEHC
+  - SIBN
+  - SGHT
+  - RCEL
+  - PLSE
+  - IRTC
+  - PRCT
+  - NVCR
+- name: AdTech & Digital Advertising
+  description: Programmatic ad exchanges, mobile app monetization, social ad platforms,
+    and marketing analytics
+  symbols:
+  - APP
+  - TTD
+  - META
+  - GOOG
+  - RDDT
+  - PINS
+  - SNAP
+  - MGNI
+  - PUBM
+  - DV
+  - ZETA
+  - IBTA
+  - STGW
+  - OMC
+  - CRTO
+  - DSP
+  - PERI
+  - QNST
+- name: Shipping & Tankers
+  description: Crude oil tankers, product tankers, dry bulk carriers, container lines,
+    and LNG/LPG shipping
+  symbols:
+  - FRO
+  - INSW
+  - ECO
+  - STNG
+  - DHT
+  - TNK
+  - ZIM
+  - SBLK
+  - TRMD
+  - NAT
+  - CMBT
+  - MATX
+  - KEX
+  - DAC
+  - GSL
+  - FLNG
+  - LPG
+  - NVGS
+- name: Oil & Gas E&P and Services
+  description: Upstream oil exploration and production, oilfield services, and offshore
+    drilling
+  symbols:
+  - XOM
+  - CVX
+  - COP
+  - EOG
+  - OXY
+  - DVN
+  - FANG
+  - APA
+  - PR
+  - MTDR
+  - CHRD
+  - SM
+  - MGY
+  - SLB
+  - HAL
+  - BKR
+  - FTI
+  - WFRD
+  - TDW
+  - VAL
+  - RIG
+  - NE
+  - BORR
+  - OII
+- name: Natural Gas, LNG & Midstream
+  description: Natural gas producers, LNG export terminals, and energy pipeline infrastructure
+  symbols:
+  - EQT
+  - AR
+  - RRC
+  - EXE
+  - CRK
+  - LNG
+  - VG
+  - NFE
+  - KMI
+  - WMB
+  - TRGP
+  - OKE
+  - ET
+  - EPD
+  - MPLX
+  - PAA
+  - DTM
+  - AM
+  - WES
+- name: Solar & Energy Storage
+  description: Utility-scale solar modules, inverters, trackers, residential solar,
+    and grid battery storage
+  symbols:
+  - FSLR
+  - ENPH
+  - NXT
+  - ARRY
+  - SHLS
+  - RUN
+  - SEDG
+  - CSIQ
+  - FLNC
+  - EOSE
+  - STEM
+  - BE
+  - NEE
+  - AES
+  - CWEN
+  - HASI
+- name: Online Betting, Gaming & Streaming
+  description: Sports betting, iGaming, video game publishers, interactive entertainment,
+    and streaming media
+  symbols:
+  - DKNG
+  - FLUT
+  - MGM
+  - WYNN
+  - LVS
+  - CZR
+  - PENN
+  - RSI
+  - GENI
+  - SRAD
+  - RBLX
+  - TTWO
+  - U
+  - SPOT
+  - DIS
+  - ROKU
+  - DUOL
+  - LYV
+  - TKO
+- name: Consumer Growth & Fast-Casual
+  description: High-growth restaurant chains, athletic footwear, specialty apparel,
+    and consumer staples leaders
+  symbols:
+  - CAVA
+  - CMG
+  - WING
+  - SG
+  - SHAK
+  - BROS
+  - TXRH
+  - DRI
+  - DPZ
+  - PTLO
+  - CAKE
+  - CBRL
+  - ONON
+  - DECK
+  - BIRK
+  - LULU
+  - NKE
+  - CROX
+  - CELH
+  - MNST
+  - ELF
+  - ULTA
+  - COST
+  - WMT
+  - BOOT
+  - ANF
+  - URBN
+  - GAP
+  - AEO
+  - FIGS
+- name: Industrial & Infrastructure Buildout
+  description: Heavy equipment, aggregates, electrical/mechanical engineering, and
+    US infrastructure contractors
+  symbols:
+  - CAT
+  - URI
+  - DE
+  - VMC
+  - MLM
+  - CRH
+  - EXP
+  - PWR
+  - EME
+  - FIX
+  - STRL
+  - MTZ
+  - PRIM
+  - DY
+  - ROAD
+  - GVA
+  - ACM
+  - J
+  - FLR
+  - ETN
+  - PH
+  - IR
+  - TT
+  - CARR
+  - XYL
+  - WAB
+  - CMI
+  - PCAR
+  - OSK
+  - TEX
+- name: SaaS & Enterprise Cloud
+  description: Enterprise workflow, DevOps, vertical SaaS, CAD/EDA, and cloud application
+    leaders
+  symbols:
+  - NOW
+  - CRM
+  - WDAY
+  - INTU
+  - ADBE
+  - HUBS
+  - TEAM
+  - MNDY
+  - DOCU
+  - BOX
+  - ASAN
+  - BRZE
+  - APPN
+  - AMPL
+  - PCTY
+  - PAYC
+  - VEEV
+  - TYL
+  - GWRE
+  - PCOR
+  - MANH
+  - BSY
+  - ADSK
+  - CDNS
+  - SNPS
+  - PTC
+  - BILL
+  - KVYO
+  - IOT
+  - GTLB
+- name: Travel, Airlines & Cruises
+  description: Commercial airlines, cruise operators, online travel agencies, and
+    global hotel chains
+  symbols:
+  - UAL
+  - DAL
+  - AAL
+  - LUV
+  - ALK
+  - SKYW
+  - RCL
+  - CCL
+  - NCLH
+  - VIK
+  - BKNG
+  - ABNB
+  - EXPE
+  - MAR
+  - HLT
+  - H
+  - WH
+  - MMYT
+  - TRIP
+  - SABR

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import StockView from './stock-view';
-import StockList, { StockListSplitter } from './stock-list';
+import StockList, { StockListSplitter, computeThemeStats, filterItemsByTheme } from './stock-list';
 import GroupStageChart from './GroupStageChart';
 import { getLocalDateStr } from '../utils/dateUtils';
 import { FLAG_COLORS, FLAG_ORDER } from '../utils/flagConstants';
@@ -140,6 +140,7 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
   // -------------------------------------------------------------
   const [loadingItems, setLoadingItems] = useState(false);
   const [selectedIndustry, setSelectedIndustry] = useState('ALL');
+  const [selectedTheme, setSelectedTheme] = useState('ALL');
   const [sortBy, setSortBy] = useState('flag_asc');
   const [watchlistVisibleItems, setWatchlistVisibleItems] = useState(null);
   const [newSymbolInput, setNewSymbolInput] = useState('');
@@ -882,40 +883,51 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
       .sort((a, b) => b.count - a.count || a.industry.localeCompare(b.industry));
   }, [items]);
 
+  const themeStats = useMemo(() => computeThemeStats(displayedItems), [displayedItems]);
+
   useEffect(() => {
     if (selectedIndustry !== 'ALL' && selectedIndustry !== 'MIN_3' && selectedIndustry !== 'LESS_3' && !industryCounts.some(ic => ic.industry === selectedIndustry)) {
       setSelectedIndustry('ALL');
     }
   }, [industryCounts, selectedIndustry]);
 
+  useEffect(() => {
+    if (selectedTheme !== 'ALL' && selectedTheme !== 'ANY' && selectedTheme !== 'MIN_3' && selectedTheme !== 'NONE' && !themeStats.counts.some(tc => tc.theme === selectedTheme)) {
+      setSelectedTheme('ALL');
+    }
+  }, [themeStats, selectedTheme]);
+
   const filteredItems = useMemo(() => {
-    const base = displayedItems || [];
-    if (!selectedIndustry || selectedIndustry === 'ALL') {
-      return base;
+    let list = displayedItems || [];
+    if (selectedIndustry && selectedIndustry !== 'ALL') {
+      if (selectedIndustry === 'MIN_3') {
+        const validIndustries = new Set(
+          industryCounts.filter((ic) => ic.count >= 3).map((ic) => ic.industry)
+        );
+        list = list.filter((item) => {
+          const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
+          return validIndustries.has(ind);
+        });
+      } else if (selectedIndustry === 'LESS_3') {
+        const validIndustries = new Set(
+          industryCounts.filter((ic) => ic.count < 3).map((ic) => ic.industry)
+        );
+        list = list.filter((item) => {
+          const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
+          return validIndustries.has(ind);
+        });
+      } else {
+        list = list.filter((item) => {
+          const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
+          return ind === selectedIndustry;
+        });
+      }
     }
-    if (selectedIndustry === 'MIN_3') {
-      const validIndustries = new Set(
-        industryCounts.filter((ic) => ic.count >= 3).map((ic) => ic.industry)
-      );
-      return base.filter((item) => {
-        const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
-        return validIndustries.has(ind);
-      });
+    if (selectedTheme && selectedTheme !== 'ALL') {
+      list = filterItemsByTheme(list, selectedTheme, themeStats.counts);
     }
-    if (selectedIndustry === 'LESS_3') {
-      const validIndustries = new Set(
-        industryCounts.filter((ic) => ic.count < 3).map((ic) => ic.industry)
-      );
-      return base.filter((item) => {
-        const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
-        return validIndustries.has(ind);
-      });
-    }
-    return base.filter((item) => {
-      const ind = (item.industry || item.group_name || item.sector || '').trim() || 'Unclassified';
-      return ind === selectedIndustry;
-    });
-  }, [displayedItems, selectedIndustry, industryCounts]);
+    return list;
+  }, [displayedItems, selectedIndustry, industryCounts, selectedTheme, themeStats]);
 
   const sortedItems = useMemo(() => {
     const copy = [...filteredItems];
@@ -1890,6 +1902,10 @@ export default function WatchlistsTab({ handleSelectStock, watchlists = [], fetc
               showIndustryFilter={true}
               selectedIndustry={selectedIndustry}
               onIndustryChange={setSelectedIndustry}
+              showThemeFilter={true}
+              selectedTheme={selectedTheme}
+              onThemeChange={setSelectedTheme}
+              themeStats={themeStats}
               onRemoveSymbol={handleRemoveSymbol}
               loading={loadingItems}
               loadingMessage="Loading watchlist stocks..."

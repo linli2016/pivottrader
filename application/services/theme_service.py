@@ -238,6 +238,36 @@ class ThemeService:
         self.save_themes(themes)
         return {"name": clean_name, "description": clean_desc, "symbols": clean_symbols}
 
+    def add_symbols_to_theme(self, name: str, symbols: List[str], description: str = "") -> Dict[str, Any]:
+        """Appends symbols to an existing theme (preserving existing ones), or creates a new theme."""
+        clean_name = name.strip()
+        if not clean_name:
+            raise ValueError("Theme name cannot be empty")
+        clean_desc = (description or "").strip()
+
+        existing = self.get_theme(clean_name)
+        merged_symbols: List[str] = []
+        seen = set()
+
+        if existing:
+            for s in (existing.get("symbols") or []):
+                if isinstance(s, str):
+                    su = s.strip().upper()
+                    if su and su not in seen:
+                        merged_symbols.append(su)
+                        seen.add(su)
+            if not clean_desc:
+                clean_desc = (existing.get("description") or "").strip()
+
+        for s in (symbols or []):
+            if isinstance(s, str):
+                su = s.strip().upper()
+                if su and su not in seen:
+                    merged_symbols.append(su)
+                    seen.add(su)
+
+        return self.create_or_update_theme(clean_name, clean_desc, merged_symbols)
+
     def delete_theme(self, name: str) -> bool:
         """Deletes a theme by name."""
         themes = self.load_themes()
