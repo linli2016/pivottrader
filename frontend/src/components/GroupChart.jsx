@@ -209,7 +209,7 @@ export default function GroupChart({
 
     // 3. Weinstein 40-Week (or 200-Day) Moving Average Line (Primary Stage Anchor - MA 5 Slowest)
     const primaryMaSeries = chart.addSeries(LineSeries, {
-      color: '#FFFFFF',
+      color: 'rgba(255, 255, 255, 0.7)',
       lineWidth: 1,
       priceLineVisible: false,
       lastValueVisible: false,
@@ -218,7 +218,7 @@ export default function GroupChart({
 
     // 4. Secondary 10-Week (or 50-Day) Moving Average Line (Trend Crosses - MA 3 Medium)
     const secondaryMaSeries = chart.addSeries(LineSeries, {
-      color: '#00E676',
+      color: 'rgba(255, 215, 64, 0.7)',
       lineWidth: 1,
       priceLineVisible: false,
       lastValueVisible: false,

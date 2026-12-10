@@ -1567,6 +1567,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
   height = 280,
   asOfDate = null,
   asOfPositionRatio = null, // Optional ratio (e.g. 2/3) to position the asOfDate bar across chart width
+  defaultVisibleBars = null, // Optional fixed initial visible bar count (overrides responsive bar count)
   symbol = null,
   setupName = null,
   companyName = null,
@@ -1621,6 +1622,8 @@ const CandlestickChart = forwardRef(function CandlestickChart({
   const asOfIdxRef = useRef(-1);
   const asOfPositionRatioRef = useRef(asOfPositionRatio);
   asOfPositionRatioRef.current = asOfPositionRatio;
+  const defaultVisibleBarsRef = useRef(defaultVisibleBars);
+  defaultVisibleBarsRef.current = defaultVisibleBars;
   const isUserPannedRef = useRef(false);
   const userPanCheckTimeoutRef = useRef(null);
   const prevSymbolRef = useRef(null);
@@ -2746,7 +2749,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const ema10Series = chart.addSeries(LineSeries, {
-        color: '#FF5252', // MA 1 (Fastest): Bright Coral Red
+        color: 'rgba(255, 82, 82, 0.7)', // MA 1 (Fastest): Bright Coral Red (30% transparency)
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2754,7 +2757,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const ema20Series = chart.addSeries(LineSeries, {
-        color: '#29B6F6', // MA 2 (Fast): Bright Sky Blue
+        color: 'rgba(41, 182, 246, 0.7)', // MA 2 (Fast): Bright Sky Blue (30% transparency)
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2762,7 +2765,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const sma50Series = chart.addSeries(LineSeries, {
-        color: '#00E676', // MA 3 (Medium): Vivid Mint Green
+        color: 'rgba(255, 215, 64, 0.7)', // MA 3 (Medium / 50 SMA): Bright Gold (30% transparency)
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2770,7 +2773,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const sma150Series = chart.addSeries(LineSeries, {
-        color: '#FFD740', // MA 4 (Slow): Bright Gold
+        color: 'rgba(0, 230, 118, 0.7)', // MA 4 (Slow / 150 SMA): Vivid Mint Green (30% transparency)
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -2778,7 +2781,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
       });
 
       const sma220Series = chart.addSeries(LineSeries, {
-        color: '#FFFFFF', // MA 5 (Slowest): Pure White
+        color: 'rgba(255, 255, 255, 0.7)', // MA 5 (Slowest): Pure White (30% transparency)
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -3200,7 +3203,9 @@ const CandlestickChart = forwardRef(function CandlestickChart({
         if (!chartRef.current || !chartData || chartData.length === 0) return;
         try {
           const cWidth = containerWidth || chartContainerRef.current?.clientWidth || targetWidth;
-          const visibleBars = getResponsiveVisibleBars(cWidth, chartTimeframe, chartData.length);
+          const visibleBars = (typeof defaultVisibleBars === 'number' && defaultVisibleBars > 0)
+            ? defaultVisibleBars
+            : getResponsiveVisibleBars(cWidth, chartTimeframe, chartData.length);
 
           let toIndex = chartData.length - 1 + RIGHT_MARGIN_BARS;
           if (asOfIdx !== -1) {
@@ -3235,7 +3240,7 @@ const CandlestickChart = forwardRef(function CandlestickChart({
     } else {
       renderLegend(null, null, symbol);
     }
-  }, [chartData, height, asOfDate, asOfPositionRatio, symbol, setupName, chartTimeframe, tradeExecutions]);
+  }, [chartData, height, asOfDate, asOfPositionRatio, defaultVisibleBars, symbol, setupName, chartTimeframe, tradeExecutions]);
 
   // Handle immediate toggle of Smart Volume (Pocket Pivot, VDU & 5-color volume)
   useEffect(() => {
@@ -3394,7 +3399,10 @@ const CandlestickChart = forwardRef(function CandlestickChart({
           if (widthChanged && !isSyncedFollowerRef.current && dataLookupRef.current?.data?.length > 0) {
             const currentData = dataLookupRef.current.data;
             const asOf = asOfIdxRef.current;
-            const visibleBars = getResponsiveVisibleBars(newWidth, chartTimeframeRef.current, currentData.length);
+            const customVisibleBars = defaultVisibleBarsRef.current;
+            const visibleBars = (typeof customVisibleBars === 'number' && customVisibleBars > 0)
+              ? customVisibleBars
+              : getResponsiveVisibleBars(newWidth, chartTimeframeRef.current, currentData.length);
 
             if (!isUserPannedRef.current && asOf !== -1) {
               const ratio = asOfPositionRatioRef.current;

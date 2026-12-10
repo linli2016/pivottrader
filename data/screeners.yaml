@@ -96,8 +96,14 @@ folders:
     display_order: 2
     default: true
     description: "Actionable trigger patterns and exact-day pivot buy points for daily monitoring and execution."
-    default_screener_id: "volume_breakout"
+    default_screener_id: "potent"
     screeners:
+      - id: "potent"
+        name: "Potent"
+        icon: "🚀"
+        tag: "BO"
+        description: "Martin Luk Potent Scan: Strongest liquid daily movers (Market Cap > $100M, ADR20 > 4.5%, Price > 20 EMA, Close × 50d Avg Vol > $50M), sorted by Change %."
+        expression: "MARKET_CAP > 100_000_000 AND ADR20 > 4.5 AND C >= EMA_20 AND (C * AVGV20) > 50_000_000 AND CHG_PCT >= 2.0  ORDER BY CHG_PCT DESC"
       - id: "episodic_pivot"
         name: "Episodic Pivot"
         icon: "💥"
@@ -141,12 +147,7 @@ folders:
         tag: "PB"
         description: "Top Gainers forming a bullish reversal bar around the 10, 20, or 50 EMA (low touches or undercuts 10/20/50 EMA and reverses to close near/above the EMA in the top 35% of the bar's range)."
         expression: "SCREENER_GAINERS AND ((L <= EMA_10 * 1.015 AND C >= EMA_10 * 0.985) OR (L <= EMA_20 * 1.015 AND C >= EMA_20 * 0.985) OR (L <= EMA_50 * 1.015 AND C >= EMA_50 * 0.985)) AND CLOSE_RANGE >= 0.65"
-      - id: "potent"
-        name: "Potent"
-        icon: "🚀"
-        tag: "BO"
-        description: "Martin Luk Potent Scan: Strongest liquid daily movers (Market Cap > $100M, ADR20 > 3.5%, Price > 20 EMA, Dollar Vol > $50M), sorted by Change %."
-        expression: "MARKET_CAP > 100_000_000 AND ADR20 > 4.5 AND C > EMA_20 AND (C * V) > 50_000_000 ORDER BY CHG_PCT DESC"
+      
       # - id: "guirao_fvc"
       #   name: "FVC Breakout"
       #   icon: "⏱️"

@@ -833,6 +833,7 @@ function TradeDetail({
               symbol={trade.symbol}
               companyName={trade.description || trade.symbol}
               asOfDate={trade.open_date}
+              defaultVisibleBars={126}
               height="100%"
               showScreenshotButton={false}
               tradeExecutions={combinedExecutions}

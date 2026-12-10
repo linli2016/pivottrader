@@ -163,7 +163,7 @@ export default function TradeChart({
       .map((b) => ({ time: b.time, value: b.sma_50 }));
     if (smaData.length > 0) {
       const smaSeries = chart.addSeries(LineSeries, {
-        color: '#00E676', // MA 3 (Medium / 50 SMA): Vivid Mint Green
+        color: 'rgba(255, 215, 64, 0.7)', // MA 3 (Medium / 50 SMA): Bright Gold (30% transparency)
         lineWidth: 1,
         lineStyle: LineStyle.Solid,
         priceLineVisible: false,

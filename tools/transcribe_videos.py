@@ -2,10 +2,10 @@
 """
 transcribe_videos.py
 
-Transcribes video files to plain text (without timestamps) using faster-whisper.
-Formats output into natural, readable sentences with proper separators ("," and ".")
-and readable paragraphs separated by line breaks.
-Supports single video files or recursive directory processing.
+Transcribes video/audio files to timestamped text using faster-whisper.
+Formats output into natural, readable sentences with proper separators ("," and "."),
+timestamps ([MM:SS] or [H:MM:SS]), and readable paragraphs separated by line breaks.
+Supports single media files or recursive directory processing.
 """
 
 import os
@@ -33,10 +33,11 @@ av.open = _compat_av_open
 
 from faster_whisper import WhisperModel
 
-# Supported video extensions
+# Supported video and audio extensions
 VIDEO_EXTENSIONS = {
     ".mp4", ".ts", ".mkv", ".avi", ".mov",
-    ".webm", ".flv", ".m4v", ".wmv"
+    ".webm", ".flv", ".m4v", ".wmv",
+    ".mp3", ".m4a", ".wav", ".flac", ".ogg", ".opus"
 }
 
 # Regex pattern for CJK characters and punctuation
@@ -281,6 +282,16 @@ def split_text_into_sentences(text: str) -> tuple[list[str], str]:
     return sentences, remainder
 
 
+def format_timestamp(seconds: float) -> str:
+    """Formats seconds into [MM:SS] or [H:MM:SS] for easy YouTube/video seeking."""
+    total = max(0, int(seconds or 0))
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    if h > 0:
+        return f"[{h}:{m:02d}:{s:02d}]"
+    return f"[{m:02d}:{s:02d}]"
+
+
 def format_segments_to_text(
     segments,
     format_mode: str = "paragraph",
@@ -289,10 +300,12 @@ def format_segments_to_text(
     max_sentences: int = 5,
     max_words: int = 110,
     pause_threshold: float = 1.2,
-    line_per_sentence: bool = False
+    line_per_sentence: bool = False,
+    include_timestamps: bool = True,
+    enhance_punctuation: bool = True,
 ) -> str:
     """
-    Converts Whisper segments into plain text without timestamps, formatted into readable paragraphs.
+    Converts Whisper segments into readable text, optionally prefixed with [MM:SS] / [H:MM:SS] timestamps.
 
     Modes:
     - 'paragraph': Groups sentences into natural paragraphs separated by blank lines (\n\n).
@@ -300,25 +313,30 @@ def format_segments_to_text(
     - 'segments': Outputs raw Whisper segments on their own lines (\n).
     - 'continuous': Joins all speech into a single continuous block.
     """
-    seg_list = list(segments)
+    seg_list = [seg for seg in segments if seg.text and seg.text.strip()]
     if not seg_list:
         return ""
 
+    def _clean(txt: str) -> str:
+        return enhance_text_punctuation(txt) if enhance_punctuation else txt.strip()
+
+    def _prefix(ts: float, txt: str) -> str:
+        return f"{format_timestamp(ts)} {txt}" if include_timestamps else txt
+
     if format_mode == "segments":
-        return "\n".join(seg.text.strip() for seg in seg_list if seg.text.strip())
+        return "\n".join(_prefix(seg.start, _clean(seg.text.strip())) for seg in seg_list)
 
     if format_mode == "continuous":
-        return " ".join(seg.text.strip() for seg in seg_list if seg.text.strip())
+        body = _clean(" ".join(seg.text.strip() for seg in seg_list))
+        return _prefix(seg_list[0].start, body)
 
-    # Reconstruct complete sentences across segment boundaries and track pauses
-    sentence_records = []  # List of tuples: (sentence_text, pause_after_seconds)
+    # Reconstruct complete sentences across segment boundaries and track start timestamp + pauses
+    sentence_records = []  # List of tuples: (sentence_text, pause_after_seconds, start_seconds)
     buffer = ""
+    buffer_start = seg_list[0].start
 
     for i, seg in enumerate(seg_list):
         text = seg.text.strip()
-        if not text:
-            continue
-
         pause_after = (seg_list[i + 1].start - seg.end) if (i + 1 < len(seg_list)) else 0.0
 
         if buffer:
@@ -328,15 +346,19 @@ def format_segments_to_text(
                 buffer += " " + text
         else:
             buffer = text
+            buffer_start = seg.start
 
         completed_sents, remainder = split_text_into_sentences(buffer)
 
         for j, s in enumerate(completed_sents):
             # Only the last completed sentence inherits the segment boundary pause if buffer was emptied
             p = pause_after if (not remainder and j == len(completed_sents) - 1) else 0.0
-            sentence_records.append((s, p))
+            s_start = buffer_start if j == 0 else seg.start
+            sentence_records.append((s, p, s_start))
 
         buffer = remainder
+        if completed_sents and buffer:
+            buffer_start = seg.start
 
         # Safety clause: if speaker talks for > 40 words without sentence punctuation,
         # break at the nearest comma or clause boundary so text does not become an endless run-on.
@@ -345,30 +367,38 @@ def format_segments_to_text(
             comma_match = list(re.finditer(r"[,，、;；]", buffer))
             if comma_match:
                 split_idx = comma_match[-1].end()
-                sentence_records.append((buffer[:split_idx].strip(), pause_after))
+                sentence_records.append((buffer[:split_idx].strip(), pause_after, buffer_start))
                 buffer = buffer[split_idx:].strip()
+                if buffer:
+                    buffer_start = seg.end
             else:
-                sentence_records.append((buffer.strip(), pause_after))
+                sentence_records.append((buffer.strip(), pause_after, buffer_start))
                 buffer = ""
 
     # Flush any remaining text in buffer
     if buffer.strip():
-        sentence_records.append((buffer.strip(), 0.0))
+        sentence_records.append((buffer.strip(), 0.0, buffer_start))
 
     if not sentence_records:
         return ""
 
     if format_mode == "sentences":
-        return "\n".join(s for s, _ in sentence_records)
+        return "\n".join(_prefix(start_ts, _clean(s)) for s, _, start_ts in sentence_records)
 
     # Group sentences into readable paragraphs separated by \n\n
     paragraphs = []
-    current_para = []
+    current_para = []  # list of (sentence_text, start_seconds)
     current_words = 0
 
-    for s, pause in sentence_records:
+    def _flush_paragraph(items):
+        if line_per_sentence:
+            return "\n".join(_prefix(ts, _clean(s)) for s, ts in items)
+        joined = _clean(join_sentences([s for s, _ in items], line_per_sentence=False))
+        return _prefix(items[0][1], joined)
+
+    for s, pause, start_ts in sentence_records:
         w_count = count_words_or_chars(s)
-        current_para.append(s)
+        current_para.append((s, start_ts))
         current_words += w_count
         num_sents = len(current_para)
 
@@ -387,12 +417,12 @@ def format_segments_to_text(
             should_break = True
 
         if should_break:
-            paragraphs.append(join_sentences(current_para, line_per_sentence=line_per_sentence))
+            paragraphs.append(_flush_paragraph(current_para))
             current_para = []
             current_words = 0
 
     if current_para:
-        paragraphs.append(join_sentences(current_para, line_per_sentence=line_per_sentence))
+        paragraphs.append(_flush_paragraph(current_para))
 
     # Standard blank line between paragraphs
     return "\n\n".join(paragraphs)
@@ -436,6 +466,7 @@ def transcribe_file(
     pause_comma: float = 0.35,
     pause_period: float = 0.8,
     line_per_sentence: bool = False,
+    include_timestamps: bool = True,
     prompt: str = None,
     language: str = None,
     beam_size: int = 5,
@@ -475,7 +506,7 @@ def transcribe_file(
             pause_period=pause_period
         )
 
-        # Step 2: Format segments into sentences and paragraphs
+        # Step 2: Format segments into sentences and paragraphs (with punctuation enhancement & timestamps)
         transcript_text = format_segments_to_text(
             punctuated_segments,
             format_mode=format_mode,
@@ -484,11 +515,10 @@ def transcribe_file(
             max_sentences=max_sentences,
             max_words=max_words,
             pause_threshold=pause_threshold,
-            line_per_sentence=line_per_sentence
+            line_per_sentence=line_per_sentence,
+            include_timestamps=include_timestamps,
+            enhance_punctuation=True,
         )
-
-        # Step 3: Enhance punctuation across text (introductory commas, conjunction separators, capitalization)
-        transcript_text = enhance_text_punctuation(transcript_text)
 
         # Ensure parent directory exists
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -520,6 +550,7 @@ def process_videos(
     pause_comma: float = 0.35,
     pause_period: float = 0.8,
     line_per_sentence: bool = False,
+    include_timestamps: bool = True,
     prompt: str = None,
     language: str = None,
     beam_size: int = 5,
@@ -577,6 +608,7 @@ def process_videos(
             pause_comma=pause_comma,
             pause_period=pause_period,
             line_per_sentence=line_per_sentence,
+            include_timestamps=include_timestamps,
             prompt=prompt,
             language=language,
             beam_size=beam_size,
@@ -705,6 +737,11 @@ def parse_args():
         help="Within each paragraph, put each sentence on its own line (paragraphs still separated by blank line)"
     )
     parser.add_argument(
+        "--no-timestamps",
+        action="store_true",
+        help="Omit [MM:SS] / [H:MM:SS] timestamps from the transcript output"
+    )
+    parser.add_argument(
         "--words-per-paragraph",
         type=int,
         default=75,
@@ -822,6 +859,7 @@ if __name__ == "__main__":
         pause_comma=args.pause_comma,
         pause_period=args.pause_period,
         line_per_sentence=args.line_per_sentence,
+        include_timestamps=not args.no_timestamps,
         prompt=args.prompt,
         language=args.language,
         vad_filter=not args.no_vad,

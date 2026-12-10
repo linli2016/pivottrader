@@ -1,33 +1,24 @@
-# PivotTrader Configuration
-
-# Active Database configuration
 database:
-  db_path: "data.db"
-
-# Data Provider Configuration (Toggle between: "YFINANCE" or "IBKR")
-provider:
-  selected: "YFINANCE"
-  price_provider: "YFINANCE"  # Use "YFINANCE" for fast daily bar downloads, or "IBKR"
-  ibkr:
-    host: "127.0.0.1"
-    port: 7496  # Matches active TWS socket setting
-    client_id: 1
-
-# Universe Filtering Constraints (US Liquids)
-universe_rules:
-  min_price: 5.00
-  min_volume_sma_50: 100000
-  min_dollar_volume_50d: 10000000.0
-  history_lookback_years: 15
-  exchanges:
-    - "NYSE"
-    - "NASDAQ"
-
-
-# Relative Strength (RS) Criteria
-momentum_filters:
-  min_rs_percentile: 70  # Minervini baseline (top 30% of relative strength score)
-
-# Fundamental Acceleration Criteria
+  db_path: data.db
 fundamental_filters:
-  min_eps_growth_qoq: 20  # Minimum QoQ EPS growth percentage
+  min_eps_growth_qoq: 20
+momentum_filters:
+  min_rs_percentile: 70
+provider:
+  alpaca:
+    api_key: PKRHQWNHRZA6FKNJYZCOYK5PVI
+    api_secret: HhWAHFij5ejBVXS3ZdZVLmLSHCUzXqzVruqrrtuFtGVE
+  ibkr:
+    client_id: 1
+    host: 127.0.0.1
+    port: 7496
+  price_provider: YFINANCE
+  selected: YFINANCE
+universe_rules:
+  exchanges:
+  - NYSE
+  - NASDAQ
+  history_lookback_years: 15
+  min_dollar_volume_50d: 10000000.0
+  min_price: 5.0
+  min_volume_sma_50: 100000

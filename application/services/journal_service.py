@@ -683,6 +683,17 @@ class JournalService:
                 "INSERT OR REPLACE INTO journal_meta (key, value) VALUES ('last_sync', ?)",
                 [json.dumps(result)],
             )
+
+        # Auto-sync IBKR trades into Trade Study ("My Trades")
+        try:
+            from application.services.trade_study_service import trade_study_service
+            journal_trades = self.get_trades(include_ignored=False)
+            result["trade_study_sync"] = trade_study_service.sync_from_journal_trades(
+                journal_trades, trader_label="My Trades"
+            )
+        except Exception as e:
+            logger.warning(f"Failed to auto-sync IBKR trades into Trade Study: {e}")
+
         return result
 
     def sync_from_flex(self, target_query_id: Optional[str] = None,
@@ -806,6 +817,17 @@ class JournalService:
                 "INSERT OR REPLACE INTO journal_meta (key, value) VALUES ('last_sync', ?)",
                 [json.dumps(result)],
             )
+
+        # Auto-sync IBKR trades into Trade Study ("My Trades")
+        try:
+            from application.services.trade_study_service import trade_study_service
+            journal_trades = self.get_trades(include_ignored=False)
+            result["trade_study_sync"] = trade_study_service.sync_from_journal_trades(
+                journal_trades, trader_label="My Trades"
+            )
+        except Exception as e:
+            logger.warning(f"Failed to auto-sync IBKR trades into Trade Study: {e}")
+
         return result
 
     def get_last_sync(self) -> Optional[Dict[str, Any]]:

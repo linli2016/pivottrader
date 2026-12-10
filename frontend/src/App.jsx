@@ -11,6 +11,7 @@ const SqlConsoleTab = lazy(() => import('./components/SqlConsoleTab'));
 const SetupsAndRulesTab = lazy(() => import('./components/SetupsAndRulesTab'));
 const ModelBookTab = lazy(() => import('./components/ModelBookTab'));
 const StudyLabTab = lazy(() => import('./components/StudyLabTab'));
+const TradeStudyTab = lazy(() => import('./components/TradeStudyTab'));
 const LearnTab = lazy(() => import('./components/LearnTab'));
 const JournalTab = lazy(() => import('./components/JournalTab'));
 import { api, API_BASE } from './utils/api';
@@ -722,6 +723,18 @@ function App() {
                 </div>
               </li>
 
+              {/* Trade Study */}
+              <li
+                className={`nav-item ${activeTab === 'trade-study' ? 'active' : ''}`}
+                onClick={() => setActiveTab('trade-study')}
+                title="Trade Study (Stream Trade Log: Daily / 30m / 5m + Video)"
+              >
+                <div className="nav-item-content">
+                  <span className="nav-icon">🎬</span>
+                  <span className="nav-label">Trade Study</span>
+                </div>
+              </li>
+
               {/* Model Book */}
               <li
                 className={`nav-item ${activeTab === 'model-book' ? 'active' : ''}`}
@@ -906,6 +919,12 @@ function App() {
               fetchWatchlists={fetchWatchlists}
               setupsConfig={setupsConfig}
             />
+          </Suspense>
+        )}
+
+        {activeTab === 'trade-study' && (
+          <Suspense fallback={<div className="tab-loading-spinner" style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>Loading Trade Study...</div>}>
+            <TradeStudyTab />
           </Suspense>
         )}
 

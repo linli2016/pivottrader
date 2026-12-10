@@ -36,6 +36,8 @@ const MultiTimeframeChart = forwardRef(function MultiTimeframeChart({
   showSymbol = null,
   drawings = null,
   onDrawingsChange = null,
+  showPriceLine = true,
+  customBottomCharts = null,
 }, ref) {
   const [isResizing, setIsResizing] = useState(false);
   const [isResizingSpy, setIsResizingSpy] = useState(false);
@@ -379,6 +381,7 @@ const MultiTimeframeChart = forwardRef(function MultiTimeframeChart({
                   showRsLine={showRsLine}
                   showEarnings={showEarnings}
                   showSymbol={showSymbol}
+                  showPriceLine={showPriceLine}
                   drawings={drawings}
                   onDrawingsChange={onDrawingsChange}
                   onVisibleLogicalRangeChange={handleDailyVisibleRangeChange}
@@ -396,7 +399,7 @@ const MultiTimeframeChart = forwardRef(function MultiTimeframeChart({
                   onDoubleClick={handleResetTopPct}
                 />
 
-                {/* Bottom Split: Monthly (Left) & Weekly (Right) */}
+                {/* Bottom Split: Custom (e.g. 30m/5m) or Default Monthly (Left) & Weekly (Right) */}
                 <div
                   style={{
                     flex: `${100 - multiChartTopPct} 1 0%`,
@@ -407,14 +410,18 @@ const MultiTimeframeChart = forwardRef(function MultiTimeframeChart({
                     pointerEvents: anyResizing ? 'none' : 'auto',
                   }}
                 >
-                  <BottomCharts
-                    data={data}
-                    symbol={symbol}
-                    companyName={companyName}
-                    asOfDate={asOfPositionRatio ? asOfDate : null}
-                    asOfPositionRatio={asOfPositionRatio}
-                    isResizing={anyResizing}
-                  />
+                  {customBottomCharts ? (
+                    customBottomCharts
+                  ) : (
+                    <BottomCharts
+                      data={data}
+                      symbol={symbol}
+                      companyName={companyName}
+                      asOfDate={asOfPositionRatio ? asOfDate : null}
+                      asOfPositionRatio={asOfPositionRatio}
+                      isResizing={anyResizing}
+                    />
+                  )}
                 </div>
               </>
             )}

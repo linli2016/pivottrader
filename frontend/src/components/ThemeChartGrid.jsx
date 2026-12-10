@@ -204,7 +204,7 @@ function MiniStockChartCard({
 
     if (emaFast.length > 0) {
       const sFast = chart.addSeries(LineSeries, {
-        color: '#38bdf8',
+        color: 'rgba(56, 189, 248, 0.7)',
         lineWidth: 1.25,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -215,7 +215,7 @@ function MiniStockChartCard({
 
     if (emaMed.length > 0) {
       const sMed = chart.addSeries(LineSeries, {
-        color: '#f59e0b',
+        color: 'rgba(245, 158, 11, 0.7)',
         lineWidth: 1.25,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -226,7 +226,7 @@ function MiniStockChartCard({
 
     if (smaSlow.length > 0) {
       const sSlow = chart.addSeries(LineSeries, {
-        color: '#a855f7',
+        color: 'rgba(255, 215, 64, 0.7)',
         lineWidth: 1.25,
         priceLineVisible: false,
         lastValueVisible: false,

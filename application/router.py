@@ -29,6 +29,7 @@ from application.routers.stocks import (
 )
 from application.routers.model_book import router as model_book_router
 from application.routers.journal import router as journal_router
+from application.routers.trade_study import router as trade_study_router
 
 logger = logging.getLogger("pivottrader.api")
 router = APIRouter()
@@ -36,6 +37,7 @@ router.include_router(watchlists_router)
 router.include_router(stocks_router)
 router.include_router(model_book_router)
 router.include_router(journal_router)
+router.include_router(trade_study_router)
 
 ROUTER_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(ROUTER_DIR)
