@@ -67,7 +67,7 @@ export default function DashboardTab({
   fetchSyncStatus,
   fetchSummary,
   setActiveTab,
-  tradingDates = [],
+  tradingDates,
   // Subpage controls
   subpage,
   onSubpageChange,
@@ -114,16 +114,16 @@ export default function DashboardTab({
   const isSyncing = syncStatus?.status === 'running';
 
   useEffect(() => {
-    if (tradingDates && tradingDates.length > 0) {
-      setAvailableDates(tradingDates);
-    } else {
-      fetch(`${API_BASE}/api/trading-dates`)
-        .then(res => (res.ok ? res.json() : []))
-        .then(dates => {
-          if (Array.isArray(dates) && dates.length > 0) setAvailableDates(dates);
-        })
-        .catch(() => {});
+    if (Array.isArray(tradingDates)) {
+      if (tradingDates.length > 0) setAvailableDates(tradingDates);
+      return;
     }
+    fetch(`${API_BASE}/api/trading-dates`)
+      .then(res => (res.ok ? res.json() : []))
+      .then(dates => {
+        if (Array.isArray(dates) && dates.length > 0) setAvailableDates(dates);
+      })
+      .catch(() => {});
   }, [tradingDates]);
 
   const todayStr = new Date().toLocaleDateString('en-CA');
@@ -170,6 +170,26 @@ export default function DashboardTab({
           fetch(`${API_BASE}/api/market/pulse/history${pParam}`)
             .then(r => (r.ok ? r.json() : []))
             .then(hist => { if (Array.isArray(hist)) setPulseHistory(hist); })
+            .catch(() => {});
+        }
+        // Asynchronously hydrate live cross-asset quotes (VIX, US10Y, GOLD, BTC) without blocking initial dashboard render
+        if (!selectedDate) {
+          fetch(`${API_BASE}/api/market/cross-asset`)
+            .then(r => (r.ok ? r.json() : null))
+            .then(liveCross => {
+              if (Array.isArray(liveCross) && liveCross.length > 0) {
+                setMarketData(prev => {
+                  if (!prev || !prev.summary) return prev;
+                  return {
+                    ...prev,
+                    summary: {
+                      ...prev.summary,
+                      cross_asset: liveCross
+                    }
+                  };
+                });
+              }
+            })
             .catch(() => {});
         }
       }

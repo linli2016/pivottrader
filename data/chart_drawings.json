@@ -188,15 +188,6 @@
       "fontSize": 12
     }
   ],
-  "GTLB": [
-    {
-      "id": "avwap_1794681384316",
-      "type": "avwap",
-      "anchorTime": "2026-09-02",
-      "color": "#f59e0b",
-      "width": 2
-    }
-  ],
   "HIPO": [
     {
       "id": "line_1794682017360_hohud",

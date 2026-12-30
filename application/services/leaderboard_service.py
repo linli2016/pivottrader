@@ -76,7 +76,8 @@ class LeaderboardService:
         max_dist_high: float = 10.0,
         sector: Optional[str] = None,
         industry: Optional[str] = None,
-        theme: Optional[str] = None
+        theme: Optional[str] = None,
+        include_all_group_stocks: bool = False
     ) -> Dict[str, Any]:
         """
         Executes Boards Playbook query:
@@ -700,11 +701,44 @@ class LeaderboardService:
                 theme_map = {}
                 unmapped_count = 0
 
+                # Active universe member counts per sector / industry / theme on actual_date_str (zero lookahead)
+                sec_total_members: Dict[str, int] = defaultdict(int)
+                ind_total_members: Dict[tuple, int] = defaultdict(int)
+                theme_total_members: Dict[str, int] = defaultdict(int)
+                universe_member_rows = conn.execute("""
+                    SELECT d.symbol,
+                           COALESCE(s.sector, 'Unassigned') as sector,
+                           COALESCE(s.industry, 'Unassigned') as industry
+                    FROM daily_bars d
+                    JOIN symbols s ON d.symbol = s.symbol
+                    WHERE d.date = CAST(? AS DATE)
+                      AND (s.asset_type IS NULL OR UPPER(s.asset_type) NOT LIKE '%ETF%')
+                      AND (s.industry IS NULL OR UPPER(s.industry) NOT LIKE '%ETF%')
+                """, [actual_date_str]).fetchall()
+                for u_sym, u_sec, u_ind in universe_member_rows:
+                    u_sec_c = u_sec or "Unassigned"
+                    u_ind_c = u_ind or "Unassigned"
+                    sec_total_members[u_sec_c] += 1
+                    ind_total_members[(u_ind_c, u_sec_c)] += 1
+                    for th_name in sym_to_themes.get((u_sym or "").strip().upper(), []):
+                        theme_total_members[th_name] += 1
+
+                def _calc_strength_score(count: int, total_members: int, avg_rs: float, avg_ret_1m: Optional[float]):
+                    denom = max(total_members, count, 1)
+                    breadth_pct = round(count * 100.0 / denom, 1)
+                    # Bayesian-damped breadth penalizes tiny 1-stock noise and huge low-breadth groups
+                    damped_breadth = min(100.0, (count / (denom + 3.0)) * 100.0 * 2.5)
+                    rs_comp = max(0.0, min(100.0, float(avg_rs or 0.0)))
+                    mom_comp = max(0.0, min(100.0, float(avg_ret_1m or 0.0) * 2.0))
+                    strength_score = round(0.45 * damped_breadth + 0.30 * rs_comp + 0.25 * mom_comp, 1)
+                    return denom, breadth_pct, strength_score
+
                 for s in all_stocks:
                     sym_upper = (s.get("symbol") or "").strip().upper()
                     stock_themes = sym_to_themes.get(sym_upper, [])
                     s["themes"] = stock_themes
                     s["theme"] = stock_themes[0] if stock_themes else None
+                    s["is_board_qualified"] = True
 
                     if s["rs_rank"] < min_rs:
                         continue
@@ -714,6 +748,8 @@ class LeaderboardService:
                     ind_name = s["industry"]
                     dist = float(s["dist_from_52w_high"]) if s["dist_from_52w_high"] is not None else 0.0
                     days = int(s["days_at_highs"]) if s["days_at_highs"] is not None else 0
+                    rs_val = float(s["rs_rank"]) if s["rs_rank"] is not None else 0.0
+                    r1m_val = float(s["ret_1m"]) if s.get("ret_1m") is not None else None
 
                     stock_item = {
                         "symbol": s["symbol"],
@@ -733,12 +769,19 @@ class LeaderboardService:
                             "count": 0,
                             "total_dist": 0.0,
                             "total_days": 0,
+                            "total_rs": 0.0,
+                            "ret_1m_sum": 0.0,
+                            "ret_1m_cnt": 0,
                             "industries": {},
                             "top_stocks": []
                         }
                     sec_map[sec_name]["count"] += 1
                     sec_map[sec_name]["total_dist"] += dist
                     sec_map[sec_name]["total_days"] += days
+                    sec_map[sec_name]["total_rs"] += rs_val
+                    if r1m_val is not None:
+                        sec_map[sec_name]["ret_1m_sum"] += r1m_val
+                        sec_map[sec_name]["ret_1m_cnt"] += 1
 
                     if ind_name not in sec_map[sec_name]["industries"]:
                         sec_map[sec_name]["industries"][ind_name] = {
@@ -762,11 +805,18 @@ class LeaderboardService:
                             "count": 0,
                             "total_dist": 0.0,
                             "total_days": 0,
+                            "total_rs": 0.0,
+                            "ret_1m_sum": 0.0,
+                            "ret_1m_cnt": 0,
                             "top_stocks": []
                         }
                     ind_map[ind_key]["count"] += 1
                     ind_map[ind_key]["total_dist"] += dist
                     ind_map[ind_key]["total_days"] += days
+                    ind_map[ind_key]["total_rs"] += rs_val
+                    if r1m_val is not None:
+                        ind_map[ind_key]["ret_1m_sum"] += r1m_val
+                        ind_map[ind_key]["ret_1m_cnt"] += 1
                     if len(ind_map[ind_key]["top_stocks"]) < 5:
                         ind_map[ind_key]["top_stocks"].append(stock_item)
 
@@ -779,11 +829,18 @@ class LeaderboardService:
                                 "count": 0,
                                 "total_dist": 0.0,
                                 "total_days": 0,
+                                "total_rs": 0.0,
+                                "ret_1m_sum": 0.0,
+                                "ret_1m_cnt": 0,
                                 "top_stocks": []
                             }
                         theme_map[th_name]["count"] += 1
                         theme_map[th_name]["total_dist"] += dist
                         theme_map[th_name]["total_days"] += days
+                        theme_map[th_name]["total_rs"] += rs_val
+                        if r1m_val is not None:
+                            theme_map[th_name]["ret_1m_sum"] += r1m_val
+                            theme_map[th_name]["ret_1m_cnt"] += 1
                         if len(theme_map[th_name]["top_stocks"]) < 5:
                             theme_map[th_name]["top_stocks"].append(stock_item)
 
@@ -852,6 +909,11 @@ class LeaderboardService:
                     pct = round(cnt * 100.0 / rs_qualified_count, 1)
                     avg_dist = round(-abs(data["total_dist"] / cnt), 2)
                     avg_days = int(round(data["total_days"] / cnt))
+                    avg_rs = round(data["total_rs"] / cnt, 1)
+                    avg_ret_1m = round(data["ret_1m_sum"] / data["ret_1m_cnt"], 1) if data["ret_1m_cnt"] > 0 else None
+                    total_members, breadth_pct, strength_score = _calc_strength_score(
+                        cnt, sec_total_members.get(sec_name, cnt), avg_rs, avg_ret_1m
+                    )
                     prev_5d = w1_sec_counts.get(sec_name, 0) if has_w1_velocity else None
                     delta_5d = (cnt - prev_5d) if prev_5d is not None else None
 
@@ -871,6 +933,11 @@ class LeaderboardService:
                     sector_distribution.append({
                         "sector": sec_name,
                         "count": cnt,
+                        "total_members": total_members,
+                        "breadth_pct": breadth_pct,
+                        "strength_score": strength_score,
+                        "avg_rs": avg_rs,
+                        "avg_ret_1m": avg_ret_1m,
                         "pct": pct,
                         "prev_5d_count": prev_5d,
                         "delta_5d": delta_5d,
@@ -880,7 +947,7 @@ class LeaderboardService:
                         "top_stocks": data["top_stocks"]
                     })
 
-                sector_distribution.sort(key=lambda x: x["count"], reverse=True)
+                sector_distribution.sort(key=lambda x: (-x["strength_score"], -x["count"], x["sector"]))
 
                 # Calculate Top 20 RS Leader Clusters ("Drill Deeper" institutional clustering)
                 qualified_rs_stocks = [s for s in all_stocks if s["rs_rank"] >= min_rs]
@@ -910,6 +977,11 @@ class LeaderboardService:
                     pct = round(cnt * 100.0 / rs_qualified_count, 1)
                     avg_dist = round(-abs(data["total_dist"] / cnt), 2)
                     avg_days = int(round(data["total_days"] / cnt))
+                    avg_rs = round(data["total_rs"] / cnt, 1)
+                    avg_ret_1m = round(data["ret_1m_sum"] / data["ret_1m_cnt"], 1) if data["ret_1m_cnt"] > 0 else None
+                    total_members, breadth_pct, strength_score = _calc_strength_score(
+                        cnt, ind_total_members.get((ind_name, sec_name), cnt), avg_rs, avg_ret_1m
+                    )
                     top_20_cnt = top_20_ind_counts.get(ind_name, 0)
                     prev_5d = w1_ind_counts.get((ind_name, sec_name), 0) if has_w1_velocity else None
                     delta_5d = (cnt - prev_5d) if prev_5d is not None else None
@@ -918,6 +990,11 @@ class LeaderboardService:
                         "industry": ind_name,
                         "sector": sec_name,
                         "count": cnt,
+                        "total_members": total_members,
+                        "breadth_pct": breadth_pct,
+                        "strength_score": strength_score,
+                        "avg_rs": avg_rs,
+                        "avg_ret_1m": avg_ret_1m,
                         "pct": pct,
                         "prev_5d_count": prev_5d,
                         "delta_5d": delta_5d,
@@ -927,7 +1004,7 @@ class LeaderboardService:
                         "top_stocks": data["top_stocks"]
                     })
 
-                industry_distribution.sort(key=lambda x: (x["count"], x["pct"]), reverse=True)
+                industry_distribution.sort(key=lambda x: (-x["strength_score"], -x["count"], -(x["delta_5d"] or 0), x["industry"]))
 
                 # Build theme_distribution list
                 theme_distribution = []
@@ -936,6 +1013,11 @@ class LeaderboardService:
                     pct = round(cnt * 100.0 / rs_qualified_count, 1)
                     avg_dist = round(-abs(data["total_dist"] / cnt), 2)
                     avg_days = int(round(data["total_days"] / cnt))
+                    avg_rs = round(data["total_rs"] / cnt, 1)
+                    avg_ret_1m = round(data["ret_1m_sum"] / data["ret_1m_cnt"], 1) if data["ret_1m_cnt"] > 0 else None
+                    total_members, breadth_pct, strength_score = _calc_strength_score(
+                        cnt, theme_total_members.get(th_name, cnt), avg_rs, avg_ret_1m
+                    )
                     top_20_cnt = top_20_theme_counts.get(th_name, 0)
                     prev_5d = w1_theme_counts.get(th_name, 0) if has_w1_velocity else None
                     delta_5d = (cnt - prev_5d) if prev_5d is not None else None
@@ -944,6 +1026,11 @@ class LeaderboardService:
                         "theme": th_name,
                         "description": data["description"],
                         "count": cnt,
+                        "total_members": total_members,
+                        "breadth_pct": breadth_pct,
+                        "strength_score": strength_score,
+                        "avg_rs": avg_rs,
+                        "avg_ret_1m": avg_ret_1m,
                         "pct": pct,
                         "prev_5d_count": prev_5d,
                         "delta_5d": delta_5d,
@@ -953,7 +1040,7 @@ class LeaderboardService:
                         "top_stocks": data["top_stocks"]
                     })
 
-                theme_distribution.sort(key=lambda x: (-x["count"], -(x["delta_5d"] or 0), -x["pct"], x["theme"]))
+                theme_distribution.sort(key=lambda x: (-x["strength_score"], -x["count"], -(x["delta_5d"] or 0), x["theme"]))
 
                 # Top sector concentration calculations
                 top_sector = sector_distribution[0]["sector"] if sector_distribution else "None"
@@ -991,6 +1078,246 @@ class LeaderboardService:
                     s["top_20_group_count"] = top_20_ind_counts.get(s["industry"], 0)
                     s["is_top_cluster"] = bool(s["industry"] == top_cluster_industry and top_cluster_count >= 2)
 
+                group_qualified_count = len(filtered_stocks)
+                group_total_count = group_qualified_count
+                if target_theme:
+                    group_total_count = sum(
+                        cnt for th_n, cnt in theme_total_members.items() if th_n.lower() == target_theme
+                    ) or group_qualified_count
+                elif target_industry:
+                    group_total_count = sum(
+                        cnt for (ind_n, _sec_n), cnt in ind_total_members.items() if ind_n.lower() == target_industry
+                    ) or group_qualified_count
+                elif target_sector:
+                    group_total_count = sum(
+                        cnt for sec_n, cnt in sec_total_members.items() if sec_n.lower() == target_sector
+                    ) or group_qualified_count
+
+                # 4b. When requested, expand a selected Sector/Industry/Theme to ALL active stocks in that group
+                # sorted by strength (rs_rank desc, ret_1m desc, change_pct desc), preserving board-qualified flags.
+                if include_all_group_stocks and not filter_unmapped and (target_theme or target_industry or target_sector):
+                    qualified_by_sym = {s["symbol"]: s for s in filtered_stocks}
+                    grp_where = ""
+                    grp_params: List[Any] = [actual_date_str]
+                    if target_theme:
+                        theme_syms = [
+                            sym for sym, ths in sym_to_themes.items()
+                            if any(t.lower() == target_theme for t in ths)
+                        ]
+                        if theme_syms:
+                            placeholders = ", ".join(["?"] * len(theme_syms))
+                            grp_where = f"AND UPPER(d.symbol) IN ({placeholders})"
+                            grp_params.extend(theme_syms)
+                        else:
+                            grp_where = "AND 1 = 0"
+                    elif target_industry:
+                        grp_where = "AND LOWER(COALESCE(s.industry, 'Unassigned')) = ?"
+                        grp_params.append(target_industry)
+                    elif target_sector:
+                        grp_where = "AND LOWER(COALESCE(s.sector, 'Unassigned')) = ?"
+                        grp_params.append(target_sector)
+
+                    grp_query = f"""
+                    WITH group_universe AS (
+                        SELECT
+                            d.symbol,
+                            s.name,
+                            COALESCE(s.sector, 'Unassigned') as sector,
+                            COALESCE(s.industry, 'Unassigned') as industry,
+                            s.exchange,
+                            d.close,
+                            d.volume,
+                            d.vol_50d_ma,
+                            COALESCE(d.rel_vol_50d, 0.0) as rvol,
+                            d.rs_rank,
+                            d.rs_score,
+                            d.dist_from_52w_high,
+                            d.high_52w,
+                            COALESCE(d.ema_10, te.ema_10) as ema_10,
+                            COALESCE(d.ema_20, te.ema_20) as ema_20,
+                            COALESCE(d.ema_50, te.ema_50, d.sma_50) as ema_50,
+                            COALESCE(d.atr_20d, 3.0) as atr_20d,
+                            COALESCE(d.adr_20d, 0.0) as adr_20d,
+                            COALESCE(d.dollar_vol_50d_ma, d.close * d.vol_50d_ma, 0.0) as dollar_vol_50d_ma,
+                            ROUND((d.close - COALESCE(d.ema_10, te.ema_10)) / NULLIF(d.close * (COALESCE(d.atr_20d, 3.0) / 100.0), 0), 2) as ext_atr_10ema,
+                            ROUND((d.close - COALESCE(d.ema_20, te.ema_20)) / NULLIF(d.close * (COALESCE(d.atr_20d, 3.0) / 100.0), 0), 2) as ext_atr_20ema,
+                            ROUND(d.ret_1m, 2) as ret_1m,
+                            ROUND(d.ret_3m, 2) as ret_3m,
+                            ROUND(d.ret_6m, 2) as ret_6m,
+                            ROUND(d.ret_1y, 2) as ret_1y,
+                            COALESCE(d.gap_pct, 0.0) as gap_pct
+                        FROM daily_bars d
+                        JOIN symbols s ON d.symbol = s.symbol
+                        LEFT JOIN temp_emas te ON d.symbol = te.symbol
+                        WHERE d.date = CAST(? AS DATE)
+                          AND (s.asset_type IS NULL OR UPPER(s.asset_type) NOT LIKE '%ETF%')
+                          AND (s.industry IS NULL OR UPPER(s.industry) NOT LIKE '%ETF%')
+                          {grp_where}
+                    ),
+                    prev_closes AS (
+                        SELECT b.symbol, b.close as prev_close
+                        FROM daily_bars b
+                        JOIN group_universe g ON b.symbol = g.symbol
+                        WHERE b.date = CAST(? AS DATE)
+                    ),
+                    w1_closes AS (
+                        SELECT b.symbol, b.close as w1_close
+                        FROM daily_bars b
+                        JOIN group_universe g ON b.symbol = g.symbol
+                        WHERE b.date = CAST(? AS DATE)
+                    ),
+                    ytd_closes AS (
+                        SELECT b.symbol, b.close as ytd_base_close
+                        FROM daily_bars b
+                        JOIN group_universe g ON b.symbol = g.symbol
+                        WHERE b.date = (SELECT MAX(date) FROM daily_bars WHERE date < date_trunc('year', CAST(? AS DATE)))
+                    ),
+                    ranked_history AS (
+                        SELECT
+                            b.symbol,
+                            b.dist_from_52w_high <= 10.0 as is_near_high,
+                            ROW_NUMBER() OVER (PARTITION BY b.symbol ORDER BY b.date DESC) as rn
+                        FROM daily_bars b
+                        JOIN group_universe g ON b.symbol = g.symbol
+                        WHERE b.date <= CAST(? AS DATE)
+                    ),
+                    first_break AS (
+                        SELECT symbol, MIN(rn) - 1 as days_at_highs
+                        FROM ranked_history
+                        WHERE NOT is_near_high
+                        GROUP BY symbol
+                    )
+                    SELECT
+                        g.symbol,
+                        g.name,
+                        g.sector,
+                        g.industry,
+                        g.exchange,
+                        g.close,
+                        p.prev_close,
+                        ROUND((g.close - p.prev_close) / NULLIF(p.prev_close, 0) * 100, 2) as change_pct,
+                        g.volume,
+                        g.vol_50d_ma,
+                        g.rvol,
+                        g.rs_rank,
+                        g.rs_score,
+                        g.dist_from_52w_high,
+                        g.high_52w,
+                        g.ema_10,
+                        g.ema_20,
+                        g.ema_50,
+                        g.atr_20d,
+                        g.ext_atr_10ema,
+                        g.ext_atr_20ema,
+                        COALESCE(fb.days_at_highs, 252) as days_at_highs,
+                        g.ret_1m,
+                        g.ret_3m,
+                        g.ret_6m,
+                        ROUND((g.close - y.ytd_base_close) / NULLIF(y.ytd_base_close, 0) * 100, 2) as ret_ytd,
+                        ROUND((g.close - w1.w1_close) / NULLIF(w1.w1_close, 0) * 100, 2) as ret_1w,
+                        g.gap_pct,
+                        g.ret_1y,
+                        g.adr_20d,
+                        g.dollar_vol_50d_ma
+                    FROM group_universe g
+                    LEFT JOIN prev_closes p ON g.symbol = p.symbol
+                    LEFT JOIN w1_closes w1 ON g.symbol = w1.symbol
+                    LEFT JOIN ytd_closes y ON g.symbol = y.symbol
+                    LEFT JOIN first_break fb ON g.symbol = fb.symbol
+                    ORDER BY COALESCE(g.rs_rank, -1) DESC, COALESCE(g.ret_1m, -9999) DESC, COALESCE(change_pct, -9999) DESC
+                    """
+                    grp_params.extend([prev_date_str, w1_date_str, actual_date_str, actual_date_str])
+                    grp_rows = conn.execute(grp_query, grp_params).fetchall()
+
+                    expanded_stocks = []
+                    for gr in grp_rows:
+                        gsym = gr[0]
+                        if gsym in qualified_by_sym:
+                            expanded_stocks.append(qualified_by_sym[gsym])
+                            continue
+                        g_close = round(float(gr[5]), 2) if gr[5] is not None else 0.0
+                        g_prev = round(float(gr[6]), 2) if gr[6] is not None else None
+                        g_chg = round(float(gr[7]), 2) if gr[7] is not None else 0.0
+                        g_rvol = round(float(gr[10]), 2) if gr[10] is not None else 0.0
+                        g_rs = int(gr[11]) if gr[11] is not None else 0
+                        g_ext10 = round(float(gr[19]), 2) if gr[19] is not None else 0.0
+                        g_days = int(gr[21]) if gr[21] is not None else 0
+                        g_ind = gr[3] or "Unassigned"
+                        g_themes = sym_to_themes.get((gsym or "").strip().upper(), [])
+
+                        if 30 <= g_days <= 120:
+                            g_status_days = "sweet_spot"
+                        elif g_days < 30:
+                            g_status_days = "fresh"
+                        else:
+                            g_status_days = "extended"
+
+                        if g_ext10 <= 2.0:
+                            g_status_atr = "healthy"
+                        elif g_ext10 <= 3.0:
+                            g_status_atr = "normal"
+                        else:
+                            g_status_atr = "overextended"
+
+                        g_status_rvol = "expanding" if g_rvol >= 1.2 else "normal"
+
+                        expanded_stocks.append({
+                            "symbol": gsym,
+                            "name": gr[1] or gsym,
+                            "sector": gr[2] or "Unassigned",
+                            "industry": g_ind,
+                            "exchange": gr[4] or "",
+                            "close": g_close,
+                            "prev_close": g_prev,
+                            "change_pct": g_chg,
+                            "volume": int(gr[8]) if gr[8] is not None else 0,
+                            "vol_50d_ma": round(float(gr[9]), 0) if gr[9] is not None else 0,
+                            "rvol": g_rvol,
+                            "rs_rank": g_rs,
+                            "rs_score": round(float(gr[12]), 1) if gr[12] is not None else 0.0,
+                            "dist_from_52w_high": round(float(gr[13]), 2) if gr[13] is not None else 0.0,
+                            "high_52w": round(float(gr[14]), 2) if gr[14] is not None else 0.0,
+                            "ema_10": round(float(gr[15]), 2) if gr[15] is not None else None,
+                            "ema_20": round(float(gr[16]), 2) if gr[16] is not None else None,
+                            "ema_50": round(float(gr[17]), 2) if gr[17] is not None else None,
+                            "atr_20d": round(float(gr[18]), 2) if gr[18] is not None else 0.0,
+                            "adr_20d": round(float(gr[29]), 2) if gr[29] is not None else None,
+                            "dollar_vol_50d_ma": round(float(gr[30]), 0) if gr[30] is not None else None,
+                            "ext_atr_10ema": g_ext10,
+                            "ext_atr_20ema": round(float(gr[20]), 2) if gr[20] is not None else 0.0,
+                            "days_at_highs": g_days,
+                            "ret_1w": round(float(gr[26]), 2) if gr[26] is not None else None,
+                            "ret_1m": round(float(gr[22]), 2) if gr[22] is not None else None,
+                            "ret_3m": round(float(gr[23]), 2) if gr[23] is not None else None,
+                            "ret_6m": round(float(gr[24]), 2) if gr[24] is not None else None,
+                            "ret_1y": round(float(gr[28]), 2) if gr[28] is not None else None,
+                            "ret_ytd": round(float(gr[25]), 2) if gr[25] is not None else None,
+                            "gap_pct": round(float(gr[27]), 2) if gr[27] is not None else 0.0,
+                            "rs_line": None,
+                            "is_rs_52w_high": False,
+                            "is_rs_blue_dot": False,
+                            "is_rs_ath": False,
+                            "status_days": g_status_days,
+                            "status_atr": g_status_atr,
+                            "status_rvol": g_status_rvol,
+                            "themes": g_themes,
+                            "theme": g_themes[0] if g_themes else None,
+                            "is_board_qualified": False,
+                            "top_20_group_count": top_20_ind_counts.get(g_ind, 0),
+                            "is_top_cluster": bool(g_ind == top_cluster_industry and top_cluster_count >= 2)
+                        })
+
+                    expanded_stocks.sort(
+                        key=lambda s: (
+                            s.get("rs_rank") if s.get("rs_rank") is not None else -1,
+                            s.get("ret_1m") if s.get("ret_1m") is not None else -9999.0,
+                            s.get("change_pct") if s.get("change_pct") is not None else -9999.0,
+                        ),
+                        reverse=True,
+                    )
+                    filtered_stocks = expanded_stocks
+                    group_total_count = len(expanded_stocks)
+
                 # 5. Summary metrics on filtered stocks
                 days_list = [s["days_at_highs"] for s in filtered_stocks]
                 median_days = int(sorted(days_list)[len(days_list) // 2]) if days_list else 0
@@ -1009,6 +1336,9 @@ class LeaderboardService:
                     "board_description": board_description,
                     "total_candidates": len(filtered_stocks),
                     "total_universe_qualified": rs_qualified_count,
+                    "group_qualified_count": group_qualified_count,
+                    "group_total_count": group_total_count,
+                    "include_all_group_stocks": bool(include_all_group_stocks),
                     "total_sectors": len(sector_distribution),
                     "total_industries": len(industry_distribution),
                     "total_themes": len(theme_distribution),

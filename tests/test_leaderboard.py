@@ -141,6 +141,43 @@ class TestLeaderboardService(IsolatedDatabaseTestCase):
         for s in res_both["stocks"]:
             self.assertEqual(s["industry"].lower(), first_ind.lower())
 
+    def test_strength_score_sorting_and_all_in_group_expansion(self):
+        base_res = self.service.get_leaderboard(target_date=self.test_date, board="near_52w_high", min_rs=80)
+        inds = base_res["industry_distribution"]
+        self.assertGreater(len(inds), 1)
+        for item in inds:
+            self.assertIn("strength_score", item)
+            self.assertIn("breadth_pct", item)
+            self.assertIn("total_members", item)
+            self.assertGreaterEqual(item["total_members"], item["count"])
+        # Verify sorted descending by strength_score
+        for i in range(len(inds) - 1):
+            self.assertGreaterEqual(inds[i]["strength_score"], inds[i + 1]["strength_score"])
+
+        # Pick an industry and verify include_all_group_stocks expands & sorts by RS strength
+        target_ind = inds[0]["industry"]
+        res_qual = self.service.get_leaderboard(
+            target_date=self.test_date, board="near_52w_high", min_rs=80,
+            industry=target_ind, include_all_group_stocks=False
+        )
+        res_all = self.service.get_leaderboard(
+            target_date=self.test_date, board="near_52w_high", min_rs=80,
+            industry=target_ind, include_all_group_stocks=True
+        )
+        self.assertGreaterEqual(len(res_all["stocks"]), len(res_qual["stocks"]))
+        self.assertEqual(res_all["summary"]["group_qualified_count"], len(res_qual["stocks"]))
+        self.assertEqual(res_all["summary"]["group_total_count"], len(res_all["stocks"]))
+
+        # Qualified stocks should be flagged is_board_qualified=True
+        qual_syms = {s["symbol"] for s in res_qual["stocks"]}
+        for s in res_all["stocks"]:
+            self.assertEqual(s["industry"].lower(), target_ind.lower())
+            self.assertEqual(s["is_board_qualified"], s["symbol"] in qual_syms)
+
+        # Verify sorted by rs_rank descending
+        for i in range(len(res_all["stocks"]) - 1):
+            self.assertGreaterEqual(res_all["stocks"][i]["rs_rank"], res_all["stocks"][i + 1]["rs_rank"])
+
 
 if __name__ == "__main__":
     unittest.main()

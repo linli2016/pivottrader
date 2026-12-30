@@ -508,11 +508,26 @@ function TradeDetail({
   const [notes, setNotes] = useState(trade.notes || '');
   const [mistakes, setMistakes] = useState(trade.mistakes || '');
   const [isEditingNotes, setIsEditingNotes] = useState(false);
-  const [inspectorTab, setInspectorTab] = useState('journal');
+  const [inspectorTab, setInspectorTab] = useState(trade.status === 'OPEN' ? 'exit-plan' : 'journal');
   const [tagsText, setTagsText] = useState((trade.tags || []).join(', '));
   const [initialStop, setInitialStop] = useState(
     trade.initial_stop !== null && trade.initial_stop !== undefined ? String(trade.initial_stop) : ''
   );
+  const baseQty = trade.status === 'OPEN'
+    ? Number(trade.open_qty || trade.max_position || trade.entry_qty || 0)
+    : Number(trade.max_position || trade.entry_qty || 0);
+  const defaultTrimQty = baseQty >= 2 ? Math.max(1, Math.min(baseQty - 1, Math.round(baseQty / 3))) : baseQty;
+  const defaultEstFees = (() => {
+    const paid = Math.abs(Number(trade.commission || 0));
+    const execCount = Number(trade.num_executions || 1);
+    if (trade.status === 'OPEN') {
+      const perOrder = execCount > 0 && paid > 0 ? paid / execCount : 1.01;
+      return Number((paid + 2 * Math.max(perOrder, 1.0)).toFixed(2));
+    }
+    return Number((paid > 0 ? paid : 3.03).toFixed(2));
+  })();
+  const [trimQtyInput, setTrimQtyInput] = useState(defaultTrimQty > 0 ? String(defaultTrimQty) : '');
+  const [estFeesInput, setEstFeesInput] = useState(String(defaultEstFees));
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null);
   const [prices, setPrices] = useState([]);
@@ -606,6 +621,107 @@ function TradeDetail({
       }
     }
   }
+
+  // Compute 20-day ADR% as of entry date (matches backend momentum.py formula)
+  const adr20 = useMemo(() => {
+    if (!prices || prices.length === 0) return null;
+    const cutoff = trade.open_date || null;
+    let eligible = cutoff ? prices.filter((b) => b.date <= cutoff) : prices;
+    if (eligible.length < 5) eligible = prices;
+    const win = eligible.slice(-20);
+    let sum = 0;
+    let cnt = 0;
+    for (const b of win) {
+      if (b.high > 0 && b.low > 0) {
+        sum += ((b.high / b.low) - 1) * 100;
+        cnt += 1;
+      }
+    }
+    return cnt > 0 ? sum / cnt : null;
+  }, [prices, trade.open_date]);
+
+  // Exit Plan / Trim & Free-Roll calculation (handles both LONG and SHORT)
+  const exitPlan = useMemo(() => {
+    const entry = Number(trade.avg_entry || 0);
+    const totalQ = baseQty;
+    if (!entry || entry <= 0 || !totalQ || totalQ <= 0) return null;
+    const rawTrim = parseFloat(trimQtyInput);
+    const q1 = !isNaN(rawTrim) && rawTrim > 0 ? Math.min(rawTrim, totalQ) : 0;
+    const q2 = Math.max(0, totalQ - q1);
+    const rawFees = parseFloat(estFeesInput);
+    const fees = !isNaN(rawFees) && rawFees >= 0 ? rawFees : 0;
+    const dir = trade.direction === 'SHORT' ? -1 : 1;
+    const hasR = riskPerShare !== null && riskPerShare > 1e-9;
+
+    if (q1 <= 0) {
+      return { entry, totalQ, q1: 0, q2: totalQ, fees, dir, hasR, adr20 };
+    }
+
+    // Scale recommended first-trim R target by stop tightness relative to 20d ADR%
+    const stopAdrRatio = (hasR && riskPct !== null && adr20 && adr20 > 0) ? riskPct / adr20 : null;
+    let recMult = 3;
+    let tightnessLabel = 'Standard stop';
+    if (stopAdrRatio !== null) {
+      if (stopAdrRatio < 0.30) {
+        recMult = 5;
+        tightnessLabel = 'Ultra-tight stop';
+      } else if (stopAdrRatio < 0.45) {
+        recMult = 4;
+        tightnessLabel = 'Tight stop';
+      }
+    }
+
+    // 1. Recommended First Trim (scaled by stop tightness; move stop on q2 -> Entry E)
+    const recPrice = hasR ? entry + dir * recMult * riskPerShare : null;
+    const recPct = recPrice !== null ? ((recPrice - entry) / entry) * 100 * dir : null;
+    const recAdrMult = (recPct !== null && adr20 && adr20 > 0) ? recPct / adr20 : null;
+    const recNetLocked = hasR ? q1 * recMult * riskPerShare - fees : null;
+    const recNetR = (recNetLocked !== null && riskTotal && riskTotal > 1e-9) ? recNetLocked / riskTotal : null;
+
+    // 2. True Free-Roll Trim: keep original stop S0 on remaining q2 -> total trade breaks even if S0 hit
+    const freeRollPrice = hasR && q2 > 0
+      ? entry + dir * ((q2 * riskPerShare + fees) / q1)
+      : null;
+    const freeRollPct = freeRollPrice !== null ? ((freeRollPrice - entry) / entry) * 100 * dir : null;
+    const freeRollR = hasR && q2 > 0 ? ((q2 * riskPerShare + fees) / q1) / riskPerShare : null;
+
+    // 3. R-Multiple targets (+2R, +3R, +4R, +5R)
+    const rTargets = hasR
+      ? [2, 3, 4, 5].map((mult) => {
+          const price = entry + dir * mult * riskPerShare;
+          const pct = ((price - entry) / entry) * 100 * dir;
+          const adrMult = adr20 && adr20 > 0 ? pct / adr20 : null;
+          const netIfStopAtEntry = q1 * mult * riskPerShare - fees;
+          const netR = riskTotal && riskTotal > 1e-9 ? netIfStopAtEntry / riskTotal : null;
+          return { mult, price, pct, adrMult, netIfStopAtEntry, netR };
+        })
+      : [];
+
+    return {
+      entry,
+      totalQ,
+      q1,
+      q2,
+      trimPct: (q1 / totalQ) * 100,
+      trailPct: (q2 / totalQ) * 100,
+      fees,
+      dir,
+      hasR,
+      adr20,
+      stopAdrRatio,
+      recMult,
+      tightnessLabel,
+      recPrice,
+      recPct,
+      recAdrMult,
+      recNetLocked,
+      recNetR,
+      freeRollPrice,
+      freeRollPct,
+      freeRollR,
+      rTargets,
+    };
+  }, [trade.avg_entry, trade.direction, baseQty, trimQtyInput, estFeesInput, riskPerShare, riskPct, riskTotal, adr20]);
 
   const tradePriceLines = useMemo(() => {
     const effectiveStop = validStop ? parsedStop : (trade.initial_stop ? Number(trade.initial_stop) : null);
@@ -954,7 +1070,7 @@ function TradeDetail({
             )}
           </div>
 
-          {/* Inspector Section Tabs: Journal vs Executions */}
+          {/* Inspector Section Tabs: Journal vs Exit Plan vs Executions */}
           <div className="jr-td-tabs" role="tablist" aria-label="Trade details sections">
             <button
               type="button"
@@ -964,6 +1080,15 @@ function TradeDetail({
               onClick={() => setInspectorTab('journal')}
             >
               Notes &amp; Review
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={inspectorTab === 'exit-plan'}
+              className={`jr-td-tab ${inspectorTab === 'exit-plan' ? 'active' : ''}`}
+              onClick={() => setInspectorTab('exit-plan')}
+            >
+              Exit Plan
             </button>
             <button
               type="button"
@@ -1074,6 +1199,178 @@ function TradeDetail({
                   </div>
                 )}
               </div>
+            </div>
+          ) : inspectorTab === 'exit-plan' ? (
+            <div className="jr-td-tab-body jr-td-exitplan-body custom-scrollbar">
+              {!exitPlan ? (
+                <div className="jr-empty">Entry price and share quantity are required to compute an exit plan.</div>
+              ) : (
+                <>
+                  {/* Split Controls */}
+                  <div className="jr-ep-controls">
+                    <div className="jr-ep-presets-row">
+                      <span className="jr-metric-lbl">Trim Split ({fmtQty(exitPlan.totalQ)} sh)</span>
+                      <div className="jr-ep-preset-chips">
+                        {[
+                          { label: '25%', frac: 0.25 },
+                          { label: '1/3', frac: 1 / 3 },
+                          { label: '50%', frac: 0.5 },
+                        ].map(({ label, frac }) => {
+                          const targetQ = exitPlan.totalQ >= 2
+                            ? Math.max(1, Math.min(exitPlan.totalQ - 1, Math.round(exitPlan.totalQ * frac)))
+                            : exitPlan.totalQ;
+                          const isActive = Math.abs(exitPlan.q1 - targetQ) < 1e-6;
+                          return (
+                            <button
+                              key={label}
+                              type="button"
+                              className={`chip-filter jr-ep-chip ${isActive ? 'active' : ''}`}
+                              onClick={() => setTrimQtyInput(String(targetQ))}
+                              title={`Trim ${targetQ} of ${fmtQty(exitPlan.totalQ)} shares`}
+                            >
+                              {label} ({targetQ})
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="jr-ep-inputs-row">
+                      <label className="jr-ep-field">
+                        <span className="jr-metric-lbl">Trim Qty</span>
+                        <input
+                          type="number"
+                          min="0"
+                          max={exitPlan.totalQ}
+                          step="1"
+                          className="jr-input jr-stop-input-compact"
+                          value={trimQtyInput}
+                          onChange={(e) => setTrimQtyInput(e.target.value)}
+                        />
+                      </label>
+                      <div className="jr-ep-field">
+                        <span className="jr-metric-lbl">Trail Qty</span>
+                        <span className="jr-ep-static-val">
+                          {fmtQty(exitPlan.q2)} sh{exitPlan.totalQ > 0 ? ` (${Math.round(exitPlan.trailPct || 0)}%)` : ''}
+                        </span>
+                      </div>
+                      <label className="jr-ep-field">
+                        <span className="jr-metric-lbl" title="Total commissions for Entry + Trim + Final Exit">Total Fees ($)</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          className="jr-input jr-stop-input-compact"
+                          value={estFeesInput}
+                          onChange={(e) => setEstFeesInput(e.target.value)}
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  {exitPlan.q1 > 0 && (
+                    <>
+                      {exitPlan.hasR ? (
+                        <>
+                          {/* Recommended First Trim (scaled by stop tightness) + True Free-Roll */}
+                          <div className="jr-ep-cards">
+                            <div className="jr-ep-card jr-ep-card-accent">
+                              <div className="jr-ep-card-head">
+                                <span className="jr-ep-card-title">
+                                  Recommended Trim ({exitPlan.tightnessLabel})
+                                </span>
+                                <span className="jr-ep-r-badge jr-ep-r-badge-accent">+{exitPlan.recMult}R</span>
+                              </div>
+                              <div className="jr-ep-card-price">
+                                ${fmtNum(exitPlan.recPrice, 2)}
+                                <span className="jr-ep-card-pct jr-pos">
+                                  (+{exitPlan.recPct.toFixed(2)}%
+                                  {exitPlan.recAdrMult !== null ? ` · ${exitPlan.recAdrMult.toFixed(1)}x ADR` : ''})
+                                </span>
+                              </div>
+                              <div className="jr-ep-card-sub">
+                                {exitPlan.stopAdrRatio !== null ? (
+                                  <>
+                                    Stop is <b>{exitPlan.stopAdrRatio.toFixed(2)}x ADR</b> ({exitPlan.adr20.toFixed(1)}% 20d ADR) → trim <b>{fmtQty(exitPlan.q1)} sh</b> here &amp; move stop to <b>${fmtNum(exitPlan.entry, 2)}</b>.
+                                  </>
+                                ) : (
+                                  <>
+                                    Trim <b>{fmtQty(exitPlan.q1)} sh</b> here &amp; move stop to <b>${fmtNum(exitPlan.entry, 2)}</b>.
+                                  </>
+                                )}{' '}
+                                Locks <b className={exitPlan.recNetLocked >= 0 ? 'jr-pos' : 'jr-neg'}>
+                                  {fmtMoney(exitPlan.recNetLocked)}
+                                  {exitPlan.recNetR !== null ? ` (${exitPlan.recNetR >= 0 ? '+' : ''}${exitPlan.recNetR.toFixed(2)}R)` : ''}
+                                </b> net after fees.
+                              </div>
+                            </div>
+
+                            {exitPlan.freeRollPrice !== null && (
+                              <div className="jr-ep-card">
+                                <div className="jr-ep-card-head">
+                                  <span className="jr-ep-card-title">True Free-Roll (Keep Stop ${fmtNum(parsedStop, 2)})</span>
+                                  <span className="jr-ep-r-badge">+{exitPlan.freeRollR.toFixed(2)}R</span>
+                                </div>
+                                <div className="jr-ep-card-price">
+                                  ${fmtNum(exitPlan.freeRollPrice, 2)}
+                                  <span className="jr-ep-card-pct jr-pos">
+                                    (+{exitPlan.freeRollPct.toFixed(2)}%)
+                                  </span>
+                                </div>
+                                <div className="jr-ep-card-sub">
+                                  Trim {fmtQty(exitPlan.q1)} sh here → leave {fmtQty(exitPlan.q2)} sh at original stop <b>${fmtNum(parsedStop, 2)}</b> with $0 net risk.
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* R-Multiple Partial Profit Targets */}
+                          <div className="jr-ep-targets">
+                            <span className="jr-metric-lbl">Partial Trim Targets (Stop → Entry ${fmtNum(exitPlan.entry, 2)})</span>
+                            <table className="data-table compact-table jr-ep-table">
+                              <thead>
+                                <tr>
+                                  <th>Target</th>
+                                  <th className="jr-num">Trim Price</th>
+                                  <th className="jr-num">Move</th>
+                                  <th className="jr-num">Locked Net*</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {exitPlan.rTargets.map((row) => (
+                                  <tr key={row.mult} className={row.mult === exitPlan.recMult ? 'jr-ep-row-rec' : ''}>
+                                    <td>
+                                      <b>+{row.mult}R</b>
+                                      {row.mult === exitPlan.recMult && <span className="jr-ep-rec-tag">Rec</span>}
+                                    </td>
+                                    <td className="jr-num"><b>${fmtNum(row.price, 2)}</b></td>
+                                    <td className="jr-num jr-pos">
+                                      +{row.pct.toFixed(1)}%
+                                      {row.adrMult !== null ? ` (${row.adrMult.toFixed(1)}x)` : ''}
+                                    </td>
+                                    <td className={`jr-num ${row.netIfStopAtEntry >= 0 ? 'jr-pos' : 'jr-neg'}`}>
+                                      {fmtMoney(row.netIfStopAtEntry)}
+                                      {row.netR !== null ? ` (${row.netR >= 0 ? '+' : ''}${row.netR.toFixed(2)}R)` : ''}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                            <div className="jr-ep-footnote">
+                              *Net P&amp;L locked after ${exitPlan.fees.toFixed(2)} fees if remaining {fmtQty(exitPlan.q2)} sh stop out at Entry (${fmtNum(exitPlan.entry, 2)}).
+                              {exitPlan.adr20 ? ` Move column shows % gain (and multiple of ${exitPlan.adr20.toFixed(1)}% 20d ADR).` : ''}
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="jr-ep-hint">
+                          Enter an <b>Initial Stop</b> above to calculate your ADR-scaled trim target, True Free-Roll, and +2R to +5R levels.
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
             </div>
           ) : (
             <div className="jr-td-tab-body jr-td-exec-body custom-scrollbar">

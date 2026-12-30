@@ -383,8 +383,6 @@ class TradeStudyService:
             "exit_date": str(payload.get("exit_date") or "").strip()[:10] or None,
             "exit_price": _safe_float(payload.get("exit_price")),
             "status": str(payload.get("status") or ("CLOSED" if payload.get("exit_price") else "OPEN")).upper(),
-            "study_status": str(payload.get("study_status") or "UNSEEN").upper(),
-            "saved": bool(payload.get("saved", False)),
             "video_url": video_url,
             "video_timestamp": video_timestamp,
             "notes": str(payload.get("notes") or ""),
@@ -417,8 +415,6 @@ class TradeStudyService:
                     "exit_date",
                     "exit_price",
                     "status",
-                    "study_status",
-                    "saved",
                     "video_url",
                     "video_timestamp",
                     "notes",
@@ -429,7 +425,7 @@ class TradeStudyService:
                 for field in updatable_fields:
                     if field in payload and payload[field] is not None:
                         val = payload[field]
-                        if field in ("symbol", "setup_type", "direction", "status", "study_status"):
+                        if field in ("symbol", "setup_type", "direction", "status"):
                             val = str(val).strip().upper()
                         elif field == "traded_symbol":
                             val = str(val).strip().upper() or None
@@ -639,8 +635,6 @@ class TradeStudyService:
                     "exit_date": close_date,
                     "exit_price": exit_price,
                     "status": status,
-                    "study_status": "UNSEEN",
-                    "saved": False,
                     "video_url": None,
                     "video_timestamp": "",
                     "notes": combined_notes,

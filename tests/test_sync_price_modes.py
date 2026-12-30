@@ -228,6 +228,56 @@ class TestSyncPriceModes(unittest.TestCase):
             self.assertEqual(today_bar.iloc[0]["close"], 185.25)
             self.assertEqual(today_bar.iloc[0]["volume"], 650000)
 
+    def test_get_market_session_status_overnight_et_uses_previous_trading_day(self):
+        from zoneinfo import ZoneInfo
+
+        # 2026-12-17 22:17 MST == 2026-12-18 00:17 EST (Friday early morning before 04:00 ET)
+        mst_late_evening = datetime.datetime(2026, 12, 17, 22, 17, tzinfo=ZoneInfo("America/Denver"))
+        status = self.provider.get_market_session_status(as_of=mst_late_evening)
+        self.assertEqual(status["state"], "POST_MARKET")
+        self.assertEqual(status["target_date"], "2026-12-17")
+        self.assertEqual(status["trading_date"], "2026-12-17")
+        self.assertEqual(status["base_date"], "2026-12-17")
+
+        # Monday 00:30 EST (Sunday evening in Pacific/Mountain) -> must target Friday 2026-12-18
+        monday_overnight = datetime.datetime(2026, 12, 21, 0, 30, tzinfo=ZoneInfo("America/New_York"))
+        status_mon = self.provider.get_market_session_status(as_of=monday_overnight)
+        self.assertEqual(status_mon["state"], "POST_MARKET")
+        self.assertEqual(status_mon["target_date"], "2026-12-18")
+        self.assertEqual(status_mon["trading_date"], "2026-12-18")
+        self.assertEqual(status_mon["base_date"], "2026-12-18")
+
+        # Once pre-market opens at 04:05 EST on Friday 2026-12-18 -> PRE_MARKET for 2026-12-18
+        premarket_open = datetime.datetime(2026, 12, 18, 4, 5, tzinfo=ZoneInfo("America/New_York"))
+        status_pre = self.provider.get_market_session_status(as_of=premarket_open)
+        self.assertEqual(status_pre["state"], "PRE_MARKET")
+        self.assertEqual(status_pre["target_date"], "2026-12-18")
+        self.assertEqual(status_pre["base_date"], "2026-12-17")
+
+    @patch("yfinance.download")
+    @patch("application.providers.yfinance_prov.YFinanceProvider.get_market_session_status")
+    def test_fetch_daily_bars_premarket_targets_base_date_not_upcoming_session(self, mock_status, mock_download):
+        mock_status.return_value = {
+            "state": "PRE_MARKET",
+            "target_date": "2026-12-18",
+            "trading_date": "2026-12-18",
+            "base_date": "2026-12-17",
+            "reason": "Pre-market active"
+        }
+        completed_df = pd.DataFrame([{
+            "Date": pd.Timestamp("2026-12-17"),
+            "Open": 130.4, "High": 138.46, "Low": 130.35, "Close": 137.77, "Volume": 391000000,
+            "Stock Splits": 0.0
+        }])
+        mock_download.return_value = completed_df
+
+        with patch("yfinance.data.YfData.get_raw_json") as mock_json:
+            bars = self.provider.fetch_daily_bars(["NVDA"], start_date="2026-12-10")
+            # 2026-12-17 is already present, so quote fallback must NOT fire for 2026-12-18
+            mock_json.assert_not_called()
+            self.assertEqual(len(bars), 1)
+            self.assertEqual(bars.iloc[0]["date"], datetime.date(2026, 12, 17))
+
 
 
 if __name__ == "__main__":

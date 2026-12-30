@@ -451,7 +451,10 @@ def compute_period_pnl(trades: List[Dict[str, Any]], period: str) -> List[Dict[s
     return out
 
 
-def compute_equity_curve(trades: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def compute_equity_curve(
+    trades: List[Dict[str, Any]],
+    current_equity: Optional[float] = None,
+) -> List[Dict[str, Any]]:
     closed = sorted(
         (t for t in trades if t["status"] == "CLOSED" and t.get("pnl") is not None and t.get("close_date")),
         key=lambda t: t["close_datetime"] or "",
@@ -463,6 +466,25 @@ def compute_equity_curve(trades: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             curve[-1]["cum_pnl"] = cum
         else:
             curve.append({"date": t["close_date"], "cum_pnl": cum})
+
+    # Determine starting equity baseline for percentage return curve
+    base_equity: Optional[float] = None
+    if current_equity is not None and current_equity > 0:
+        implied_start = current_equity - cum
+        if implied_start > 0:
+            base_equity = implied_start
+        else:
+            base_equity = current_equity
+    if (base_equity is None or base_equity <= 0) and closed:
+        max_notional = max((abs(t.get("entry_notional") or 0.0) for t in closed), default=0.0)
+        if max_notional > 0:
+            base_equity = max_notional
+
+    for pt in curve:
+        if base_equity and base_equity > 0:
+            pt["cum_pct"] = round((pt["cum_pnl"] / base_equity) * 100.0, 2)
+        else:
+            pt["cum_pct"] = 0.0
     return curve
 
 
@@ -684,15 +706,16 @@ class JournalService:
                 [json.dumps(result)],
             )
 
-        # Auto-sync IBKR trades into Trade Study ("My Trades")
-        try:
-            from application.services.trade_study_service import trade_study_service
-            journal_trades = self.get_trades(include_ignored=False)
-            result["trade_study_sync"] = trade_study_service.sync_from_journal_trades(
-                journal_trades, trader_label="My Trades"
-            )
-        except Exception as e:
-            logger.warning(f"Failed to auto-sync IBKR trades into Trade Study: {e}")
+        # Auto-sync IBKR trades into Trade Study ("My Trades") for the live journal DB only
+        if os.path.abspath(self.db_path) == os.path.abspath(JOURNAL_DB_PATH):
+            try:
+                from application.services.trade_study_service import trade_study_service
+                journal_trades = self.get_trades(include_ignored=False)
+                result["trade_study_sync"] = trade_study_service.sync_from_journal_trades(
+                    journal_trades, trader_label="My Trades"
+                )
+            except Exception as e:
+                logger.warning(f"Failed to auto-sync IBKR trades into Trade Study: {e}")
 
         return result
 
@@ -818,15 +841,16 @@ class JournalService:
                 [json.dumps(result)],
             )
 
-        # Auto-sync IBKR trades into Trade Study ("My Trades")
-        try:
-            from application.services.trade_study_service import trade_study_service
-            journal_trades = self.get_trades(include_ignored=False)
-            result["trade_study_sync"] = trade_study_service.sync_from_journal_trades(
-                journal_trades, trader_label="My Trades"
-            )
-        except Exception as e:
-            logger.warning(f"Failed to auto-sync IBKR trades into Trade Study: {e}")
+        # Auto-sync IBKR trades into Trade Study ("My Trades") for the live journal DB only
+        if os.path.abspath(self.db_path) == os.path.abspath(JOURNAL_DB_PATH):
+            try:
+                from application.services.trade_study_service import trade_study_service
+                journal_trades = self.get_trades(include_ignored=False)
+                result["trade_study_sync"] = trade_study_service.sync_from_journal_trades(
+                    journal_trades, trader_label="My Trades"
+                )
+            except Exception as e:
+                logger.warning(f"Failed to auto-sync IBKR trades into Trade Study: {e}")
 
         return result
 
@@ -1428,12 +1452,18 @@ class JournalService:
             sum(1 for tid in ignored_map if tid.startswith(f"{account}:"))
             if account else len(ignored_map)
         )
+        current_equity = balances.get("total_usd_equity")
+        if account:
+            acct_obj = next((a for a in balances.get("accounts", []) if a.get("account_id") == account), None)
+            if acct_obj is not None:
+                current_equity = acct_obj.get("total_usd_equity")
+
         return {
             "trades": trades,
             "stats": compute_statistics(active_trades),
             "monthly": compute_period_pnl(active_trades, "month"),
             "yearly": compute_period_pnl(active_trades, "year"),
-            "equity_curve": compute_equity_curve(active_trades),
+            "equity_curve": compute_equity_curve(active_trades, current_equity=current_equity),
             "accounts": all_acct_ids,
             "years": sorted({e["trade_date"][:4] for e in all_execs if e.get("trade_date")}, reverse=True),
             "ignored_count": ignored_count,

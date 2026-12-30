@@ -19,8 +19,6 @@ const SETUP_CHIPS = [
   'OTHER',
 ];
 
-const STATUS_CHIPS = ['ALL', 'UNSEEN', 'STUDIED', 'SAVED'];
-
 function extractYoutubeId(url) {
   if (!url) return null;
   try {
@@ -50,7 +48,6 @@ export default function TradeStudyTab() {
   const [search, setSearch] = useState('');
   const [traderFilter, setTraderFilter] = useState('');
   const [setupFilter, setSetupFilter] = useState('ALL');
-  const [statusFilter, setStatusFilter] = useState('ALL');
   const [sortBy, setSortBy] = useState('date_desc');
 
   // Chart toolbar state
@@ -163,9 +160,9 @@ export default function TradeStudyTab() {
     fetchAlpacaStatus();
   }, [fetchTrades, fetchAlpacaStatus]);
 
-  // Unique trader/style categories with counts
+  // Unique trader/style categories with counts (always include 'My Study')
   const traderCategories = useMemo(() => {
-    const counts = new Map();
+    const counts = new Map([['My Study', 0]]);
     for (const t of trades) {
       const label = (t.trader || 'Uncategorized').trim();
       counts.set(label, (counts.get(label) || 0) + 1);
@@ -190,9 +187,6 @@ export default function TradeStudyTab() {
       if (setupFilter !== 'ALL' && (t.setup_type || '').toUpperCase() !== setupFilter) {
         return false;
       }
-      if (statusFilter === 'UNSEEN' && t.study_status !== 'UNSEEN') return false;
-      if (statusFilter === 'STUDIED' && t.study_status !== 'STUDIED') return false;
-      if (statusFilter === 'SAVED' && !t.saved) return false;
       if (q) {
         const hay = `${t.symbol} ${t.traded_symbol || ''} ${t.setup_type} ${t.trader} ${t.notes || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -207,7 +201,7 @@ export default function TradeStudyTab() {
       return (b.entry_date || '').localeCompare(a.entry_date || '');
     });
     return list;
-  }, [trades, search, traderFilter, setupFilter, statusFilter, sortBy]);
+  }, [trades, search, traderFilter, setupFilter, sortBy]);
 
   // Keep selectedId valid
   useEffect(() => {
@@ -657,18 +651,6 @@ export default function TradeStudyTab() {
               </button>
             ))}
           </div>
-
-          <div className="ts-chip-group">
-            {STATUS_CHIPS.map((chip) => (
-              <button
-                key={chip}
-                className={`ts-chip ts-chip-status ${statusFilter === chip ? 'active' : ''}`}
-                onClick={() => setStatusFilter(chip)}
-              >
-                {chip}
-              </button>
-            ))}
-          </div>
         </div>
 
         <div className="ts-trade-list custom-scrollbar">
@@ -721,8 +703,6 @@ export default function TradeStudyTab() {
                     {t.video_timestamp && (
                       <span title="Video timestamp">🎬 {t.video_timestamp}</span>
                     )}
-                    {t.study_status === 'STUDIED' && <span title="Studied">✅</span>}
-                    {t.saved && <span title="Saved">⭐</span>}
                   </span>
                 </div>
               </div>
@@ -851,26 +831,6 @@ export default function TradeStudyTab() {
               </div>
 
               <div className="ts-toolbar-group">
-                <button
-                  className={`ts-seg-btn ${selectedTrade.study_status === 'STUDIED' ? 'active' : ''}`}
-                  onClick={() =>
-                    handleQuickPatch(selectedTrade.id, {
-                      study_status:
-                        selectedTrade.study_status === 'STUDIED' ? 'UNSEEN' : 'STUDIED',
-                    })
-                  }
-                >
-                  {selectedTrade.study_status === 'STUDIED' ? '✓ Studied' : 'Mark Studied'}
-                </button>
-                <button
-                  className={`ts-seg-btn ${selectedTrade.saved ? 'active-amber' : ''}`}
-                  onClick={() =>
-                    handleQuickPatch(selectedTrade.id, { saved: !selectedTrade.saved })
-                  }
-                  title="Bookmark trade"
-                >
-                  {selectedTrade.saved ? '★' : '☆'}
-                </button>
                 <button
                   className="ts-seg-btn"
                   onClick={() => {

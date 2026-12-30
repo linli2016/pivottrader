@@ -291,7 +291,7 @@ def seed_test_database(db_path: str) -> None:
 
                 bars_to_insert.append((
                     sym, dt, open_val, high_val, low_val, close_val, vol_val,
-                    vol_50d_val, vol_50d_val, rs_score, rs_rank, adr20, 1.0, atr20,
+                    vol_50d_val, vol_50d_val, rs_score, rs_rank, adr20, atr20,
                     15.0, 5.0, sma50, sma150, sma200, True, 3, "15,8,4",
                     500, close_val * 1.1, 5.0, 10.0, 10, 25, high_val * 1.05,
                     5, low_val * 0.8, dist_52w_val, 40.0, 40.0, sma200 * 0.95, sma200 * 0.90, sma200 * 0.85,
@@ -304,7 +304,7 @@ def seed_test_database(db_path: str) -> None:
 
         bar_columns = [
             "symbol", "date", "open", "high", "low", "close", "volume",
-            "vol_20d_ma", "vol_50d_ma", "rs_score", "rs_rank", "adr_20d", "er_20d", "atr_20d",
+            "vol_20d_ma", "vol_50d_ma", "rs_score", "rs_rank", "adr_20d", "atr_20d",
             "pp_runup_pct", "pp_drawdown_pct", "sma_50", "sma_150", "sma_200", "vcp_is_setup", "vcp_troughs", "vcp_depths",
             "ipo_days_count", "ipo_all_time_high", "ipo_drawdown_from_high", "ipo_base_depth", "pp_days_since_peak", "pp_runup_days", "high_52w",
             "days_since_52w_high", "low_52w", "dist_from_52w_high", "dist_from_52w_low", "surge_off_low_pct", "sma_200_20d_ago", "sma_200_80d_ago", "sma_200_100d_ago",

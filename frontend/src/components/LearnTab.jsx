@@ -8,8 +8,9 @@ import { KOVA_CONTENT } from '../data/learnKova';
 import { JEFF_SUN_CONTENT } from '../data/learnJeffSun';
 import { DAN_ZANGER_CONTENT } from '../data/learnDanZanger';
 import { COMPARISON_CONTENT } from '../data/learnComparison';
+import BookGuidesPanel from './BookGuidesPanel';
 
-const SYSTEM_ORDER = ['qullamaggie', 'martinluk', 'brianshannon', 'felipeguirao', 'kova', 'jeffsun', 'danzanger', 'comparison'];
+const SYSTEM_ORDER = ['qullamaggie', 'martinluk', 'brianshannon', 'felipeguirao', 'kova', 'jeffsun', 'danzanger', 'comparison', 'books'];
 
 function PatternDiagramSvg({ patternType }) {
   return (
@@ -278,7 +279,7 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
 
   // Martin Luk Interactive Calculator State
   const [mlEquity, setMlEquity] = useState(100000);
-  const [mlRiskPct, setMlRiskPct] = useState(0.75); // 0.75% equity risk
+  const [mlRiskPct, setMlRiskPct] = useState(0.3); // 0.30% standard 2026 equity risk
   const [mlEntryPrice, setMlEntryPrice] = useState(50.0);
   const [mlStopPrice, setMlStopPrice] = useState(49.25); // $0.75 stop (1.5%)
   const [mlAdr, setMlAdr] = useState(3.0); // $3.00 daily ADR (6%)
@@ -1209,6 +1210,24 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
             <span className="system-sub">6 Super Traders · Universal DNA</span>
           </div>
         </button>
+
+        <button
+          ref={(el) => { tabRefs.current.books = el; }}
+          id="learn-tab-books"
+          role="tab"
+          aria-selected={system === 'books'}
+          aria-controls="learn-panel-books"
+          tabIndex={system === 'books' ? 0 : -1}
+          className={`learn-system-btn ${system === 'books' ? 'active' : ''}`}
+          onClick={() => handleSystemChange('books')}
+          onKeyDown={(e) => handleSystemTabKeyDown(e, 'books')}
+        >
+          <span className="system-icon" aria-hidden="true">📚</span>
+          <div className="system-btn-text">
+            <span className="system-name">Book Guides</span>
+            <span className="system-sub">Trading in the Zone · AVWAP · MTFA</span>
+          </div>
+        </button>
       </div>
 
       <div
@@ -1217,6 +1236,10 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
         aria-labelledby={`learn-tab-${system}`}
         style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
       >
+        {system === 'books' ? (
+          <BookGuidesPanel />
+        ) : (
+        <>
         {/* Header / Hero Section */}
         <div className="glass-card learn-hero-card">
           <div className="learn-hero-header">
@@ -2167,10 +2190,10 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
                       />
                       <div className="checklist-item-content">
                         <span className="checklist-item-title">
-                          1. High ADR% Volatility Floor (ADR% ≥ 4.5%–5.0%+)
+                          1. $100M+ Daily Dollar Volume &amp; High ADR% (≥ 4.5%+)
                         </span>
                         <span className="checklist-item-desc">
-                          Inherent price range is mandatory. Stocks with low ADR cannot generate exponential R-multiples.
+                          Liquid institutional leaders ($100M+ watchlist floor; split at $500M) with high ADR% for fast R-expansion and minimal slippage.
                         </span>
                       </div>
                     </label>
@@ -2183,10 +2206,10 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
                       />
                       <div className="checklist-item-content">
                         <span className="checklist-item-title">
-                          2. Sector &amp; Theme Clustering (3+ Industry Peers)
+                          2. Sector, Index &amp; Global Peer Confluence
                         </span>
                         <span className="checklist-item-desc">
-                          Institutional money flow is sector-wide. Never trade an isolated stock; demand theme confirmation.
+                          Aligned with sector ETF (e.g., SOXX), QQQ/IWM breadth, Leading/Lagging watchlist health, and Pillar global theme peers.
                         </span>
                       </div>
                     </label>
@@ -2199,10 +2222,10 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
                       />
                       <div className="checklist-item-content">
                         <span className="checklist-item-title">
-                          3. Fast Trend Alignment (Price &gt; 9 EMA &gt; 21 EMA &gt; 50 SMA)
+                          3. Clustered EMAs / 50 &amp; 150 EMA Structure (No UTAD Trap)
                         </span>
                         <span className="checklist-item-desc">
-                          Both the 9 and 21 EMAs must be sloping upward with price above institutional support.
+                          Longs: Leading tier (&gt;50 &amp; 150 EMA), ideally clustered 9/21/50 EMAs turning up—NOT a late-stage UTAD fakeout after a parabolic climax. Shorts: Degraded leader rejecting declining 9/21/50 EMA.
                         </span>
                       </div>
                     </label>
@@ -2247,10 +2270,10 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
                       />
                       <div className="checklist-item-content">
                         <span className="checklist-item-title">
-                          6. 5m ORH Breakout or Intraday AVWAP Reclaim
+                          6. Intraday Trigger (1m/5m/15m Bar, ORH, or Opening AVWAP)
                         </span>
                         <span className="checklist-item-desc">
-                          Entering on quantifiable strength confirmation, never blindly guessing or front-running support.
+                          Daily/weekly chart sets the level; 1m/5m/15m price action confirms the turn (loves gap-downs into support for longs, gap-ups into resistance for shorts).
                         </span>
                       </div>
                     </label>
@@ -2279,10 +2302,10 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
                       />
                       <div className="checklist-item-content">
                         <span className="checklist-item-title">
-                          8. Strict Account Equity Risk (0.5% – 1.0% Max)
+                          8. Strict 2026 Risk Cap (0.30%–0.50% Risk · 20%–25% Size)
                         </span>
                         <span className="checklist-item-desc">
-                          Position size is derived directly from the compressed stop distance. Max 4 to 6 active positions.
+                          Standard 0.3% risk (1% only on rare low-ADR macro A++ setups). Size up slower than account growth; 5–8 positions only when traction is confirmed.
                         </span>
                       </div>
                     </label>
@@ -2311,10 +2334,10 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
                       />
                       <div className="checklist-item-content">
                         <span className="checklist-item-title">
-                          10. 21 EMA Daily Close Trailing Discipline
+                          10. Cycle-Aware Exit Plan (Trail Early · Sell Strength Late · Cover Shorts into Weakness)
                         </span>
                         <span className="checklist-item-desc">
-                          Let core runners surf the multi-week institutional wave. Exit ONLY on a daily close below 21 EMA!
+                          Trail early-cycle longs on 21 EMA; sell extended late-cycle longs into strength; always cover shorts into weakness (2–3 day swings, never trail EMAs on shorts).
                         </span>
                       </div>
                     </label>
@@ -2341,7 +2364,7 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
 
                     <div className="calc-input-group">
                       <label htmlFor="ml-risk-input">Equity Risk Per Trade (%)</label>
-                      <span id="ml-risk-hint" className="calc-hint">Martin Luk Rule: 0.50% – 1.00%</span>
+                      <span id="ml-risk-hint" className="calc-hint">Martin Luk 2026 Rule: 0.30% – 0.50% (1.0% rare macro A++)</span>
                       <input
                         id="ml-risk-input"
                         aria-describedby="ml-risk-hint"
@@ -4998,6 +5021,8 @@ export default function LearnTab({ setActiveTab, onSelectSetup }) {
             </div>
           </div>
         </div>
+        </>
+        )}
       </div>
 
       {/* Dan Zanger Chart Preview Lightbox */}

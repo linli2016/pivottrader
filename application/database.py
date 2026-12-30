@@ -177,7 +177,6 @@ class DatabaseManager:
                     rs_score DOUBLE,
                     rs_rank INTEGER,
                     adr_20d DOUBLE,
-                    er_20d DOUBLE,
                     atr_20d DOUBLE,
                     pp_runup_pct DOUBLE,
                     pp_drawdown_pct DOUBLE,
@@ -245,7 +244,6 @@ class DatabaseManager:
             # Migration: add columns if daily_bars already exists
             new_cols = [
                 ("adr_20d", "DOUBLE"),
-                ("er_20d", "DOUBLE"),
                 ("atr_20d", "DOUBLE"),
                 ("pp_runup_pct", "DOUBLE"),
                 ("pp_drawdown_pct", "DOUBLE"),

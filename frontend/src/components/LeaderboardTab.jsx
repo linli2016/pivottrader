@@ -124,6 +124,8 @@ export default function LeaderboardTab({
 
   // Filter & Grouping States
   const [groupViewMode, setGroupViewMode] = useState('theme'); // 'sector' | 'industry' | 'theme'
+  const [groupSortBy, setGroupSortBy] = useState('strength'); // 'strength' | 'breadth' | 'count' | 'delta_5d' | 'ret_1m'
+  const [groupStockScope, setGroupStockScope] = useState('all'); // 'all' | 'qualified'
   const [minRs, setMinRs] = useState(80);
   const [themeTagModalOpen, setThemeTagModalOpen] = useState(false);
   const [themeTagSymbols, setThemeTagSymbols] = useState([]);
@@ -161,19 +163,40 @@ export default function LeaderboardTab({
   const handleSelectSector = (sector) => {
     setSelectedIndustry(null);
     setSelectedTheme(null);
-    setSelectedSector(prev => (prev === sector ? null : sector));
+    setSelectedSector(prev => {
+      const next = prev === sector ? null : sector;
+      if (next) {
+        setSortBy('rs_rank');
+        setSortOrder('desc');
+      }
+      return next;
+    });
   };
 
   const handleSelectIndustry = (industry) => {
     setSelectedSector(null);
     setSelectedTheme(null);
-    setSelectedIndustry(prev => (prev === industry ? null : industry));
+    setSelectedIndustry(prev => {
+      const next = prev === industry ? null : industry;
+      if (next) {
+        setSortBy('rs_rank');
+        setSortOrder('desc');
+      }
+      return next;
+    });
   };
 
   const handleSelectTheme = (theme) => {
     setSelectedSector(null);
     setSelectedIndustry(null);
-    setSelectedTheme(prev => (prev === theme ? null : theme));
+    setSelectedTheme(prev => {
+      const next = prev === theme ? null : theme;
+      if (next && next !== '__unmapped__') {
+        setSortBy('rs_rank');
+        setSortOrder('desc');
+      }
+      return next;
+    });
   };
 
   const handleClearGroupFilter = () => {
@@ -301,6 +324,15 @@ export default function LeaderboardTab({
         params.append('sector', selectedSector);
       }
 
+      const hasConcreteGroup = Boolean(
+        (selectedTheme && selectedTheme !== '__unmapped__') ||
+        selectedIndustry ||
+        selectedSector
+      );
+      if (hasConcreteGroup && groupStockScope === 'all') {
+        params.append('include_all_group_stocks', 'true');
+      }
+
       const res = await fetch(`${API_BASE}/api/leaderboard?${params.toString()}`);
       if (!res.ok) {
         throw new Error(`Failed to load leaderboard (${res.status} ${res.statusText})`);
@@ -336,7 +368,53 @@ export default function LeaderboardTab({
 
   useEffect(() => {
     fetchLeaderboard();
-  }, [curDateStr, selectedBoard, minRs, selectedSector, selectedIndustry, selectedTheme]);
+  }, [curDateStr, selectedBoard, minRs, selectedSector, selectedIndustry, selectedTheme, groupStockScope]);
+
+  // Client-side sorting of Sector / Industry / Theme lists by chosen leadership metric
+  const sortGroupList = React.useCallback((list, nameKey) => {
+    if (!list || list.length === 0) return [];
+    return [...list].sort((a, b) => {
+      if (groupSortBy === 'breadth') {
+        const diff = (b.breadth_pct ?? 0) - (a.breadth_pct ?? 0);
+        if (diff !== 0) return diff;
+        return (b.count ?? 0) - (a.count ?? 0);
+      }
+      if (groupSortBy === 'count') {
+        const diff = (b.count ?? 0) - (a.count ?? 0);
+        if (diff !== 0) return diff;
+        return (b.strength_score ?? 0) - (a.strength_score ?? 0);
+      }
+      if (groupSortBy === 'delta_5d') {
+        const diff = (b.delta_5d ?? -9999) - (a.delta_5d ?? -9999);
+        if (diff !== 0) return diff;
+        return (b.strength_score ?? 0) - (a.strength_score ?? 0);
+      }
+      if (groupSortBy === 'ret_1m') {
+        const diff = (b.avg_ret_1m ?? -9999) - (a.avg_ret_1m ?? -9999);
+        if (diff !== 0) return diff;
+        return (b.strength_score ?? 0) - (a.strength_score ?? 0);
+      }
+      // Default: 'strength' composite score
+      const diff = (b.strength_score ?? 0) - (a.strength_score ?? 0);
+      if (diff !== 0) return diff;
+      const cntDiff = (b.count ?? 0) - (a.count ?? 0);
+      if (cntDiff !== 0) return cntDiff;
+      return String(a[nameKey] || '').localeCompare(String(b[nameKey] || ''));
+    });
+  }, [groupSortBy]);
+
+  const sortedSectorDistribution = useMemo(
+    () => sortGroupList(data.sector_distribution, 'sector'),
+    [data.sector_distribution, sortGroupList]
+  );
+  const sortedIndustryDistribution = useMemo(
+    () => sortGroupList(data.industry_distribution, 'industry'),
+    [data.industry_distribution, sortGroupList]
+  );
+  const sortedThemeDistribution = useMemo(
+    () => sortGroupList(data.theme_distribution, 'theme'),
+    [data.theme_distribution, sortGroupList]
+  );
 
   // Client-side filtering & sorting for smooth instant response
   const displayedStocks = useMemo(() => {
@@ -371,7 +449,7 @@ export default function LeaderboardTab({
       }
     }
 
-    // Sorting
+    // Sorting (when sorting by rs_rank, tie-break by 1M return & daily change for true strength order)
     list = [...list].sort((a, b) => {
       let valA = a[sortBy];
       let valB = b[sortBy];
@@ -382,7 +460,14 @@ export default function LeaderboardTab({
       if (typeof valA === 'string') {
         return sortOrder === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
       }
-      return sortOrder === 'asc' ? valA - valB : valB - valA;
+      const primary = sortOrder === 'asc' ? valA - valB : valB - valA;
+      if (primary !== 0) return primary;
+      if (sortBy === 'rs_rank') {
+        const m1Diff = (b.ret_1m ?? -999999) - (a.ret_1m ?? -999999);
+        if (m1Diff !== 0) return m1Diff;
+        return (b.change_pct ?? -999999) - (a.change_pct ?? -999999);
+      }
+      return 0;
     });
 
     return list;
@@ -1233,12 +1318,12 @@ export default function LeaderboardTab({
             {/* Sub-header: Count and Reset */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
               <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                {data.summary.total_universe_qualified ?? data.stocks?.length ?? 0} stocks · {
+                {data.summary.total_universe_qualified ?? data.stocks?.length ?? 0} leaders · {
                   groupViewMode === 'sector'
-                    ? `${data.sector_distribution?.length || 0} sectors`
+                    ? `${sortedSectorDistribution.length} sectors`
                     : groupViewMode === 'industry'
-                    ? `${data.industry_distribution?.length || 0} groups`
-                    : `${data.theme_distribution?.length || 0} themes`
+                    ? `${sortedIndustryDistribution.length} groups`
+                    : `${sortedThemeDistribution.length} themes`
                 }
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -1282,15 +1367,51 @@ export default function LeaderboardTab({
                 )}
               </div>
             </div>
+
+            {/* Group Sort Switcher */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '6px', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '9.5px', color: 'var(--text-muted)', marginRight: '2px' }}>Sort:</span>
+              {[
+                { id: 'strength', label: 'Strength', title: 'Composite Leadership Strength: Breadth % (damped) + Avg RS + Avg 1M Return' },
+                { id: 'breadth', label: 'Breadth%', title: '% of active stocks in this group qualifying for the board' },
+                { id: 'count', label: 'Count', title: 'Raw number of qualifying stocks in this group' },
+                { id: 'delta_5d', label: '5D', title: '5-day leader count surge' },
+                { id: 'ret_1m', label: '1M', title: 'Average 1-month return of qualifying leaders in this group' }
+              ].map((opt) => {
+                const active = groupSortBy === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setGroupSortBy(opt.id)}
+                    title={opt.title}
+                    style={{
+                      padding: '1.5px 6px',
+                      fontSize: '9.5px',
+                      fontWeight: active ? '700' : '500',
+                      borderRadius: '4px',
+                      border: active ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid rgba(255, 255, 255, 0.08)',
+                      background: active ? 'rgba(16, 185, 129, 0.16)' : 'rgba(255, 255, 255, 0.03)',
+                      color: active ? '#34d399' : 'var(--text-muted)',
+                      cursor: 'pointer',
+                      transition: 'all 0.12s ease'
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* List: Sector View or Industry View */}
           <div style={{ flex: 1, overflowY: 'auto', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {groupViewMode === 'sector' ? (
-              data.sector_distribution && data.sector_distribution.length > 0 ? (
-                data.sector_distribution.map((sec) => {
+              sortedSectorDistribution.length > 0 ? (
+                sortedSectorDistribution.map((sec) => {
                   const isSelected = selectedSector === sec.sector;
                   const isExpanded = expandedSectors[sec.sector];
+                  const breadth = sec.breadth_pct ?? sec.pct ?? 0;
 
                   return (
                     <div
@@ -1312,13 +1433,15 @@ export default function LeaderboardTab({
                             {sec.sector}
                           </div>
                           <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '1px' }}>
-                            Avg {sec.avg_dist_52w ?? 0}% · {sec.avg_days_at_highs ?? 0}d at highs
+                            Str {sec.strength_score ?? '-'} · RS {sec.avg_rs ?? '-'} · 1M {sec.avg_ret_1m != null ? `${sec.avg_ret_1m >= 0 ? '+' : ''}${sec.avg_ret_1m}%` : '-'}
                           </div>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', flexShrink: 0 }}>
-                          <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: '600' }}>{sec.count}</span>
-                          <span style={{ fontSize: '11.5px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#38bdf8' : '#10b981' }}>
-                            {sec.pct}%
+                          <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', fontWeight: '600', fontFamily: 'var(--font-mono)' }} title={`${sec.count} board leaders out of ${sec.total_members ?? sec.count} active stocks`}>
+                            {sec.count}/{sec.total_members ?? sec.count}
+                          </span>
+                          <span style={{ fontSize: '11px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#38bdf8' : '#10b981' }} title="Breadth % of sector qualifying">
+                            {breadth}%
                           </span>
                         </div>
                       </div>
@@ -1328,8 +1451,8 @@ export default function LeaderboardTab({
                         <div
                           style={{
                             height: '100%',
-                            width: `${Math.min(100, sec.pct * 2.5)}%`,
-                            background: isSelected ? '#38bdf8' : sec.pct >= 20 ? '#10b981' : sec.pct >= 10 ? '#f59e0b' : '#64748b',
+                            width: `${Math.min(100, sec.strength_score ?? breadth)}%`,
+                            background: isSelected ? '#38bdf8' : (sec.strength_score ?? 0) >= 70 ? '#10b981' : (sec.strength_score ?? 0) >= 50 ? '#f59e0b' : '#64748b',
                             borderRadius: '2px'
                           }}
                         />
@@ -1399,9 +1522,10 @@ export default function LeaderboardTab({
                 </div>
               )
             ) : groupViewMode === 'industry' ? (
-              data.industry_distribution && data.industry_distribution.length > 0 ? (
-                data.industry_distribution.map((ind) => {
+              sortedIndustryDistribution.length > 0 ? (
+                sortedIndustryDistribution.map((ind) => {
                   const isSelected = selectedIndustry === ind.industry;
+                  const breadth = ind.breadth_pct ?? ind.pct ?? 0;
 
                   return (
                     <div
@@ -1416,7 +1540,7 @@ export default function LeaderboardTab({
                       }}
                       onClick={() => handleSelectIndustry(ind.industry)}
                     >
-                      {/* Industry Header Row: Industry Name & Count/Pct */}
+                      {/* Industry Header Row: Industry Name & Velocity / Count / Breadth */}
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
                         <div style={{ fontWeight: '600', fontSize: '12px', color: isSelected ? '#c084fc' : 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: '6px' }} title={ind.industry}>
                           {ind.industry}
@@ -1438,9 +1562,11 @@ export default function LeaderboardTab({
                               {ind.delta_5d > 0 ? `+${ind.delta_5d}` : ind.delta_5d}
                             </span>
                           )}
-                          <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: '600' }}>{ind.count}</span>
-                          <span style={{ fontSize: '11.5px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#c084fc' : '#10b981' }}>
-                            {ind.pct}%
+                          <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', fontWeight: '600', fontFamily: 'var(--font-mono)' }} title={`${ind.count} board leaders out of ${ind.total_members ?? ind.count} active stocks`}>
+                            {ind.count}/{ind.total_members ?? ind.count}
+                          </span>
+                          <span style={{ fontSize: '11px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#c084fc' : '#10b981' }} title="Breadth % of industry qualifying">
+                            {breadth}%
                           </span>
                         </div>
                       </div>
@@ -1450,10 +1576,10 @@ export default function LeaderboardTab({
                         {ind.sector}
                       </div>
 
-                      {/* Avg Metrics & Top 20 Badge: Strictly on the same line */}
+                      {/* Strength Metrics & Top 20 Badge: Strictly on the same line */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap', marginTop: '2px', overflow: 'hidden' }}>
-                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', flexShrink: 0 }}>
-                          Avg {ind.avg_dist_52w ?? 0}% · {ind.avg_days_at_highs ?? 0}d at highs
+                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', flexShrink: 0 }} title={`Strength Score ${ind.strength_score ?? '-'} | Avg RS ${ind.avg_rs ?? '-'} | Avg 1M ${ind.avg_ret_1m ?? '-'}%`}>
+                          Str {ind.strength_score ?? '-'} · RS {ind.avg_rs ?? '-'} · 1M {ind.avg_ret_1m != null ? `${ind.avg_ret_1m >= 0 ? '+' : ''}${ind.avg_ret_1m}%` : '-'}
                         </span>
                         {ind.top_20_count >= 2 ? (
                           <span
@@ -1492,13 +1618,13 @@ export default function LeaderboardTab({
                         ) : null}
                       </div>
 
-                      {/* Visual Progress Bar */}
+                      {/* Visual Strength Bar */}
                       <div style={{ height: '3px', background: 'rgba(255,255,255,0.06)', borderRadius: '2px', overflow: 'hidden', margin: '4px 0 2px 0' }}>
                         <div
                           style={{
                             height: '100%',
-                            width: `${Math.min(100, ind.pct * 3.5)}%`,
-                            background: isSelected ? '#c084fc' : ind.pct >= 15 ? '#10b981' : ind.pct >= 8 ? '#f59e0b' : '#64748b',
+                            width: `${Math.min(100, ind.strength_score ?? breadth)}%`,
+                            background: isSelected ? '#c084fc' : (ind.strength_score ?? 0) >= 70 ? '#10b981' : (ind.strength_score ?? 0) >= 50 ? '#f59e0b' : '#64748b',
                             borderRadius: '2px'
                           }}
                         />
@@ -1539,9 +1665,10 @@ export default function LeaderboardTab({
                     </div>
                   </div>
                 )}
-                {data.theme_distribution && data.theme_distribution.length > 0 ? (
-                  data.theme_distribution.map((th) => {
+                {sortedThemeDistribution.length > 0 ? (
+                  sortedThemeDistribution.map((th) => {
                     const isSelected = selectedTheme === th.theme;
+                    const breadth = th.breadth_pct ?? th.pct ?? 0;
 
                     return (
                       <div
@@ -1556,7 +1683,7 @@ export default function LeaderboardTab({
                         }}
                         onClick={() => handleSelectTheme(th.theme)}
                       >
-                        {/* Theme Header Row: Theme Name & Velocity / Count / Pct */}
+                        {/* Theme Header Row: Theme Name & Velocity / Count / Breadth */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
                           <div style={{ fontWeight: '600', fontSize: '12px', color: isSelected ? '#10b981' : 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: '6px' }} title={th.description ? `${th.theme}: ${th.description}` : th.theme}>
                             {th.theme}
@@ -1578,9 +1705,11 @@ export default function LeaderboardTab({
                                 {th.delta_5d > 0 ? `+${th.delta_5d}` : th.delta_5d}
                               </span>
                             )}
-                            <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: '600' }}>{th.count}</span>
-                            <span style={{ fontSize: '11.5px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#34d399' : '#10b981' }}>
-                              {th.pct}%
+                            <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', fontWeight: '600', fontFamily: 'var(--font-mono)' }} title={`${th.count} board leaders out of ${th.total_members ?? th.count} active stocks in theme`}>
+                              {th.count}/{th.total_members ?? th.count}
+                            </span>
+                            <span style={{ fontSize: '11px', fontWeight: '700', fontFamily: 'var(--font-mono)', color: isSelected ? '#34d399' : '#10b981' }} title="Breadth % of theme qualifying">
+                              {breadth}%
                             </span>
                           </div>
                         </div>
@@ -1592,10 +1721,10 @@ export default function LeaderboardTab({
                         </div>
                       )}
 
-                      {/* Avg Metrics & Top 20 Badge */}
+                      {/* Strength Metrics & Top 20 Badge */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap', marginTop: '2px', overflow: 'hidden' }}>
-                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', flexShrink: 0 }}>
-                          Avg {th.avg_dist_52w ?? 0}% · {th.avg_days_at_highs ?? 0}d at highs
+                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', flexShrink: 0 }} title={`Strength Score ${th.strength_score ?? '-'} | Avg RS ${th.avg_rs ?? '-'} | Avg 1M ${th.avg_ret_1m ?? '-'}%`}>
+                          Str {th.strength_score ?? '-'} · RS {th.avg_rs ?? '-'} · 1M {th.avg_ret_1m != null ? `${th.avg_ret_1m >= 0 ? '+' : ''}${th.avg_ret_1m}%` : '-'}
                         </span>
                         {th.top_20_count >= 2 ? (
                           <span
@@ -1634,13 +1763,13 @@ export default function LeaderboardTab({
                         ) : null}
                       </div>
 
-                      {/* Visual Progress Bar */}
+                      {/* Visual Strength Bar */}
                       <div style={{ height: '3px', background: 'rgba(255,255,255,0.06)', borderRadius: '2px', overflow: 'hidden', margin: '4px 0 2px 0' }}>
                         <div
                           style={{
                             height: '100%',
-                            width: `${Math.min(100, th.pct * 3.5)}%`,
-                            background: isSelected ? '#10b981' : th.pct >= 15 ? '#10b981' : th.pct >= 8 ? '#f59e0b' : '#64748b',
+                            width: `${Math.min(100, th.strength_score ?? breadth)}%`,
+                            background: isSelected ? '#10b981' : (th.strength_score ?? 0) >= 70 ? '#10b981' : (th.strength_score ?? 0) >= 50 ? '#f59e0b' : '#64748b',
                             borderRadius: '2px'
                           }}
                         />
@@ -1662,10 +1791,12 @@ export default function LeaderboardTab({
         <div style={{ display: 'flex', flexDirection: 'column', background: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', overflow: 'hidden' }}>
           
           <div style={{ padding: '8px 14px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)' }}>
                 {leaderViewMode === 'chart'
                   ? (activeGroup ? activeGroup.label : 'Group Stage Chart')
+                  : activeGroup
+                  ? activeGroup.label
                   : 'Leading Stocks'}
               </span>
               <span className="badge" style={{ fontSize: '11px', background: 'rgba(255,255,255,0.06)', color: 'var(--text-secondary)' }}>
@@ -1673,6 +1804,56 @@ export default function LeaderboardTab({
                   ? 'Weekly 40-SMA • Mansfield RS vs SPY'
                   : `${displayedStocks.length} displayed`}
               </span>
+              {activeGroup && leaderViewMode !== 'chart' && (
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    borderRadius: '6px',
+                    padding: '2px',
+                    gap: '2px'
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setGroupStockScope('all')}
+                    style={{
+                      padding: '2px 8px',
+                      fontSize: '10.5px',
+                      fontWeight: groupStockScope === 'all' ? '700' : '500',
+                      borderRadius: '4px',
+                      border: 'none',
+                      cursor: 'pointer',
+                      background: groupStockScope === 'all' ? '#10b981' : 'transparent',
+                      color: groupStockScope === 'all' ? '#000000' : 'var(--text-secondary)',
+                      transition: 'all 0.12s ease'
+                    }}
+                    title="Show all active stocks in this group, sorted by strength"
+                  >
+                    All in Group ({data.summary?.group_total_count ?? displayedStocks.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGroupStockScope('qualified')}
+                    style={{
+                      padding: '2px 8px',
+                      fontSize: '10.5px',
+                      fontWeight: groupStockScope === 'qualified' ? '700' : '500',
+                      borderRadius: '4px',
+                      border: 'none',
+                      cursor: 'pointer',
+                      background: groupStockScope === 'qualified' ? '#38bdf8' : 'transparent',
+                      color: groupStockScope === 'qualified' ? '#000000' : 'var(--text-secondary)',
+                      transition: 'all 0.12s ease'
+                    }}
+                    title="Show only stocks that pass the active board filter + Min RS"
+                  >
+                    Board Only ({data.summary?.group_qualified_count ?? 0})
+                  </button>
+                </div>
+              )}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div className="leaderboard-view-bar">
@@ -2066,6 +2247,7 @@ export default function LeaderboardTab({
                   {displayedStocks.map((stock, index) => {
                     const isSelected = selectedSymbol === stock.symbol;
                     const isSaved = activeWatchlistSymbols.has(stock.symbol.toUpperCase());
+                    const isPeerOnly = Boolean(activeGroup && groupStockScope === 'all' && stock.is_board_qualified === false);
 
                     return (
                       <tr
@@ -2078,6 +2260,7 @@ export default function LeaderboardTab({
                           background: isSelected ? 'rgba(16, 185, 129, 0.12)' : 'transparent',
                           boxShadow: isSelected ? 'inset 2px 0 0 #10b981' : 'none',
                           borderBottom: '1px solid rgba(255,255,255,0.03)',
+                          opacity: isPeerOnly ? 0.78 : 1,
                           transition: 'background 0.15s ease'
                         }}
                         onMouseEnter={(e) => {
@@ -2114,6 +2297,22 @@ export default function LeaderboardTab({
                             <span style={{ fontWeight: '700', fontSize: '11.5px', color: 'var(--text-primary)', fontFamily: 'var(--font-mono)' }}>
                               {stock.symbol}
                             </span>
+                            {activeGroup && groupStockScope === 'all' && stock.is_board_qualified && (
+                              <span
+                                style={{
+                                  fontSize: '8.5px',
+                                  fontWeight: '700',
+                                  padding: '0px 4px',
+                                  borderRadius: '3px',
+                                  background: 'rgba(16, 185, 129, 0.18)',
+                                  color: '#34d399',
+                                  border: '1px solid rgba(16, 185, 129, 0.35)'
+                                }}
+                                title="Qualifies for the active board filter"
+                              >
+                                LEAD
+                              </span>
+                            )}
                             {stock.rs_rank >= 90 && (
                               <span
                                 style={{

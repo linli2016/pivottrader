@@ -561,13 +561,15 @@ function App() {
   activeExpressionRef.current = activeExpression;
 
   // Debounced server-side candidate fetching when expression, selected date, or screener change
+  // Only run when the Screener (candidates) tab is active so Dashboard load isn't slowed down by a full-universe scan.
   useEffect(() => {
+    if (activeTab !== 'candidates') return;
     if (!activeExpression && !activeScreenerId) return;
     const handler = setTimeout(() => {
       fetchCandidates(selectedDate, activeExpression, activeScreenerId);
     }, 250);
     return () => clearTimeout(handler);
-  }, [selectedDate, activeExpression, activeScreenerId]);
+  }, [activeTab, selectedDate, activeExpression, activeScreenerId]);
 
   // Sidebar collapse state with localStorage persistence
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {

@@ -830,34 +830,6 @@ VARIABLE_CATALOG: Dict[str, Dict[str, Any]] = {
         "category": "volatility",
         "description": "20-day Average True Range in dollars"
     },
-    "ER20": {
-        "sql": "b.er_20d",
-        "type": "numeric",
-        "label": "Efficiency Ratio (20d)",
-        "category": "trend",
-        "description": "Stockbee / Kaufman 20-day price linearity efficiency ratio (-1.0 to +1.0, >= 0.35 = linear uptrend)"
-    },
-    "ER_20D": {
-        "sql": "b.er_20d",
-        "type": "numeric",
-        "label": "Efficiency Ratio (20d)",
-        "category": "trend",
-        "description": "Stockbee / Kaufman 20-day price linearity efficiency ratio"
-    },
-    "EFF_RATIO": {
-        "sql": "b.er_20d",
-        "type": "numeric",
-        "label": "Efficiency Ratio (20d)",
-        "category": "trend",
-        "description": "Stockbee / Kaufman 20-day price linearity efficiency ratio"
-    },
-    "LINEARITY": {
-        "sql": "b.er_20d",
-        "type": "numeric",
-        "label": "Price Linearity (ER20)",
-        "category": "trend",
-        "description": "Stockbee / Kaufman 20-day price linearity efficiency ratio"
-    },
     "PIVOT_SPREAD": {
         "sql": "b.pivot_spread_pct",
         "type": "numeric",
@@ -1091,6 +1063,14 @@ VARIABLE_CATALOG: Dict[str, Dict[str, Any]] = {
         "label": "IPO Base Depth %",
         "category": "pattern",
         "description": "Correction depth of first IPO base"
+    },
+    "DOUBLE_REVERSAL": {
+        "sql": "b.double_reversal",
+        "type": "boolean",
+        "is_lag": True,
+        "label": "Double Reversal Bar",
+        "category": "pattern",
+        "description": "Pullback reversal bar retesting a prior reversal bar's low (within 22 trading days, within 0.75 ATR) on lower volume (V2 < V1)"
     },
 
     # ---------------- Fundamentals ----------------

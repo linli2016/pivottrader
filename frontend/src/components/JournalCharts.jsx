@@ -194,6 +194,7 @@ export function PnlDistributionChart({ trades, selectedBin, onSelectBin }) {
 
 export function EquityCurveChart({ curve, height = 300 }) {
   const containerRef = useRef(null);
+  const [mode, setMode] = useState('pct');
 
   useEffect(() => {
     const container = containerRef.current;
@@ -222,6 +223,7 @@ export function EquityCurveChart({ curve, height = 300 }) {
       timeScale: { borderVisible: false },
     });
 
+    const isPct = mode === 'pct';
     const series = chart.addSeries(BaselineSeries, {
       baseValue: { type: 'price', price: 0 },
       topLineColor: '#10b981',
@@ -231,9 +233,16 @@ export function EquityCurveChart({ curve, height = 300 }) {
       bottomFillColor1: 'rgba(244, 63, 94, 0.04)',
       bottomFillColor2: 'rgba(244, 63, 94, 0.28)',
       lineWidth: 2,
-      priceFormat: { type: 'custom', formatter: (v) => fmtMoney(v, { compact: true }), minMove: 1 },
+      priceFormat: isPct
+        ? { type: 'custom', formatter: (v) => fmtPct(v, 1), minMove: 0.1 }
+        : { type: 'custom', formatter: (v) => fmtMoney(v, { compact: true }), minMove: 1 },
     });
-    series.setData(curve.map((p) => ({ time: p.date, value: p.cum_pnl })));
+    series.setData(
+      curve.map((p) => ({
+        time: p.date,
+        value: isPct ? (p.cum_pct ?? 0) : p.cum_pnl,
+      }))
+    );
     chart.timeScale().fitContent();
 
     const ro = new ResizeObserver((entries) => {
@@ -245,14 +254,24 @@ export function EquityCurveChart({ curve, height = 300 }) {
       ro.disconnect();
       chart.remove();
     };
-  }, [curve, height]);
+  }, [curve, height, mode]);
 
   return (
     <div className="glass-card jr-chart-card">
       <div className="jr-card-header">
         <div>
           <div className="jr-card-title">Equity Curve</div>
-          <div className="jr-card-subtitle">Cumulative realized P&amp;L by close date</div>
+          <div className="jr-card-subtitle">
+            {mode === 'pct'
+              ? 'Cumulative return (%) by close date'
+              : 'Cumulative realized P&L ($) by close date'}
+          </div>
+        </div>
+        <div className="jr-card-controls">
+          <div className="segmented-control">
+            <button className={`segmented-item ${mode === 'pct' ? 'active' : ''}`} onClick={() => setMode('pct')}>% Return</button>
+            <button className={`segmented-item ${mode === 'usd' ? 'active' : ''}`} onClick={() => setMode('usd')}>$ P&amp;L</button>
+          </div>
         </div>
       </div>
       {curve && curve.length ? <div ref={containerRef} style={{ width: '100%', height }} /> : <div className="jr-empty">No closed trades in this range.</div>}

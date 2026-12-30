@@ -655,7 +655,7 @@ def main():
         type=str,
         default="0.35,0.28",
         help="Webcam height and width fraction as 'h_ratio,w_ratio' (default: 0.35,0.28)",
-    )
+    )  
     parser.add_argument(
         "--roi",
         type=str,

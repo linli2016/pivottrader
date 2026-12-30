@@ -1471,3 +1471,180 @@ dialog.jr-dialog::backdrop {
   border-radius: var(--border-radius-md);
   background: rgba(255, 255, 255, 0.02);
 }
+
+/* ----------------- Trade Detail: Exit Plan Calculator ----------------- */
+.jr-td-exitplan-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.jr-ep-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+}
+
+.jr-ep-presets-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jr-ep-preset-chips {
+  display: flex;
+  gap: 5px;
+}
+
+.jr-ep-chip {
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+.jr-ep-inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+
+.jr-ep-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.jr-ep-static-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  padding: 6px 0;
+}
+
+.jr-ep-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jr-ep-card {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jr-ep-card-accent {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.jr-ep-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.jr-ep-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.jr-ep-r-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.jr-ep-r-badge-accent {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.jr-ep-card-price {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.jr-ep-card-pct {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jr-ep-card-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.jr-ep-card-sub b {
+  color: var(--text-secondary);
+}
+
+.jr-ep-hint {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  border-radius: 4px;
+  padding: 5px 8px;
+  line-height: 1.35;
+}
+
+.jr-ep-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jr-ep-table {
+  width: 100%;
+  font-size: 12px;
+}
+
+.jr-ep-row-rec {
+  background: rgba(16, 185, 129, 0.07);
+}
+
+.jr-ep-rec-tag {
+  margin-left: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.jr-ep-footnote {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}

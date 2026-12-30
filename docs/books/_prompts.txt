@@ -1,0 +1,15 @@
+I have read "<Book Title>" by <Author>, and I want a high-signal, scannable study guide I can quickly review whenever I forget key concepts.
+
+Please create a markdown file at `docs/books/<snake_case_book_title>.md` with the following structure:
+
+1. **Header & Core Thesis**: Author, subtitle, and a 1–2 sentence summary of the book's central thesis.
+2. **Core Mantras (Quick Recall)**: 4–6 punchy, memorable rules or principles from the book.
+3. **Chapter-by-Chapter Key Points**:
+   - First verify the book's actual table of contents / chapter structure.
+   - Organize all key ideas sequentially by chapter (including Introduction if applicable).
+   - Use concise bullet points with **bolded key terms** so it's effortless to skim.
+   - Include compact **Markdown tables** wherever the book introduces categories, stages, setups, or reference parameters (e.g., timeframes, indicators, entry types).
+   - Focus on actionable takeaways, psychology, and concrete rules rather than fluff or filler.
+4. **Quick Pre-Trade / Actionable Checklist**: End with a 5–8 item `- [ ]` checkbox list tying the whole book's workflow together for rapid review before taking action.
+
+Keep the writing crisp, practical, and easy to remember.

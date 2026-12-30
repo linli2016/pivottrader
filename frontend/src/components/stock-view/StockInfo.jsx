@@ -68,7 +68,6 @@ export default function StockInfo({
   // Telemetry metrics
   const rsRank = stock?.rs_rank ?? stockDetail?.rs_rank ?? null;
   const adrVal = stock?.adr_20d ?? stockDetail?.adr_20d ?? null;
-  const erVal = stock?.er_20d ?? stockDetail?.er_20d ?? stockDetail?.metrics?.er_20d ?? null;
 
   // Check if latest session completed a Pocket Pivot
   const latestIsPocketPivot = useMemo(() => {
@@ -746,24 +745,6 @@ export default function StockInfo({
             }}
           >
             ADR%: {Number(adrVal).toFixed(2)}%
-          </span>
-        )}
-
-        {/* ER20 (Kaufman / Stockbee Price Linearity) */}
-        {erVal !== null && erVal !== undefined && (
-          <span
-            title="Kaufman 20-Day Fractal Efficiency Ratio (Stockbee Price Linearity). Range -1.0 to +1.0. >= +0.35 indicates low-friction institutional linear trend."
-            style={{
-              fontSize: '11px',
-              padding: '2px 8px',
-              borderRadius: '12px',
-              background: erVal >= 0.35 ? 'rgba(16, 185, 129, 0.2)' : erVal <= -0.30 ? 'rgba(239, 68, 68, 0.2)' : 'rgba(255, 255, 255, 0.06)',
-              color: erVal >= 0.35 ? '#34d399' : erVal <= -0.30 ? '#f87171' : 'var(--text-secondary, #94a3b8)',
-              border: `1px solid ${erVal >= 0.35 ? 'rgba(16, 185, 129, 0.4)' : erVal <= -0.30 ? 'rgba(239, 68, 68, 0.4)' : 'rgba(255, 255, 255, 0.1)'}`,
-              fontWeight: erVal >= 0.35 || erVal <= -0.30 ? 700 : 600,
-            }}
-          >
-            ER20: {erVal > 0 ? '+' : ''}{Number(erVal).toFixed(2)}{erVal >= 0.35 ? ' ⚡ Linear' : erVal <= -0.30 ? ' 🔻' : ''}
           </span>
         )}
 

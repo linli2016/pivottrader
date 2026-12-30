@@ -75,10 +75,9 @@ class TestTradeStudyService(unittest.TestCase):
         self.assertEqual(updated["timeline"][0]["timestamp"], "29:18")
         self.assertEqual(updated["timeline"][1]["timestamp"], "1:04:59")
 
-        # Update study status & delete timeline note
-        updated2 = self.svc.update_trade(created["id"], {"study_status": "STUDIED", "saved": True})
-        self.assertEqual(updated2["study_status"], "STUDIED")
-        self.assertTrue(updated2["saved"])
+        # Update notes & delete timeline note
+        updated2 = self.svc.update_trade(created["id"], {"notes": "Updated breakdown"})
+        self.assertEqual(updated2["notes"], "Updated breakdown")
 
         note_id = updated["timeline"][0]["id"]
         after_del_note = self.svc.delete_timeline_note(created["id"], note_id)
@@ -148,8 +147,8 @@ class TestTradeStudyService(unittest.TestCase):
             self.assertEqual(t["entry_time"], "12:05")
             self.assertEqual(t["stop_price"], 18.74)
 
-            # User marks it STUDIED and edits notes in Trade Study
-            self.svc.update_trade(t["id"], {"study_status": "STUDIED", "saved": True, "notes": "Custom study takeaway"})
+            # User edits notes in Trade Study
+            self.svc.update_trade(t["id"], {"notes": "Custom study takeaway"})
 
             # Later IBKR sync closes the trade
             sample_closed = [{
@@ -171,8 +170,6 @@ class TestTradeStudyService(unittest.TestCase):
             self.assertEqual(updated["exit_price"], 21.12)
             self.assertEqual(updated["gain_pct"], 10.0)
             # Preserved user study fields
-            self.assertEqual(updated["study_status"], "STUDIED")
-            self.assertTrue(updated["saved"])
             self.assertEqual(updated["notes"], "Custom study takeaway")
 
 

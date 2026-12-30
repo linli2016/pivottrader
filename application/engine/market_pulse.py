@@ -632,6 +632,7 @@ def get_market_pulse(conn, as_of_date: Optional[str] = None, force_refresh: bool
     - Full chronological history for pulse dynamics graph comparison
     - Jeff Sun Situational Awareness (Index ATR extension & Net NH-NL)
     """
+    global _cache_timestamp
     cache_key = as_of_date or "latest"
     now = time.time()
     if not force_refresh and cache_key in _market_pulse_cache and (now - _cache_timestamp < 300):
@@ -670,5 +671,6 @@ def get_market_pulse(conn, as_of_date: Optional[str] = None, force_refresh: bool
     }
 
     _market_pulse_cache[cache_key] = payload
+    _cache_timestamp = now
     return payload
 

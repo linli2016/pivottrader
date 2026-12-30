@@ -17,6 +17,7 @@ const LAST_VIDEO_KEY = 'pt_trade_study_last_video_url';
 const LAST_TRADER_KEY = 'pt_trade_study_last_trader';
 
 const DEFAULT_TRADER_PRESETS = [
+  'My Study',
   'Martin Luk',
   'My Trades',
   'Qullamaggie',
@@ -64,7 +65,7 @@ export default function TradeStudyModal({
 
   const [symbol, setSymbol] = useState('');
   const [tradedSymbol, setTradedSymbol] = useState('');
-  const [trader, setTrader] = useState('Martin Luk');
+  const [trader, setTrader] = useState('My Study');
   const [setupType, setSetupType] = useState('BO');
   const [direction, setDirection] = useState('LONG');
   const [entryDate, setEntryDate] = useState(() => new Date().toLocaleDateString('en-CA'));
@@ -126,7 +127,7 @@ export default function TradeStudyModal({
     } else {
       setSymbol('');
       setTradedSymbol('');
-      setTrader(lastTrader);
+      setTrader('My Study');
       setSetupType('BO');
       setDirection('LONG');
       setEntryDate(new Date().toLocaleDateString('en-CA'));
@@ -217,7 +218,7 @@ export default function TradeStudyModal({
       const payload = {
         symbol: symbol.trim().toUpperCase(),
         traded_symbol: tradedSymbol.trim().toUpperCase() || null,
-        trader: trader.trim() || 'Martin Luk',
+        trader: trader.trim() || 'My Study',
         setup_type: setupType,
         direction,
         entry_date: entryDate.trim(),

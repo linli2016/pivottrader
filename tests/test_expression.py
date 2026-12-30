@@ -476,24 +476,6 @@ class TestScanExpressionEngine(unittest.TestCase):
         self.assertIn("b.lag_l1", res_inside["sql"])
         self.assertTrue(res_inside["has_lags"])
 
-    def test_efficiency_ratio_linearity(self):
-        # ER20 direct variable
-        res_er = ScanExpressionEngine.validate("ER20 >= 0.35")
-        self.assertTrue(res_er["valid"], res_er.get("error"))
-        self.assertIn("b.er_20d >= 0.35", res_er["sql"])
-        self.assertIn("ER20", res_er["variables"])
-
-        # ER20 aliases: LINEARITY, EFF_RATIO, ER_20D
-        for alias in ("LINEARITY", "EFF_RATIO", "ER_20D"):
-            res_alias = ScanExpressionEngine.validate(f"{alias} >= 0.35")
-            self.assertTrue(res_alias["valid"], f"Alias {alias} failed: {res_alias.get('error')}")
-            self.assertIn("b.er_20d >= 0.35", res_alias["sql"])
-
-        # Combined expression with Stage 2 and ER20
-        res_comb = ScanExpressionEngine.validate("STAGE2 AND ER20 >= 0.35 AND ADR20 >= 4.0")
-        self.assertTrue(res_comb["valid"], res_comb.get("error"))
-        self.assertIn("b.er_20d >= 0.35", res_comb["sql"])
-
     def test_screener_expression_aliases(self):
         # Test resolving SCREENER_LEADERS and SCREENER_IPO_BASE
         res = ScanExpressionEngine.validate("NOT SCREENER_LEADERS AND NOT SCREENER_IPO_BASE")

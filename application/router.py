@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import logging
 from fastapi import APIRouter, HTTPException, BackgroundTasks, Response
@@ -42,7 +43,11 @@ router.include_router(trade_study_router)
 ROUTER_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(ROUTER_DIR)
 DATA_DIR = os.path.join(REPO_ROOT, "data")
-SETUPS_AND_RULES_FILE = os.path.join(DATA_DIR, "setups_and_rules.md")
+BOOKS_DIR = os.path.join(REPO_ROOT, "docs", "books")
+PLAYBOOK_FILES = {
+    "setups": os.path.join(DATA_DIR, "setups.md"),
+    "rules": os.path.join(DATA_DIR, "rules.md"),
+}
 
 theme_service = ThemeService()
 group_radar_service = GroupRadarService(theme_service=theme_service)
@@ -396,7 +401,8 @@ def get_leaderboard(
     max_dist_high: float = 10.0,
     sector: Optional[str] = None,
     industry: Optional[str] = None,
-    theme: Optional[str] = None
+    theme: Optional[str] = None,
+    include_all_group_stocks: bool = False
 ):
     """Retrieve Leaderboards (Near 52w High, New Highs, Gainers, Strongest, Pre-Market) and Sector/Industry/Theme Concentration."""
     try:
@@ -407,7 +413,8 @@ def get_leaderboard(
             max_dist_high=max_dist_high,
             sector=sector,
             industry=industry,
-            theme=theme
+            theme=theme,
+            include_all_group_stocks=include_all_group_stocks
         )
     except Exception as e:
         logger.error(f"Error in get_leaderboard: {e}", exc_info=True)
@@ -527,35 +534,111 @@ def delete_theme(name: str):
 
 # ----------------- Setups & Rules Playbook Endpoints -----------------
 
-def _resolve_setups_and_rules_path() -> str:
-    if os.path.exists(SETUPS_AND_RULES_FILE):
-        return SETUPS_AND_RULES_FILE
-    legacy_file = os.path.join(REPO_ROOT, "setups_and_rules.md")
-    if os.path.exists(legacy_file):
-        return legacy_file
-    return SETUPS_AND_RULES_FILE
+def _resolve_playbook_path(doc: str) -> str:
+    filepath = PLAYBOOK_FILES.get(doc)
+    if not filepath:
+        raise HTTPException(status_code=404, detail=f"Unknown playbook document: {doc}")
+    return filepath
 
-@router.get("/api/setups-and-rules")
-def get_setups_and_rules():
-    """Retrieve markdown content of Setups & Rules playbook."""
-    filepath = _resolve_setups_and_rules_path()
+@router.get("/api/playbook/{doc}")
+def get_playbook_doc(doc: str):
+    """Retrieve markdown content of a playbook document ('setups' or 'rules')."""
+    filepath = _resolve_playbook_path(doc)
     if not os.path.exists(filepath):
-        return {"content": "# Setups & Rules\n\nNo setups or rules file found yet."}
+        title = "Setups" if doc == "setups" else "Rules"
+        return {"content": f"# {title}\n\nNo {doc} file found yet."}
     with open(filepath, "r", encoding="utf-8") as f:
         return {"content": f.read()}
 
-@router.post("/api/setups-and-rules")
-def update_setups_and_rules(payload: RulesUpdateSchema):
-    """Update markdown content of Setups & Rules playbook."""
-    filepath = SETUPS_AND_RULES_FILE
+@router.post("/api/playbook/{doc}")
+def update_playbook_doc(doc: str, payload: RulesUpdateSchema):
+    """Update markdown content of a playbook document ('setups' or 'rules')."""
+    filepath = _resolve_playbook_path(doc)
     try:
         os.makedirs(DATA_DIR, exist_ok=True)
         with open(filepath, "w", encoding="utf-8") as f:
             f.write(payload.content)
-        return {"status": "success", "message": "Setups & Rules saved successfully."}
+        return {"status": "success", "message": f"{doc.capitalize()} saved successfully."}
     except Exception as e:
-        logger.error(f"Error in update_setups_and_rules: {e}", exc_info=True)
+        logger.error(f"Error in update_playbook_doc({doc}): {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
+
+# ----------------- Book Study Guides Endpoints (Read-Only) -----------------
+
+_BOOK_SLUG_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
+
+
+def _parse_book_metadata(content: str, slug: str) -> Dict[str, str]:
+    """Extract title, author, subtitle, and core thesis from a book study guide markdown header."""
+    title = slug.replace("_", " ").title()
+    author = ""
+    subtitle = ""
+    thesis = ""
+
+    for raw_line in content.splitlines()[:25]:
+        line = raw_line.strip()
+        if line.startswith("# ") and title == slug.replace("_", " ").title():
+            raw_title = line[2:].strip()
+            title = re.sub(r"\s*[—–-]\s*Chapter-by-Chapter.*$", "", raw_title, flags=re.IGNORECASE).strip() or raw_title
+        elif line.startswith("**Author:**"):
+            author = line.replace("**Author:**", "", 1).strip()
+        elif line.startswith("**Subtitle:**"):
+            subtitle = line.replace("**Subtitle:**", "", 1).strip().strip("*")
+        elif line.startswith("**Core Thesis:**"):
+            thesis = line.replace("**Core Thesis:**", "", 1).strip().replace("**", "")
+
+    return {
+        "slug": slug,
+        "title": title,
+        "author": author,
+        "subtitle": subtitle,
+        "thesis": thesis,
+        "filename": f"docs/books/{slug}.md",
+    }
+
+
+@router.get("/api/books")
+def list_books():
+    """List available read-only book study guides in docs/books/*.md."""
+    if not os.path.isdir(BOOKS_DIR):
+        return {"books": []}
+
+    books = []
+    for entry in sorted(os.listdir(BOOKS_DIR)):
+        if not entry.endswith(".md") or entry.startswith("_") or entry.startswith("."):
+            continue
+        slug = entry[:-3]
+        if not _BOOK_SLUG_RE.match(slug):
+            continue
+        filepath = os.path.join(BOOKS_DIR, entry)
+        if not os.path.isfile(filepath):
+            continue
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                content = f.read()
+            books.append(_parse_book_metadata(content, slug))
+        except Exception as e:
+            logger.warning(f"Failed to read book guide {entry}: {e}")
+
+    books.sort(key=lambda b: b["title"].lower())
+    return {"books": books}
+
+
+@router.get("/api/books/{slug}")
+def get_book(slug: str):
+    """Retrieve a single read-only book study guide by slug."""
+    if not _BOOK_SLUG_RE.match(slug):
+        raise HTTPException(status_code=400, detail="Invalid book slug")
+
+    filepath = os.path.join(BOOKS_DIR, f"{slug}.md")
+    if not os.path.isfile(filepath):
+        raise HTTPException(status_code=404, detail=f"Book study guide not found: {slug}")
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    meta = _parse_book_metadata(content, slug)
+    return {**meta, "content": content}
 
 # ----------------- Chart Screenshot Endpoints -----------------
 

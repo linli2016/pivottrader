@@ -77,7 +77,6 @@ const CHEAT_SHEET_CATEGORIES = [
       },
       { sym: 'RS_RANK', label: 'RS Rank', desc: 'IBD-style RS percentile (0-99)' },
       { sym: 'TI65', label: 'TI65', desc: 'Stockbee Trend Intensity (C / 65 SMA)' },
-      { sym: 'ER20', label: 'ER (20d)', desc: 'Stockbee/Kaufman Price Linearity (-1.0 to +1.0, >= 0.35 = linear trend)' },
       { sym: 'IS_52W_HIGH', label: '52w High', desc: 'At or near 52-week high' },
       { sym: 'DIST_52W_HIGH', label: 'Dist 52wH %', desc: 'Distance below 52w high' },
       { sym: 'DIST_52W_LOW', label: 'Dist 52wL %', desc: 'Distance above 52w low' },

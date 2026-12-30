@@ -2,6 +2,7 @@ import time
 import threading
 import logging
 import copy
+from concurrent.futures import ThreadPoolExecutor
 from typing import List, Dict, Any, Optional
 import requests
 import pandas as pd
@@ -72,6 +73,7 @@ class CrossAssetService:
         self._cache_data: Optional[List[Dict[str, Any]]] = None
         self._cache_timestamp: float = 0.0
         self._lock = threading.Lock()
+        self._refreshing = False
 
     def clear_cache(self):
         """Invalidates the in-memory cross-asset cache."""
@@ -79,11 +81,18 @@ class CrossAssetService:
             self._cache_data = None
             self._cache_timestamp = 0.0
 
+    def get_cached_data(self) -> Optional[List[Dict[str, Any]]]:
+        """Returns a copy of cached cross-asset data if present, without network I/O."""
+        with self._lock:
+            if self._cache_data is not None:
+                return copy.deepcopy(self._cache_data)
+        return None
+
     def _fetch_fred_series(self, series_id: str) -> tuple[Optional[float], Optional[float]]:
         """Fetches the latest and previous values from FRED CSV endpoint."""
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
         try:
-            resp = requests.get(url, headers=FRED_HEADERS, timeout=4)
+            resp = requests.get(url, headers=FRED_HEADERS, timeout=3)
             if resp.status_code == 200:
                 lines = [line.strip() for line in resp.text.split('\n') if line.strip() and not line.strip().endswith('.')]
                 if len(lines) >= 2:
@@ -97,10 +106,10 @@ class CrossAssetService:
             logger.warning(f"Error fetching FRED series {series_id}: {e}")
         return None, None
 
-    def _fetch_live_quotes(self) -> Dict[str, Dict[str, Any]]:
-        """Batch downloads latest quotes via Yahoo Finance and FRED."""
+    def _fetch_yahoo_quotes(self) -> Dict[str, Dict[str, Any]]:
+        """Fetches live quotes from Yahoo Finance quote endpoint with batch download fallback."""
         results: Dict[str, Dict[str, Any]] = {}
-        
+
         # 1. Fetch official real-time quotes via Yahoo Finance quote endpoint
         try:
             from yfinance.data import YfData
@@ -140,11 +149,11 @@ class CrossAssetService:
         except Exception as e:
             logger.warning(f"Error fetching live quotes from quote endpoint: {e}")
 
-        # Fallback to yf.download for any symbols missing from quote endpoint
-        missing_syms = [s for s in YF_TICKERS if not any(YF_MAP.get(k) == s and k in results for k in YF_MAP)]
+        # Fallback to yf.download only for YF_MAP symbols missing from quote endpoint
+        missing_syms = [yf_sym for asset_sym, yf_sym in YF_MAP.items() if asset_sym not in results]
         if missing_syms:
             try:
-                df = yf.download(missing_syms, period='5d', progress=False, timeout=8)
+                df = yf.download(missing_syms, period='5d', progress=False, timeout=5)
                 if df is not None and not df.empty:
                     close_df = df['Close'] if 'Close' in df.columns else df
                     for asset_sym, yf_sym in YF_MAP.items():
@@ -161,64 +170,52 @@ class CrossAssetService:
             except Exception as e:
                 logger.warning(f"Error in Yahoo Finance cross-asset batch download fallback: {e}")
 
-        # 2. Fetch FRED series for 2S10S and HY OAS
-        # 2a. High Yield Option-Adjusted Spread
-        hy_last, hy_prev = self._fetch_fred_series('BAMLH0A0HYM2')
-        if hy_last is not None:
-            pct = round(((hy_last - hy_prev) / hy_prev) * 100, 2) if hy_prev and hy_prev > 0 else None
-            results['HY OAS'] = {
-                "price": f"{int(round(hy_last * 100))}bp",
-                "change_pct": pct
-            }
+        return results
 
-        # 2b. 10Y-2Y Yield Curve Spread
-        spread_last, spread_prev = self._fetch_fred_series('T10Y2Y')
-        if spread_last is not None:
-            pct = round(((spread_last - spread_prev) / abs(spread_prev)) * 100, 2) if spread_prev and spread_prev != 0 else None
-            results['2S10S'] = {
-                "price": f"{int(round(spread_last * 100))}bp",
-                "change_pct": pct
-            }
+    def _fetch_live_quotes(self) -> Dict[str, Dict[str, Any]]:
+        """Batch downloads latest quotes via Yahoo Finance and FRED in parallel."""
+        results: Dict[str, Dict[str, Any]] = {}
+
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            fut_yf = executor.submit(self._fetch_yahoo_quotes)
+            fut_hy = executor.submit(self._fetch_fred_series, 'BAMLH0A0HYM2')
+            fut_spread = executor.submit(self._fetch_fred_series, 'T10Y2Y')
+
+            try:
+                results.update(fut_yf.result())
+            except Exception as e:
+                logger.warning(f"Error in Yahoo quotes future: {e}")
+
+            try:
+                hy_last, hy_prev = fut_hy.result()
+                if hy_last is not None:
+                    pct = round(((hy_last - hy_prev) / hy_prev) * 100, 2) if hy_prev and hy_prev > 0 else None
+                    results['HY OAS'] = {
+                        "price": f"{int(round(hy_last * 100))}bp",
+                        "change_pct": pct
+                    }
+            except Exception as e:
+                logger.warning(f"Error in HY OAS future: {e}")
+
+            try:
+                spread_last, spread_prev = fut_spread.result()
+                if spread_last is not None:
+                    pct = round(((spread_last - spread_prev) / abs(spread_prev)) * 100, 2) if spread_prev and spread_prev != 0 else None
+                    results['2S10S'] = {
+                        "price": f"{int(round(spread_last * 100))}bp",
+                        "change_pct": pct
+                    }
+            except Exception as e:
+                logger.warning(f"Error in 2S10S future: {e}")
 
         return results
 
-    def get_cross_asset_data(
-        self,
-        conn=None,
-        as_of_date: Optional[str] = None,
-        force_refresh: bool = False
-    ) -> List[Dict[str, Any]]:
-        """
-        Returns dynamic cross-asset macro market instruments across Equities, Rates, Credit, FX/Comm, Volatility, and Crypto.
-        Uses in-memory caching with TTL for live quotes, with robust fallback to DuckDB and static defaults.
-        """
-        # Historical as_of_date handling
-        if as_of_date:
-            return self._get_historical_cross_asset_data(conn=conn, as_of_date=as_of_date)
-
-        now = time.time()
-        with self._lock:
-            if not force_refresh and self._cache_data is not None and (now - self._cache_timestamp < self._cache_ttl):
-                return copy.deepcopy(self._cache_data)
-
-        # Build fresh snapshot
+    def _build_assets(self, live_quotes: Dict[str, Dict[str, Any]], db_prices: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Merges live quotes and local DuckDB prices into formatted asset list."""
         assets = copy.deepcopy(DEFAULT_BASE_ASSETS)
-        live_quotes = {}
-        try:
-            live_quotes = self._fetch_live_quotes()
-        except Exception as e:
-            logger.warning(f"Error fetching live quotes: {e}")
-
-        # Check DuckDB if any local benchmark tickers are newer or available
-        db_prices = {}
-        try:
-            db_prices = self._query_duckdb_prices(conn=conn)
-        except Exception as e:
-            logger.warning(f"Error querying DuckDB prices: {e}")
-        
         for item in assets:
             sym = item["symbol"]
-            
+
             # Prioritize live quotes
             if sym in live_quotes:
                 q = live_quotes[sym]
@@ -255,10 +252,92 @@ class CrossAssetService:
                 elif item["format"] == "ratio_5dec":
                     item["price"] = round(item["price"], 5)
 
+        return assets
+
+    def _trigger_background_refresh(self):
+        """Starts a single background daemon thread to refresh live quotes without blocking callers."""
+        with self._lock:
+            if self._refreshing:
+                return
+            self._refreshing = True
+
+        def _worker():
+            try:
+                live_quotes = {}
+                try:
+                    live_quotes = self._fetch_live_quotes()
+                except Exception as e:
+                    logger.warning(f"Background cross-asset live fetch error: {e}")
+
+                db_prices = {}
+                try:
+                    db_prices = self._query_duckdb_prices(conn=None)
+                except Exception as e:
+                    logger.warning(f"Background cross-asset DuckDB error: {e}")
+
+                assets = self._build_assets(live_quotes, db_prices)
+                with self._lock:
+                    self._cache_data = copy.deepcopy(assets)
+                    self._cache_timestamp = time.time()
+            finally:
+                with self._lock:
+                    self._refreshing = False
+
+        threading.Thread(target=_worker, name="cross-asset-refresh", daemon=True).start()
+
+    def get_cross_asset_data(
+        self,
+        conn=None,
+        as_of_date: Optional[str] = None,
+        force_refresh: bool = False,
+        non_blocking: bool = False
+    ) -> List[Dict[str, Any]]:
+        """
+        Returns dynamic cross-asset macro market instruments across Equities, Rates, Credit, FX/Comm, Volatility, and Crypto.
+        Uses in-memory caching with TTL for live quotes, with robust fallback to DuckDB and static defaults.
+        When non_blocking=True, returns immediately from cache or DuckDB+defaults and refreshes live quotes in the background.
+        """
+        # Historical as_of_date handling
+        if as_of_date:
+            return self._get_historical_cross_asset_data(conn=conn, as_of_date=as_of_date)
+
+        now = time.time()
+        with self._lock:
+            if not force_refresh and self._cache_data is not None and (now - self._cache_timestamp < self._cache_ttl):
+                return copy.deepcopy(self._cache_data)
+            stale_cache = copy.deepcopy(self._cache_data) if self._cache_data is not None else None
+
+        if non_blocking:
+            self._trigger_background_refresh()
+            if stale_cache is not None:
+                return stale_cache
+            db_prices = {}
+            try:
+                db_prices = self._query_duckdb_prices(conn=conn)
+            except Exception as e:
+                logger.warning(f"Error querying DuckDB prices: {e}")
+            return self._build_assets({}, db_prices)
+
+        # Build fresh snapshot synchronously
+        live_quotes = {}
+        try:
+            live_quotes = self._fetch_live_quotes()
+        except Exception as e:
+            logger.warning(f"Error fetching live quotes: {e}")
+
+        # Check DuckDB if any local benchmark tickers are newer or available
+        db_prices = {}
+        try:
+            db_prices = self._query_duckdb_prices(conn=conn)
+        except Exception as e:
+            logger.warning(f"Error querying DuckDB prices: {e}")
+
+        assets = self._build_assets(live_quotes, db_prices)
+
         # Update cache
         with self._lock:
             self._cache_data = copy.deepcopy(assets)
-            self._cache_timestamp = now
+            self._cache_timestamp = time.time()
 
         return assets
 

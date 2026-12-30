@@ -316,7 +316,11 @@ class YFinanceProvider(AbstractDataProvider):
         # Determine market session status and target trading session date
         session_info = self.get_market_session_status()
         session_state = session_info.get("state")  # 'REGULAR', 'POST_MARKET', 'PRE_MARKET', 'CLOSED'
-        target_date_str = session_info.get("target_date") or session_info.get("trading_date")
+        if session_state == "PRE_MARKET":
+            # Regular session for today hasn't opened yet; historical daily bars target the latest completed session
+            target_date_str = session_info.get("base_date") or session_info.get("trading_date")
+        else:
+            target_date_str = session_info.get("target_date") or session_info.get("trading_date")
         target_dt = datetime.date.fromisoformat(target_date_str) if target_date_str else pd.Timestamp.now().date()
         is_market_open = (session_state == "REGULAR")
         is_post_market = (session_state == "POST_MARKET")
@@ -903,17 +907,18 @@ class YFinanceProvider(AbstractDataProvider):
             }
 
         # 4. Overnight / Early Morning Check (00:00 to 04:00 ET on active trading day)
-        # Pre-market hasn't opened yet for today_str, so the latest quotes are prior session's post-market quotes,
-        # which stage as the baseline for today_str.
+        # Pre-market hasn't opened yet for today_str, so the latest regular/post-market quotes still belong
+        # to the preceding completed trading session (prev_trade_dt), NOT today_str.
         if cur_time < time(4, 0):
             prev_trade_dt = get_previous_trading_day(today_dt)
+            prev_trade_str = prev_trade_dt.strftime("%Y-%m-%d")
             return {
                 "state": "POST_MARKET",
-                "reason": f"Overnight session before pre-market open ({now_et.strftime('%H:%M %Z')}). Staging post-market quotes for today's session ({today_str}). Pre-market opens at 04:00 ET.",
+                "reason": f"Overnight session before pre-market open ({now_et.strftime('%H:%M %Z')}). Latest regular trading session: {prev_trade_str}. Pre-market opens at 04:00 ET.",
                 "current_time_et": time_str,
-                "trading_date": today_str,
-                "target_date": today_str,
-                "base_date": prev_trade_dt.strftime("%Y-%m-%d"),
+                "trading_date": prev_trade_str,
+                "target_date": prev_trade_str,
+                "base_date": prev_trade_str,
                 "market_state": "POST"
             }
 

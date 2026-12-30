@@ -1,67 +1,67 @@
-// Martin Luk Complete Trading System Data
-// Sources: U.S. Investing Championship (USIC) Official Records (+283.1% in 2024, +969.8% in 2025),
-//          TraderLion In-Depth Video Breakdowns with Richard Moglen,
-//          Trading Resource Hub / Substack Case Studies by Kyna Kosling,
-//          and Martin Luk (@MartinLuk / @martinluktrades) Strategy Archives
+// Martin Luk Complete Trading System Data (2026 Edition)
+// Sources: U.S. Investing Championship (USIC) Official Records (+283.1% in 2024, +969.8% in 2025, +2,115% in 2026),
+//          TraderLion / Deepvue In-Depth Interviews with Richard Moglen (2024, 2025, 2026),
+//          Martin Luk 2025–2026 Live Trading Streams & Strategy Archives
 
 export const MARTIN_LUK_CONTENT = {
   hero: {
-    badge: "MARTIN LUK · USIC CHAMPION PLAYBOOK",
-    title: "Stop-Loss Compression, 9/21 EMA Pullbacks & Anchored VWAP",
-    subtitle: "How a 22-Year-Old Scored +283.1% (2024) and +969.8% (2025) in the U.S. Investing Championship",
-    author: "By Martin Luk (@MartinLuk · USIC Champion)",
-    description: "Capital preservation over prediction. A mathematical masterclass in turning a 20%–25% win rate into quadruple-digit compounding. Master compressed micro-stops (≤1.2%–2.0%), the math of exponential R-multiples, 9 & 21 EMA pullback confluences, Anchored VWAP (AVWAP) institutional support shelves, Undercut & Reclaim shakeout snipes, and equity-curve-driven risk modulation.",
+    badge: "MARTIN LUK · 3× USIC CHAMPION PLAYBOOK (2026 EDITION)",
+    title: "Pullbacks, Shorts & Stop-Loss Compression over Breakouts",
+    subtitle: "How Martin Luk Compounded +283% (2024), +969% (2025), and +2,115% (2026) Trading Both Sides of Momentum",
+    author: "By Martin Luk (@MartinLuk · 3-Year USIC Top Performer)",
+    description: "Capital preservation over prediction—updated with Martin Luk's 2026 evolution. Learn why 80%+ of his trades are now pullbacks and shorts rather than breakouts, how he runs a $100M+ 4-tier watchlist system (Pillar / Leading / Mediocre / Lagging) with global theme leaders, how he nails Parabolic Shorts & Wyckoff UTAD Fakeouts (GLD, SLV, SNDK), and how he controls drawdowns with 0.3% risk, slower size-ups, manual withdrawals, and aggressive exposure when traction hits.",
     tags: [
-      "+283% (2024) & +969% (2025) USIC",
+      "+283% (24) · +969% (25) · +2,115% (26)",
+      "80%+ Pullbacks & Shorts",
       "Stop-Loss Compression",
-      "Exponential R-Multiples",
-      "9 & 21 EMA Pullbacks",
+      "UTAD / Parabolic Fakeouts",
+      "9/21/50/150 EMA Stack",
       "Anchored VWAP (AVWAP)",
-      "Undercut & Reclaim",
-      "Inside Day Compressions",
-      "Equity Curve Feedback",
-      "High ADR% Momentum"
+      "$100M+ 4-Tier Watchlists",
+      "0.3% Risk & Slow Size-Ups",
+      "Manual Drawdowns & Equity Curve"
     ]
   },
   chapters: [
     {
       id: "ml_philosophy",
       number: "00",
-      title: "From 50% Drawdown to +969.8% USIC Win: The Math of Stop Compression",
+      title: "From 50% Drawdown to +2,115% in 2026: Stop Compression & Market Adaptation",
       shortTitle: "0. Core Philosophy",
       icon: "🏆",
-      summary: "How bouncing back from a catastrophic 2021 meme stock drawdown led to mastering stop-loss compression, where shrinking risk from 5% to 1.5% quadruples your R-multiple.",
+      summary: "How recovering from a 2021 meme-stock drawdown led to three consecutive triple/quadruple-digit years (+283% → +969% → +2,115%) through micro-stops, adaptability, and strict process discipline.",
       rules: [
         {
           title: "Capital Preservation Over Prediction",
           badge: "Zero Forecasting",
-          desc: "You cannot predict where the market or an individual stock will go next; you can only control how much you lose when you are wrong. Trading is risk management disguised as stock picking."
+          desc: "The market is always right—like the referee in sports. Never fight the tape. You cannot predict where a stock goes next; you can only define your risk before entry and cut instantly when price proves you wrong."
         },
         {
           title: "The Math of Stop-Loss Compression",
           badge: "Exponential R-Edge",
-          desc: "'The higher the return, the larger the absolute increase in R.' Reducing your stop-loss from 5% down to 1.5% transforms a standard +30% price advance from a modest +6R win into a game-changing +20R windfall."
+          desc: "'The higher the return, the larger the absolute increase in R.' Compressing your stop from 5%–6% down to 1.0%–1.5% turns a normal +30% swing into a +20R windfall—and allows massive notional size on low-ADR macro moves."
         },
         {
-          title: "Low Win-Rate Tolerance",
-          badge: "20%–25% Win Rate",
-          desc: "Accept that 7 out of 10 trades will be scratch breakevens or small 1R paper cuts. A 20%–25% win rate is more than sufficient to generate hundreds of percent in annual returns when your winners return 10R to 35R+."
+          title: "Adapt as the Market Evolves (80%+ Pullbacks & Shorts)",
+          badge: "2026 Evolution",
+          desc: "Markets constantly evolve. By 2026, over 80% of Luk's trades shifted from breakouts to pullbacks and shorts for tighter risk and fewer shakeouts—while staying flexible in case breakouts regain dominance."
         },
         {
-          title: "Equity Curve Modulation",
-          badge: "Dynamic Risk Throttle",
-          desc: "Let your personal equity curve dictate your aggression. Ramp exposure when trades are clicking and profit cushion builds; immediately slash size in half during drawdowns."
+          title: "Process Over Account Size ('Treat $10K Like $100M')",
+          badge: "Bruce Lee Principle",
+          desc: "Stop asking how to flip a small account fast. Trade a small account with the exact same process as a $100M account, verify every rule on charts yourself, and 'absorb what is useful, discard what is not.'"
         }
       ],
       body: `
 ### The Genesis: Learning Through Real Market Pain
-In 2020, at age 18, **Martin Luk** opened his first brokerage account. Lacking a structured framework, he chased speculative meme stocks (GME, AMC) and short-dated options during the retail speculative frenzy. When the 2021 growth stock bear market struck, his account suffered a devastating **50%+ drawdown**.
+In 2020, at age 18 in Hong Kong, **Martin Luk** opened his first brokerage account. Chasing meme stocks (GME, AMC) and short-dated options without a framework led to a devastating **50%+ drawdown** in 2021.
 
-Rather than quitting, Luk immersed himself in the principles of elite momentum practitioners—studying **Kristjan Qullamaggie**, **Mark Minervini**, **William O'Neil**, and **Jesse Livermore**. He realized that conventional trading advice (e.g. standard 5%–8% stop losses) created mediocre risk-reward profiles that struggled to survive inevitable choppy whipsaws.
+Rather than quitting, Luk deeply studied **Kristjan Qullamaggie**, **Mark Minervini**, **William O'Neil**, and **Jesse Livermore**, verifying every concept across hundreds of historical charts. By rebuilding his system around **micro-stop precision (0.5%–2.0%)**, **Anchored VWAP confluence**, **orderly pullbacks**, and **two-sided (long + short) adaptability**, he delivered three straight historic years:
+- **2024 USIC:** **+283.1%** (Top of Stock Division).
+- **2025 USIC:** **+969.8%** (New Stock Division Record).
+- **2026:** **+2,115%** (up +785% through September, then surging past +2,000% in October by shorting **SNDK** and the AI/memory reversal after an 8,000% run).
 
-By rebuilding his methodology around **micro-stop precision (1.0%–2.0%)**, **Anchored VWAP confluence**, and **orderly pullback timing**, he achieved verified, audited world-class milestones in the prestigious **U.S. Investing Championship (USIC)**:
-- **2024 USIC:** Finished with **+283.1% return** (Top of Stock Division).
-- **2025 USIC:** Crowned champion with an astonishing **+969.8% return** (Scaling over 10x in 12 months).
+> *"The market really keeps evolving over time. You have to observe and adapt—don't blindly copy any trader. Verify everything on the charts yourself and build a style that fits your personality."* — **Martin Luk (2026)**
 
 ---
 
@@ -75,461 +75,407 @@ Consider an identical market leader making a **+30% swing advance**:
 | **Risk per Share ($1R)** | $6.00 | **$1.50 (4x Tighter)** |
 | **Exit Price (+30%)** | $130.00 (+$30.00 gain) | $130.00 (+$30.00 gain) |
 | **Realized R-Multiple** | **+5.0R** ($30.00 / $6.00) | **+20.0R** ($30.00 / $1.50) |
-| **Account Impact (1% Risk)** | **+5.0% Portfolio Gain** | **+20.0% Portfolio Gain!** |
+| **Account Impact (0.3% Risk)** | **+1.5% Portfolio Gain** | **+6.0% Portfolio Gain!** |
 
-> *"Most people look for stocks that will move 100%. I look for stocks where I can risk 1.5% to make 20%–30%. When you compress your stop down to 1%–2%, you don't need a monster 100-bagger to make 15R to 25R. The math does the heavy lifting for you."* — **Martin Luk**
+#### Two Core Mindset Pillars (2026)
+1. **Price Leads Fundamentals:** Fundamentals always look the brightest at the exact top (e.g., universal bullishness on AI memory stocks right before the October crash). Let price action confirm—never argue with the tape.
+2. **Expectation Management & Social Media Detox:** Assume every trade will stop out the moment you enter—this eliminates tilt on losses and turns +20R–36R winners into pure upside. Avoid X/Twitter during weekdays (only review on weekends when markets are closed) so other traders' P&L and opinions never distort your execution.
 `
     },
     {
       id: "ml_selection",
       number: "01",
-      title: "Stock Selection & Scanning: High ADR% & Sector Theme Clusters",
-      shortTitle: "1. Selection & ADR%",
+      title: "Stock Selection, $100M+ Liquidity & The 4-Tier Watchlist System",
+      shortTitle: "1. Selection & Watchlists",
       icon: "🎯",
-      summary: "Filtering the entire market for high-beta momentum leaders: why ADR% ≥ 5.0% is non-negotiable and how to spot institutional sector cluster moves.",
+      summary: "Martin Luk's 2026 scanning and watchlist architecture: $100M+ daily dollar volume (split at $500M), Pillar/Leading/Mediocre/Lagging watchlists using the 50 & 150 EMAs, global theme leaders, and zero separate short scans.",
       matrix: [
         {
-          dimension: "1. Volatility Threshold: ADR% ≥ 4.5%–5.0%+",
-          badge: "Non-Negotiable",
+          dimension: "1. Strict Liquidity: $100M+ Daily Dollar Volume",
+          badge: "2026 Standard",
           points: [
-            "20-day Average Daily Range (ADR%) must be at least 4.5% to 5.0%+.",
-            "Stocks with 2%–3% ADR cannot provide the rapid price velocity required for high R-multiple expansion.",
-            "High ADR allows an explosive runner to travel 10%–20% in just 2 to 4 sessions, hitting +5R to +10R with ease."
+            "Scanner floor is $50M daily dollar volume, but Luk only adds stocks with ≥ $100M daily dollar volume to his watchlists (even for a small account).",
+            "In 2026, each watchlist is split into two liquidity tiers: $100M–$500M and > $500M daily dollar volume.",
+            "Avoids illiquid and low-market-cap stocks (< $2B cap carries 30%+ overnight gap-down risk; if traded, size down aggressively). High liquidity = institutional sponsorship, cleaner trends, and minimal slippage."
           ]
         },
         {
-          dimension: "2. Relative Strength Performance Scans",
-          badge: "1M / 3M / 6M Leaders",
+          dimension: "2. The 3 Core Scans (No Separate Short Scanner)",
+          badge: "Daily & Weekend",
           points: [
-            "Scan for the top 1% to 2% gainers over 1-month (~21 days), 3-month (~63 days), and 6-month (~126 days) intervals.",
-            "Focus on candidates trading near 52-week highs while the broader market indices are pulling back or consolidating.",
-            "Stocks exhibiting zero downside correlation during market red days are prime targets for immediate upside explosion."
+            "Pre-Market Gappers Scan: Captures catalyst gaps and EPs before the bell ($50M+ floor).",
+            "Potent Scan (Daily): Captures the strongest liquid daily movers (ADR% ≥ 4.0%–4.5%+, above 20 EMA, $50M+ dollar volume). Almost every stock on his watchlists originally entered as a leader via this scan.",
+            "Leader Scan (Weekends): Broad multi-timeframe check to catch leading sectors/themes missed during the week. He does NOT use Relative Volume (RVOL) or a separate short scan—shorts come from former leaders that degrade down his watchlists."
           ]
         },
         {
-          dimension: "3. Sector & Theme Confluence ('Clustering')",
-          badge: "Institutional Footprint",
+          dimension: "3. The 4-Tier Watchlist System (Breadth Gauge)",
+          badge: "50 & 150 EMA",
           points: [
-            "Never trade an isolated, lone runner in an obscure industry.",
-            "Demand institutional 'clustering': 3 to 6 stocks from the same industry group appearing on gainers scans simultaneously.",
-            "When institutions accumulate an entire theme (e.g. AI power, cybersecurity, biotech, nuclear energy, space tech), the tailwind lifts all leaders."
+            "Pillar: Mega-caps and key global/foreign theme leaders (e.g., SK Hynix in Korea, Samsung, Kioxia in Japan, Taiwan semis)—tracking foreign peers gave early warning of the Oct 2026 AI/memory top.",
+            "Leading: Stocks trading ABOVE both the 50 EMA and 150 EMA.",
+            "Mediocre: Stocks trading BETWEEN the 50 EMA and 150 EMA.",
+            "Lagging: Stocks trading BELOW both the 50 EMA and 150 EMA. Watching stocks migrate from Leading → Mediocre → Lagging is his #1 internal market breadth indicator."
           ]
         },
         {
-          dimension: "4. Liquidity & Spread Protection",
-          badge: "Clean Execution",
+          dimension: "4. Index, Sector & Theme Confluence",
+          badge: "Big Picture First",
           points: [
-            "Minimum stock price: ≥ $5.00 (eliminates erratic micro-penny spread traps).",
-            "Average daily volume: ≥ 200,000 shares.",
-            "Daily dollar volume turnover: ≥ $10,000,000+ ($10M) to ensure stops trigger without catastrophic slippage."
+            "Setup is secondary to the big picture: sector strength, high ADR% velocity, multi-month/multi-year bases, and institutional theme clustering.",
+            "Cross-checks QQQ, IWM (small-cap breadth canary—IWM topping in Aug 2026 warned of the Oct correction), and sector ETFs (e.g., SOXX for semis).",
+            "Daily Focus List adapts dynamically to market health: 10–20 names in hot multi-sector markets, shrinking to < 5 names when the market is choppy or extended."
           ]
         }
       ],
       body: `
-### The Daily Scanning Pipeline
-Martin Luk operates with a structured, repeatable evening scanning workflow:
+### The 2026 Scanning & Watchlist Pipeline
+Martin Luk builds his universe bottom-up from former and current momentum leaders, then uses their moving-average health to read real-time market breadth:
 
 \`\`\`
 Entire US Equity Universe (10,000+ stocks)
-   ↓  Apply Liquidity Filter: Price ≥ $5.00, Vol ≥ 200k, Turnover ≥ $10M
-Liquid Universe (~1,800 stocks)
-   ↓  Apply Volatility Filter: ADR% (20d) ≥ 4.5%–5.0%+
-High-Beta Growth Universe (~500 stocks)
-   ↓  Run 1M, 3M, 6M Gainers Scans & Sector Group Rankings
-Relative Strength Leaders (~75 stocks)
-   ↓  Manual Chart Screen: 9/21 EMA Alignment, AVWAP Support, Base Quality
-Daily Watchlist (5 to 12 Top Priority Candidates)
+   ↓  Pre-Market Gappers + Daily "Potent" Scan ($50M+ floor, ADR ≥ 4.0%–4.5%+)
+   ↓  Watchlist Gate: ≥ $100M Daily Dollar Volume (Split: $100M–$500M | > $500M)
+   ↓
+4-Tier Master Watchlist (Classified by 50 EMA & 150 EMA):
+   ├── 🏛️ PILLAR:   Mega-caps & Global/Foreign Theme Leaders (SK Hynix, Samsung, etc.)
+   ├── 🚀 LEADING:  Price > 50 EMA AND > 150 EMA  (Long Pullback Candidates)
+   ├── ⚖️ MEDIOCRE: Price BETWEEN 50 EMA & 150 EMA (Transition / Warning Zone)
+   └── 🔻 LAGGING:  Price < 50 EMA AND < 150 EMA  (Pullback Short Candidates)
+   ↓
+Daily Focus List (Manually Screened Pre-Market):
+   → < 5 names in choppy/extended markets | 10–20 names in broad bull waves
 \`\`\`
 
-#### Why ADR% Governs Everything in Luk's Sizing
-If a stock moves an average of 2.0% per day, placing a 1.5% stop loss means you are sitting well within normal daily noise (75% of ADR). You will be stopped out constantly.
-
-Conversely, on a stock with **6.0% ADR**, a 1.5% stop loss represents only **25% of the daily range (1/4 ADR)**. When timed precisely at an intraday inflection level (such as an anchored VWAP retest or morning ORH), the stock has ample room to expand without touching the stop.
+#### Why ADR% & Liquidity Govern Everything
+- **ADR% Velocity:** On a **6.0% ADR** leader, a **1.5% stop** is only **25% of a single day's range**, allowing +3R to +5R within 1–2 sessions. Slow movers (like Gold at ~1.5% ADR) require ultra-tight stops (<0.5%) and much larger notional sizing to achieve the same R-multiple.
+- **Global Theme Confirmation:** In 2026, U.S. charts (**QQQ**, **SNDK**) still looked bullish while Korean/Japanese/Taiwanese memory leaders (**SK Hynix**, **Kioxia**) were already wedging under their all-time-high AVWAPs. Tracking global peers in the **Pillar** list provides an institutional edge most retail traders miss.
 `
     },
     {
       id: "ml_indicators",
       number: "02",
-      title: "Technical Arsenal: The Moving Average Stack & Anchored VWAP",
+      title: "Technical Arsenal: Clustered EMAs (9/21/50/150) & Anchored VWAP",
       shortTitle: "2. Technical Arsenal",
       icon: "📊",
-      summary: "Deconstructing Luk's multi-timeframe chart template: why the 9 & 21 EMA ribbon, 50 EMA, 200 SMA, 1-Hour EMA, and Anchored VWAP define institutional cost bases.",
+      summary: "Luk's clean, oscillator-free chart template: daily/weekly 9, 21, 50, and 150 EMAs, intraday 1m/5m/15m/1h bridges, unfilled gaps, and Anchored VWAPs from major highs, lows, and earnings gaps.",
       indicators: [
         {
-          name: "1. 9-Day Exponential Moving Average (9 EMA)",
-          users: "Fast Momentum Guide",
-          desc: "Measures immediate short-term momentum and price velocity on the daily and hourly charts.",
+          name: "1. 9-Day & Weekly 9 EMA",
+          users: "Fast Momentum & Climax Gauge",
+          desc: "Tracks immediate velocity on daily charts and extreme parabolic stretch on weekly charts.",
           bullets: [
-            "In high-powered momentum runners, price hugs the rising 9 EMA without violating it for days.",
-            "A shallow pullback that touches the rising 9 EMA and prints a reversal wick is the earliest low-risk entry opportunity.",
-            "Trailing rule: aggressive partial positions or fast climax runners are trailed on a daily close below the 9 EMA."
+            "Daily 9 EMA: First pullback shelf for explosive leaders (e.g., DELL, MRVL, NBIS) and primary bounce-rejection line for active downtrend shorts.",
+            "Weekly 9 EMA: Gauges multi-month trend health and climax stretch (e.g., Gold stretched +17% above its weekly 9 EMA—~10× ADR—signaled a generational parabolic short).",
+            "Clustered EMAs Sweet Spot: Luk's highest-conviction long entries occur when the 9, 21, and 50 EMAs converge tightly together and just begin turning higher out of a big base."
           ]
         },
         {
-          name: "2. 21-Day Exponential Moving Average (21 EMA)",
-          users: "Core Swing Trendline",
-          desc: "The primary intermediate trend guardrail and core swing trailing line.",
+          name: "2. 21-Day & Weekly 21 EMA",
+          users: "Core Swing Trendline & Short Target",
+          desc: "Primary intermediate support on longs and primary profit-taking target on parabolic/mean-reversion shorts.",
           bullets: [
-            "Acts as major dynamic support during multi-week consolidations and orderly base digestion.",
-            "Represents the core trailing stop: remaining runner position (65%–75%) is held as long as daily candles close above the rising 21 EMA.",
-            "Slope is mandatory: only buy pullbacks when the 21 EMA is curled upward and trading above the 50 EMA."
+            "Longs: Core swing support during 1st/2nd pullbacks and healthy corrections in early-stage uptrends.",
+            "Parabolic Shorts & Mean-Reversion Longs: Daily 21 EMA (or weekly 9/21 EMA) serves as Luk's standard target zone to cover shorts into weakness or take profits on oversold bounces.",
+            "Short Re-entries: As long as a broken leader stays under its declining 21 EMA / AVWAP resistance, Luk keeps probing short entries."
           ]
         },
         {
-          name: "3. 50-Day Exponential Moving Average (50 EMA) & 200-Day SMA",
-          users: "Structural & Macro Trend Filters",
-          desc: "Medium and long-term institutional trend filters.",
+          name: "3. 50 EMA & 150 EMA",
+          users: "Medium-Term Anchor & Watchlist Divider",
+          desc: "Defines structural trend health and objectively sorts stocks into Leading, Mediocre, and Lagging.",
           bullets: [
-            "50 EMA: Defines the deeper structural boundary of Stage 2 uptrends. A healthy leader should never stay below its 50 EMA for more than a few days.",
-            "200 SMA: Macro regime gatekeeper. Only long trades are taken in stocks trading comfortably above their rising 200 SMA.",
-            "A stock breaking below a declining 50 EMA or 200 SMA on volume is instantly disqualified from long watchlists."
+            "50 EMA: Luk's medium-term trend anchor. Once a sector ETF (like SOXX) or leader loses its 50 EMA, the first bounce back into the declining 50 EMA is a prime trend-change short pivot.",
+            "150 EMA: Secondary structural line separating Mediocre (between 50 and 150 EMA) from Lagging (below both 50 and 150 EMA); also acts as major support on deep flushes."
           ]
         },
         {
-          name: "4. 1-Hour Chart EMA (1H 9/21 EMA)",
-          users: "Intraday Bridge & Timing",
-          desc: "Connects the daily swing structure to intraday 1-minute and 5-minute execution.",
+          name: "4. Intraday Bridges (1m, 5m, 15m & 1-Hour Charts)",
+          users: "Micro-Stop Execution Layer",
+          desc: "Daily/weekly charts define WHERE to trade; intraday charts define WHEN to pull the trigger.",
           bullets: [
-            "When the daily chart is pulling back, look for the 1-Hour chart to test its own 21 EMA or hourly VWAP.",
-            "Pullbacks that form a tight shelf on the 1-hour chart give an early, micro-risk entry before the daily candle even finishes.",
-            "Helps avoid being shaken out by morning intraday wicks when the 1-hour trend remains firmly intact."
+            "Pre-market: Identify stocks gapping into daily/weekly EMA, unfilled gap, or AVWAP levels.",
+            "Execution: Drop to 1m, 5m, or 15m charts to enter on intraday AVWAP breaks/reclaims, 5m/15m candle high/low breaks, or Opening Range Highs/Lows with tight bar-low/bar-high stops.",
+            "1-Hour Chart: Used for deep-dive historical chart studies (since 15m data doesn't go back decades) and tracking converging hourly 9/21/50/150 EMAs."
           ]
         },
         {
-          name: "5. Anchored VWAP (AVWAP)",
-          users: "Institutional Cost Basis",
-          desc: "Calculates the Volume Weighted Average Price anchored to significant market catalysts and turns.",
+          name: "5. Anchored VWAP (AVWAP) & Unfilled Gaps",
+          users: "Institutional Cost Basis & Magnet Levels",
+          desc: "Volume-weighted institutional breakeven anchored to key catalysts, swing highs, and major market lows.",
           bullets: [
-            "Anchor #1 (Breakout Day): Measures average price paid by institutional participants driving the new stage of the move.",
-            "Anchor #2 (Episodic Pivot / Earnings Gap): The definitive cost basis of catalyst-driven institutional accumulation.",
-            "Anchor #3 (Recent Swing High / Low): Gauges who is trapped and where overhead supply transforms into support.",
-            "Confluence Power: When AVWAP converges with the rising 9 or 21 EMA, it creates an impenetrable institutional defense line."
+            "Anchor #1 (All-Time / Swing High): Overhead resistance for UTAD fakeouts and pullback shorts (e.g., SLV & SK Hynix rejecting ATH AVWAP).",
+            "Anchor #2 (Earnings EP / Major Market Low): Institutional support floor (e.g., QQQ/SOXX anchoring from Liberation Day low).",
+            "Anchor #3 (Session Open 9:30 AM): Intraday 1m AVWAP from the opening bar triggers parabolic short breakdowns (e.g., Jan 2026 GLD/SLV 9:34 AM breakdown).",
+            "Unfilled Gaps: Luk frequently combines daily EMAs with prior unfilled gap levels as high-precision support (longs) or resistance (shorts)."
           ]
         }
       ],
       body: `
-### The Power of Indicator Confluence: The 3-Way "Handshake"
-Martin Luk avoids cluttering his screen with oscillators, MACD, or RSI. He relies strictly on **price action, volume, moving averages, and Anchored VWAP**.
+### The Power of Confluence: Multi-Layer Alignment
+Martin Luk uses zero oscillators (no RSI, MACD, or RVOL). His screen has only **price, volume/dollar volume, EMAs (9/21/50/150), unfilled gaps, and Anchored VWAP**.
 
-When an impulsive leader pulls back, the highest-probability entry occurs where multiple independent technical levels converge at the exact same price zone:
+The highest-probability trades combine **three layers of confluence**:
+1. **Individual Stock Level:** Clustered EMAs turning up, or price pulling back into 9/21 EMA + AVWAP + unfilled gap / prior base high.
+2. **Sector / Theme ETF Confluence:** The sector ETF (e.g., **SOXX**) is simultaneously testing key support (for longs) or bouncing into declining 9/21/50 EMA resistance (for shorts).
+3. **Index Confluence:** **QQQ** / **IWM** aligning at a key EMA or AVWAP inflection point.
 
 \`\`\`
-Price Advance ↗
-              \\
-               \\   Orderly Pullback on Drying Volume
-                \\
-═════════════════●═══════════════════  ← Rising Daily 9 EMA
-                 |
------------------●-------------------  ← Anchored VWAP (from Breakout / EP Gap)
-                 |
-─────────────────●───────────────────  ← Prior Resistance Shelf (Now Support)
-                 |
-~~~~~~~~~~~~~~~~~●~~~~~~~~~~~~~~~~~~~  ← Rising Daily 21 EMA
+Long Confluence (Gap-Down / Pullback into Support):
+═════════════════●═══════════════════  ← Rising Daily 9 EMA (or Clustered 9/21/50)
+-----------------●-------------------  ← Breakout / Swing-Low Anchored VWAP
+─────────────────●───────────────────  ← Prior Base High / Unfilled Gap Support
+
+Short Confluence (Gap-Up / Bounce into Resistance):
+─────────────────●───────────────────  ← All-Time-High AVWAP / Unfilled Gap
+═════════════════●═══════════════════  ← Declining 9 / 21 / 50 EMA
+                 ↓  1m/5m Breakdown + Stop at High of Day / 5m Bar High
 \`\`\`
-
-#### Why Anchored VWAP Is an Unfair Advantage
-Standard moving averages weight only time and price. **Anchored VWAP incorporates institutional share volume**. 
-
-When a stock gaps up on massive volume after earnings or an explosive catalyst, the Anchored VWAP from that gap session represents the **exact average price paid by all institutional buyers** since the catalyst occurred. 
-
-When the stock pulls back to that line days or weeks later:
-1. Institutions actively protect their cost basis, bidding up the shares before their positions turn red.
-2. Short sellers who were trapped on the gap use the retest to cover their underwater positions.
-3. Astute swing traders identify the confluence and enter with a razor-thin stop (1.0%–1.5%), unlocking asymmetric +10R to +30R upside.
 `
     },
     {
       id: "ml_setups",
       number: "03",
-      title: "The 6 Signature Setups: Pullbacks, Undercuts, Inside Days & EP Shelves",
+      title: "The 6 Signature Setups: Pullbacks, UTAD Fakeouts, Parabolic Shorts & Mean Reversion",
       shortTitle: "3. Signature Setups",
       icon: "🎯",
-      summary: "Mastering Martin Luk's complete USIC Championship playbook: the 9/21 EMA Handshake Pullback, the Undercut & Reclaim, Inside Day Compressions, Episodic Pivot Shelves, Oversold Panics, and Short-Side EMA Rejections.",
+      summary: "Martin Luk's complete 2026 two-sided playbook: 9/21 EMA & Clustered EMA Pullbacks, Undercut & Reclaims, Episodic Pivots, Parabolic Shorts, Wyckoff UTAD Fakeouts after Parabolic Moves, and Leveraged ETF Mean Reversion.",
       patterns: [
         {
           num: "ML-01",
-          name: "The 'Handshake' Confluence Pullback",
-          headline: "9/21 EMA & Breakout AVWAP Retest with Drying Volume",
-          badge: "Primary Bread & Butter",
+          name: "9/21 EMA & Clustered EMA Pullback ('Handshake')",
+          headline: "80%+ Core Playbook: Gap-Down / Pullback into Rising Clustered EMAs & AVWAP",
+          badge: "Primary Long Setup",
           sentiment: "bullish",
           patternType: "ema_avwap_pullback",
-          quoteHeader: "Martin Luk's USIC Championship Playbook",
+          quoteHeader: "Martin Luk's 2026 Playbook",
           originalText: [
-            "Instead of chasing extended breakouts where stops must be wide, wait for the first orderly pullback to test the rising 9 or 21 EMA and the Breakout Anchored VWAP.",
-            "The volume must dry up dramatically as price pulls back into the confluence zone. This proves sellers are exhausted and institutions are quietly accumulating shares.",
-            "Enter intraday as soon as the stock prints a reversal wick off the EMA/AVWAP or reclaims the 5-minute session VWAP with a tight stop right under the pivot low."
+            "Over 80% of Luk's 2026 trades are pullbacks rather than breakouts. His favorite sweet spot is a leader emerging from a multi-month or multi-year VCP base where the 9, 21, and 50 EMAs are tightly clustered and just turning higher.",
+            "He loves a morning gap-down or orderly 3–7 day pullback into the rising 9/21 EMA, unfilled gap, and Breakout/Swing-Low AVWAP—especially after a highest-volume-in-a-year earnings gap.",
+            "Enter on intraday confirmation (5m/15m candle high breakout or morning flush undercut & reclaim) with stop at the 15m/5m bar low (1.0%–2.0% risk)."
           ],
-          specs: "Explosive prior run (+30% to +60%+), followed by a 3 to 7-day pullback into rising 9/21 EMA & Breakout AVWAP",
-          pivot: "Intraday reversal candle / 5m ORH reclaim off the EMA/AVWAP support confluence",
-          volume: "Severe volume drying (VDU) on pullback; surging volume on the reversal bounce",
-          rule: "Stop placed directly below the pullback pivot low (1.0%–2.0% risk). Trim 25%–35% at +3R to +5R and trail remainder on 21 EMA."
+          specs: "Multi-month/year base or post-EP leader with clustered rising 9/21/50 EMAs pulling back on dry volume into EMA + AVWAP + unfilled gap",
+          pivot: "Intraday 5m or 15m candle breakout / morning flush reclaim off 9 or 21 EMA",
+          volume: "Huge volume on prior EP/thrust (highest in 1Y); drying volume on pullback",
+          rule: "Stop at 5m/15m bar low or LoD (≤ 50% ADR). Hold longer early in a cycle (21 EMA / reversal bar low); sell more into strength late in a cycle."
         },
         {
           num: "ML-02",
-          name: "The Undercut & Reclaim ('Shakeout Snipe')",
-          headline: "Trapping Breakout Faders & Algorithmic Shakeouts for Explosive R",
-          badge: "2024–2025 Evolution",
+          name: "Undercut & Reclaim ('Morning Flush Shakeout')",
+          headline: "Buying Trapped Sellers After Algorithmic Support Flushes",
+          badge: "High-Precision Snipe",
           sentiment: "bullish",
           patternType: "undercut_reclaim",
-          quoteHeader: "Martin Luk's USIC Championship Playbook",
+          quoteHeader: "Martin Luk's 2026 Playbook",
           originalText: [
-            "In modern algorithmic markets, obvious support levels and moving averages get undercut deliberately to flush retail stop-loss orders.",
-            "When a leading stock briefly undercuts its rising 21 EMA or prior swing low and immediately snaps back above it with strong volume, it creates an enormous short squeeze and trapped-seller rally.",
-            "This setup allows the absolute tightest stop possible (1.0%–1.5%) placed just below the shakeout flush low, generating massive R-multiples upon recovery."
+            "Strong leaders frequently gap down or flush at the open, briefly undercutting their rising 9 EMA, 21 EMA, or prior swing low to sweep retail stops before snapping right back.",
+            "Entering as price reclaims the undercut level or breaks the first 5m/15m reversal candle gives the tightest stop possible (often 1.0%–1.5%) right beneath the flush structure.",
+            "Case Study: DELL (March 2026) undercut its rising 9 EMA after a massive earnings gap while QQQ chopped, triggering a +36R winner."
           ],
-          specs: "Stock briefly dips below prior swing low or 21 EMA for 1 to 2 sessions, followed by an aggressive intraday volume reclaim",
-          pivot: "Intraday reclaim of the undercut level or break above the 1-hour / 5m candle high",
-          volume: "High volume on the undercut flush, followed by surging buy volume on the recovery candle",
-          rule: "Stop placed 1 tick below the undercut low of the day. If price falls back below the undercut level, exit instantly."
+          specs: "Relative-strength leader flushes below 9/21 EMA or prior swing low at the open and rapidly reclaims",
+          pivot: "Intraday reclaim of the undercut EMA/level or break of the 5m/15m reversal candle high",
+          volume: "Washout volume on the morning flush followed by strong institutional reclaim",
+          rule: "Stop placed under the flush structure / 15m candle low. Instant invalidation if price breaks back below the low."
         },
         {
           num: "ML-03",
-          name: "Inside Day Compression ('Early Coiling Entry')",
-          headline: "Pre-Breakout Volatility Pinch Right at the Rising 9 EMA",
-          badge: "Volatility Spring",
-          sentiment: "bullish",
-          patternType: "inside_day_compression",
-          quoteHeader: "Martin Luk's USIC Championship Playbook",
+          name: "Parabolic Short (Climax Exhaustion)",
+          headline: "Shorting Multi-Gap Climax Extensions into Morning Gap-Ups",
+          badge: "2026 Flagship Short",
+          sentiment: "bearish",
+          patternType: "weak_ema_short_bounce",
+          quoteHeader: "Martin Luk's 2026 Playbook",
           originalText: [
-            "After an impulsive leg up, the stock forms 1 or 2 consecutive Inside Days (Day 2 High < Day 1 High and Day 2 Low > Day 1 Low).",
-            "This compresses daily trading volatility to a fine point right at or slightly above the rising 9 EMA, signaling an impending explosive expansion.",
-            "By buying the breakout of the Inside Day High rather than waiting for the larger all-time-high pivot, you enter early with a micro-stop under the Inside Day Low."
+            "Look for a prolonged multi-month/year rally that accelerates into 3+ consecutive gap-ups, widening daily candles, surging dollar volume, and extreme stretch above the weekly 9 EMA (e.g., Gold +17% above weekly 9 EMA ≈ 10× ADR in Jan 2026).",
+            "Shorting a GAP-UP is far superior to shorting a gap-down: it catches final buyer exhaustion and maximizes downside room.",
+            "Anchor a 1m intraday VWAP from the 9:30 AM open; enter on the 1m AVWAP breakdown and prior 1m bar low (or subsequent AVWAP rejection) with a razor-tight stop (< 0.5%–1.5%). Cover into weakness at daily 21 EMA / weekly 9 EMA."
           ],
-          specs: "1 to 2 consecutive Inside Days formed directly on top of the rising 9 EMA after an impulsive advance",
-          pivot: "Break above the Inside Day High (IDH) on expanding morning opening volume",
-          volume: "Sharp volume contraction during the inside day; 2x–3x projected volume on the IDH trigger",
-          rule: "Stop placed at the Inside Day Low (IDL) or morning Low of Day (typically 1.0%–1.8% risk). Move stop to breakeven after +2R."
+          specs: "Prolonged uptrend ending in 3+ consecutive gap-ups, widening range, surging dollar volume, extreme weekly 9 EMA extension",
+          pivot: "Gap-up morning open followed by 1m/5m Opening AVWAP breakdown & prior bar low break",
+          volume: "Climactic surge in daily dollar volume (2x+ recent average) signaling exhaustion",
+          rule: "Stop tightly above opening high / rejection bar. Cover 15%–30% on initial intraday flush; cover remainder into weakness (2–3 day swing) at daily 21 EMA / weekly 9 EMA."
         },
         {
           num: "ML-04",
-          name: "Episodic Pivot (EP) — Day-1 & 2–5 Day Shelf",
-          headline: "Trading Institutional Catalyst Gaps on High ADR% Leaders",
-          badge: "Catalyst Engine",
-          sentiment: "bullish",
-          patternType: "episodic_pivot",
-          quoteHeader: "Martin Luk's USIC Championship Playbook",
+          name: "Fakeout After Parabolic Move (Wyckoff UTAD)",
+          headline: "Shorting 'Textbook' Cup-and-Handles & VCPs That Trap Bulls After a Climax",
+          badge: "2026 Breakthrough",
+          sentiment: "bearish",
+          patternType: "inside_day_compression",
+          quoteHeader: "Martin Luk's 2026 Playbook",
           originalText: [
-            "Episodic Pivots represent structural shifts: monster earnings beats, major guidance raises, or transformative contract/regulatory approvals.",
-            "Day 1 Execution: If the stock opens with high volume and tight pre-market range, buy the 1-minute or 5-minute Opening Range High (ORH) with stop at the morning low.",
-            "Day 2–5 Secondary Shelf: If Day 1 is too wide or volatile to achieve a tight stop, wait for 2 to 5 days of horizontal coiling along the Earnings AVWAP. Enter when the shelf breaks out."
+            "After a parabolic climax and sharp V-reversal, the asset often stabilizes above its 9/21 EMAs, prints higher lows, and forms a seductive 'textbook VCP / cup-and-handle' near highs that sucks breakout buyers in.",
+            "In reality, breakouts immediately following a parabolic run have a terrible win rate (Wyckoff Upthrust After Distribution / UTAD)—seen in 1980 Gold, 2013 BTC, 2020 TSLA, 2024 MSTR, and 2026 GLD/SLV (March), OIL (April), MRVL (June), and SNDK (October after +8,000%).",
+            "Even if you never short, recognizing UTAD saves you from buying catastrophic late-stage bull traps. When price rejects at the ATH AVWAP / unfilled gap and loses the 9 EMA, short the weak bounce."
           ],
-          specs: "High ADR% leader (ADR ≥ 5%) gapping up +8% to +25%+ on huge volume (>3x–10x average)",
-          pivot: "Day 1: 1m or 5m ORH trigger. Day 2–5: Breakout above the horizontal consolidation shelf",
-          volume: "Massive institutional accumulation volume (>300%–1000% of 50-day average)",
-          rule: "Stop placed at Day 1 morning low or shelf low. Never let a stop exceed 50% of the stock's 20-day ADR."
+          specs: "Prior parabolic climax + sharp V-drop, followed by a deceptive bounce/base above EMAs that fails at ATH AVWAP or prior highs",
+          pivot: "Failed breakout / gap-up rejection into unfilled gap & ATH AVWAP, followed by 5m breakdown or declining 9 EMA bounce rejection",
+          volume: "Heavy distribution volume on failed breakout candle or weekly reversal bar",
+          rule: "Tight stop (~1.5%–1.7%) above rejection high. Keep probing shorts as long as price stays below ATH AVWAP / declining 21 EMA; cover into weakness at weekly 21 EMA / 150 EMA."
         },
         {
           num: "ML-05",
-          name: "Oversold Extreme / 3-Day Panic Reversal",
-          headline: "Mean-Reversion Snap-Back on Overstretched Momentum Leaders",
-          badge: "Mean Reversion",
-          sentiment: "bullish",
-          patternType: "oversold_panic_bounce",
-          quoteHeader: "Martin Luk's USIC Championship Playbook",
+          name: "Pullback Short into Declining 9/21/50 EMA",
+          headline: "Shorting Former Leaders & Sector ETFs on First Bounce into Declining EMAs",
+          badge: "Core Bear Playbook",
+          sentiment: "bearish",
+          patternType: "episodic_pivot",
+          quoteHeader: "Martin Luk's 2026 Playbook",
           originalText: [
-            "In volatile bull markets, top momentum leaders occasionally suffer severe 3-day panic flushes or gap-downs due to broad market sell-offs.",
-            "When a fundamentally sound market leader is stretched far below its 1-hour and 9 EMA, selling pressure becomes mathematically exhausted.",
-            "Luk monitors the 1-minute and 5-minute chart for an intraday capitulation spike, waiting for an intraday double bottom or 5m ORH reclaim to snipe a quick +5R to +10R bounce back to the 9/21 EMA."
+            "Every short comes from former leaders that degraded from Leading → Mediocre → Lagging watchlists. Once a leader or sector ETF (like SOXX) loses the 50 EMA, the first bounce back into the declining 9, 21, or 50 EMA is a pivotal trend-change short.",
+            "Prioritize gap-ups into declining EMAs + unfilled gaps + prior swing lows (break & retest), aligned with sector/index weakness and weak foreign peers (e.g., SK Hynix in Oct 2026).",
+            "Enter on 5m candle breakdown with stop at High of Day. Cover into weakness in 2–3 days using QQQ/SOXX hitting daily/weekly 9 or 21 EMA as your exit guide."
           ],
-          specs: "Leading stock drops 3 consecutive sessions, trading significantly below its rising 50 EMA or anchored AVWAP",
-          pivot: "Intraday 5m ORH reclaim or higher-low reversal wick during morning panic flush",
-          volume: "Climactic panic selling volume followed by sudden buying surge on the reclaim candle",
-          rule: "Stop placed directly beneath the panic low of the day. Take fast profits (50%+) into the first snap-back test of the 9 EMA."
+          specs: "Former leader below declining 9/21/50 EMAs making a weak 1–3 day bounce (ideally gap-up) into EMA + unfilled gap + prior swing low",
+          pivot: "5m candle breakdown after opening push stalls at daily/hourly declining EMA resistance",
+          volume: "Weak bounce volume followed by expanding sell volume on breakdown",
+          rule: "Stop at High of Day or intraday rejection bar high. Cover into weakness (do NOT trail EMAs on shorts—violent bear bounces will erase profits)."
         },
         {
           num: "ML-06",
-          name: "Short-Side Playbook: Weak Bounce into Declining 9/21 EMA",
-          headline: "Capitalizing on Broken High-Flyers in Market Corrections",
-          badge: "Short Strategy",
-          sentiment: "bearish",
-          patternType: "weak_ema_short_bounce",
-          quoteHeader: "Martin Luk's USIC Championship Playbook",
+          name: "Oversold Mean-Reversion Long & Leveraged ETF Edge",
+          headline: "Sniping Deep Gap-Down Exhaustion (3x ETF Asymmetric Bounce Math)",
+          badge: "Tactical Mean Reversion",
+          sentiment: "bullish",
+          patternType: "oversold_panic_bounce",
+          quoteHeader: "Martin Luk's 2026 Playbook",
           originalText: [
-            "While Martin Luk is predominantly long, in bear markets or severe corrections, he selectively shorts broken parabolic leaders that have violated their 21 EMA.",
-            "When a broken stock attempts a weak, low-volume bounce into its declining 9 EMA or 21 EMA and stalls out, sellers resume aggressive control.",
-            "Short entry is taken as price prints an upper rejection wick at the declining EMA and breaks below the prior hour's low, risking ≤ 2.0%."
+            "When a leading sector ETF (e.g., SOXX) or stretched leader (e.g., SNDK) suffers a deep panic gap-down (-3% to -8%+) directly into major structural support (prior base highs, unfilled gap, or major AVWAP), Luk plays a tactical mean-reversion bounce targeting the daily 21 EMA.",
+            "2026 Leveraged ETF Math Edge: If SOXX gaps down -8%, returning to breakeven is +8.7%. On 3x SOXL (down -24%), returning to breakeven is +31.6%—more than 3× the move from the low! (Double-edged sword: much higher overnight gap risk—only use on large ≥5% gaps with tight intraday risk.)",
+            "Case Study: Nov 25, 2026 SOXL & SNDK mean-reversion longs—target was the daily 21 EMA (self-critique: exited slightly early near 9 EMA)."
           ],
-          specs: "Former momentum leader trading below a downward-sloping 9 and 21 EMA making a feeble, low-volume counter-trend bounce",
-          pivot: "Breakdown below the 1-hour consolidation low or loss of the daily session VWAP",
-          volume: "Weak, drying volume on the bounce upward; expanding volume as price rejects downward",
-          rule: "Stop placed 1 tick above the bounce rejection high. Cover into heavy capitulation flushes or tests of the 200 SMA."
+          specs: "Stretched leader or sector ETF gapping down ≥ 3%–8% into major prior base high, unfilled gap, or Liberation Day / major swing AVWAP",
+          pivot: "Intraday Wyckoff spring / double-bottom reclaim or 15m/30m reversal breakout",
+          volume: "Panic capitulation washout volume on the morning flush",
+          rule: "Stop under intraday flush low. Target daily 21 EMA (follow the plan—don't panic-exit at 9 EMA if structure holds). Never hold 3x ETFs overnight without strong close cushion."
         }
       ],
       matrix: [
         {
-          dimension: "Setup 1: The 9/21 EMA & AVWAP Retest",
-          badge: "Primary Bread & Butter",
+          dimension: "Setup 1: Clustered EMA / 9–21 EMA Pullback",
+          badge: "80%+ Core Playbook",
           points: [
-            "Prior Move: Explosive impulsive rally (+30% to +60%+) out of a clean Stage 2 base.",
-            "The Retest: 3 to 7 sessions of quiet pullback on declining, dry volume (VDU).",
-            "Support Test: Price gently kisses the rising 9 EMA or 21 EMA and the Breakout AVWAP.",
-            "Entry: Intraday reversal wick off the EMA/AVWAP or 5m session VWAP reclaim.",
-            "Stop Loss: Directly beneath the pullback pivot low (1.0% to 2.0% risk)."
+            "Sweet Spot: 9, 21, and 50 EMAs tightly clustered and turning higher out of a multi-month/year base.",
+            "Catalyst Fuel: Highest-volume-in-1Y earnings EP that holds above the 9 EMA during market chop (e.g., DELL, MRVL, NBIS).",
+            "Trigger: Morning gap-down / flush undercut & reclaim, or 5m/15m candle high breakout.",
+            "Stop Loss: 15m/5m bar low or LoD (1.0%–2.0% risk, ≤ 50% ADR)."
           ]
         },
         {
-          dimension: "Setup 2: The Undercut & Reclaim ('Shakeout Snipe')",
-          badge: "2024–2025 Evolution",
+          dimension: "Setup 2: Parabolic Short (Climax Exhaustion)",
+          badge: "2026 Flagship",
           points: [
-            "Pattern: Stock briefly dips below a prior swing low or 21 EMA to flush stops.",
-            "Reclaim: Within 1 to 2 sessions, aggressive buyers step in and push price back above the level.",
-            "Significance: Traps short sellers and eliminates weak hands, creating high-velocity upside.",
-            "Entry: Reclaim of the undercut support level on heavy intraday volume.",
-            "Stop Loss: 1 tick below the flush low (often < 1.5% risk)."
+            "Climax Signs: Prolonged uptrend + 3+ consecutive gap-ups + widening candles + surging dollar volume + extreme stretch above weekly 9 EMA.",
+            "Trigger: Short INTO a morning gap-up on 1m Opening AVWAP breakdown (e.g., Jan 2026 GLD & SLV).",
+            "Sizing Edge: On slow, liquid macro ETFs with < 0.5% stops, Luk scaled up to 1% risk (>100% notional).",
+            "Exit: Trim 15% on violent intraday flush; cover into weakness at daily 21 EMA / weekly 9 EMA."
           ]
         },
         {
-          dimension: "Setup 3: Inside Day Compression Breakout",
-          badge: "Volatility Spring",
+          dimension: "Setup 3: UTAD / Fakeout After Parabolic Move",
+          badge: "Bull Trap Killer",
           points: [
-            "Pattern: 1 or 2 consecutive Inside Days (Day 2 High < Day 1 High and Day 2 Low > Day 1 Low).",
-            "Significance: Daily volatility contracts tightly against the rising 9 EMA.",
-            "Early Entry: Buy on breakout above the Inside Day High (IDH) before the major pivot.",
-            "Stop Loss: Placed at Inside Day Low (IDL) or morning LoD (risk ≤ 1.5%)."
+            "Context: After a parabolic climax + sharp V-drop, price builds a deceptive 'VCP / cup-and-handle' above EMAs.",
+            "Trigger: Failed breakout / rejection at ATH AVWAP & unfilled gap, then short the weak bounce into declining 9 EMA (e.g., Oct 2026 SNDK, Mar 2026 GLD/SLV).",
+            "Dual Benefit: Even for long-only traders, recognizing UTAD prevents devastating late-stage breakout losses."
           ]
         },
         {
-          dimension: "Setup 4: Episodic Pivot (EP) 2–5 Day Shelf",
-          badge: "Catalyst Engine",
+          dimension: "Setup 4: Pullback Short & Leveraged ETF Mean Reversion",
+          badge: "Two-Sided Mastery",
           points: [
-            "Catalyst: Monster 10%+ earnings or guidance gap-up on huge institutional volume.",
-            "The Shelf: Stock digests the gap in a tight 2%–4% range along the Earnings AVWAP.",
-            "Secondary Entry: Buy breakout of the shelf resistance with stop at shelf low.",
-            "Advantage: Bypasses Day-1 opening volatility while capturing the multi-week continuation."
+            "Pullback Shorts: First bounce into declining 50 EMA or 9/21 EMA on degraded leaders & SOXX (cover into weakness in 2–3 days).",
+            "Mean Reversion Longs: Deep gap-down (≥5%+) into prior base highs/gaps targeting daily 21 EMA.",
+            "3x ETF Math: On an -8% SOXX drop, SOXL (-24%) gains +31.6% back to breakeven (>3× bounce), but demands strict intraday stops and close cushion."
           ]
         }
       ],
       body: `
-### The Paradigm Shift: Why Martin Luk Evolved from Breakouts to Pullbacks & Undercuts
+### The 2026 Paradigm Shift: Why 80%+ of Luk's Trades Are Now Pullbacks & Shorts
+In 2025–2026, horizontal breakouts repeatedly suffered late-day shakeouts and false signals. Luk shifted **80%+ of his execution to pullbacks and shorts**:
 
-During his early career and initial 2021 drawdown, Luk attempted to buy traditional horizontal breakouts (buying at 52-week highs or base breakout points). In the choppy, algorithmic markets of 2024 and 2025, he discovered a critical flaw:
-
-| Feature | Conventional Breakout Buying | Martin Luk Pullback & Undercut Reclaim |
+| Feature | Conventional Breakout Buying | Martin Luk Pullbacks & Shorts (2026) |
 | :--- | :--- | :--- |
-| **Crowdedness** | Highly crowded; target of institutional algorithms | Stealthy; entered while retail traders are fearful |
-| **Stop Distance** | Typically 4.0% to 7.0% below the base rim | **Ultra-tight: 1.0% to 2.0% below intraday pivot** |
-| **Whipsaw Risk** | High (false breakouts, opening morning gap fades) | Low (entered *after* the shakeout has completed) |
-| **R-Multiple Potential** | +3R to +5R on a standard swing move | **+10R to +30R on the exact same price move!** |
-| **Day-1 Feedback** | Frequent opening chop and midday reversals | Immediate resolution (holds EMA/AVWAP or cuts quickly) |
+| **Gap Preference** | Chases gap-ups into extended resistance | **Loves gap-downs into support (Longs) & gap-ups into resistance (Shorts)** |
+| **Stop Distance** | Typically 4.0% to 7.0% below base rim | **Ultra-tight: 0.5% to 2.0% below 5m/15m bar or LoD/HoD** |
+| **Shakeout Risk** | High (crowded pivots, fakeout UTAD traps) | Low (entered *after* the flush or right at institutional rejection) |
+| **R-Multiple Potential** | +3R to +5R on a standard swing | **+10R to +36R+ on the exact same move** |
+| **Flexibility** | Stuck in cash or chopped during corrections | Profits on both sides—and short-side awareness protects long profits |
 
 ---
 
-### Setup 1: Anatomical Breakdown of the 9/21 EMA & AVWAP Retest
+### Real 2024–2026 Championship Case Studies
 
-\`\`\`
-       Peak High
-          /\\
-         /  \\   Quiet Orderly Pullback (Volume Dries Up)
-        /    \\
-       /      \\
-Breakout       ● ← ENTRY POINT: Reversal Wick off Confluence
- Pivot        / \\   (9/21 EMA + Breakout AVWAP + Prior Base Rim)
-    ─────────+   \\── STOP LOSS: Ultra-Tight (1.0% - 2.0%)
-\`\`\`
+#### 1. GLD & SLV — Textbook Parabolic Short (Jan 2026) & UTAD Re-Short (Mar 2026)
+- **Jan Parabolic Short:** After a 2-year uptrend, Gold stretched **+17% above its weekly 9 EMA** (~10× its normal 1.5% ADR) with 3 consecutive gap-ups and 2× surging volume. After two early probes (breakeven/small scratch), Luk nailed the 3rd attempt on a morning gap-up via a **1m Opening AVWAP breakdown (9:34 AM)**. With a **< 0.5% stop** and low gap risk, he risked **1% per trade** (>100% notional on GLD alone), trimmed 15% on the initial -10% intraday SLV flush, and covered into weakness near the daily 21 EMA / weekly 9 EMA.
+- **Mar UTAD Fakeout:** After the V-drop, GLD and SLV stabilized above EMAs looking "bullish." Recognizing the **Wyckoff UTAD** trap (like 1980 Gold and 2013 BTC), Luk shorted SLV gapping up into an unfilled gap + ATH AVWAP (0.5% risk) and covered at the weekly 21 EMA / 150 EMA.
 
-#### Verification Checklist for Setup 1:
-1. **Prior Thrust:** Stock must have demonstrated true market leadership (+30% to +60%+ impulsive thrust over the preceding 2 to 6 weeks).
-2. **Volume Drying Up (VDU):** Pullback candles must exhibit declining daily volume. Selling must be orderly and unforced.
-3. **No Structural Damage:** Pullback should not retrace more than 38% to 50% of the prior leg and must respect the rising 21 EMA.
-4. **Intraday Confirmation:** Do not blindly buy a falling knife. Wait for the stock to touch the confluence zone and confirm buyers via a 5-minute ORH or session VWAP reclaim.
+#### 2. DELL (+36R) & MRVL / NBIS / ARM — Clustered EMA Big-Base Longs (Mar–Apr 2026)
+- **Context:** While **QQQ** chopped under its 50 EMA in Feb–Mar, semis (**GLW**, **DELL**, **MRVL**, **ARM**) showed massive relative strength. **DELL** printed its **highest volume in over a year** on an earnings gap out of a 1.5-year VCP base and held above its 9 EMA.
+- **Execution:** Bought the morning flush undercut & reclaim of the 9 EMA on a 15m breakout (stop at 15m candle low, 20%–25% position size). Held through a 15% pullback to the 21 EMA by raising his stop to the reversal bar low, then exited all into strength on April 27 when **QQQ** went a full month without touching its 9 EMA (**+36R outlier**).
 
----
+#### 3. SNDK — Contrarian UTAD Short Against an +8,000% Run (Oct 2026 → +2,115% Year)
+- **Context:** **SNDK** ran **+8,000% in one year** ($3B → $300B market cap). By October, **QQQ** was still at all-time highs and social media was euphoric on AI memory fundamentals—but **IWM** had topped in August, Luk's **Leading** watchlist was draining into **Mediocre/Lagging**, **WDC** and **STX** were failing, and Korean/Japanese memory peers (**SK Hynix**, **Kioxia**) were wedging under ATH AVWAP.
+- **Execution:** Shorted the failed breakout & declining 9 EMA bounce on Oct 5 (~1.7% stop via inverse/proxy **SNDQ**), then doubled down on Oct 7 as price overshot back into the failed-breakout AVWAP. Covered into weakness near lows—catapulting his 2026 return from **+785% to > +2,000%**.
 
-### Setup 2: Anatomical Breakdown of the Undercut & Reclaim ("Shakeout Snipe")
-
-\`\`\`
-Prior Swing Low / Support Level
-──────────────┬───────────────────────────────● ← BUY TRIGGER (Reclaim with Volume)
-              │       Undercut Shakeout      /
-              │       (Flushes Retail Stops)/
-              └───────────────▼────────────┘
-                              ▲
-                       STOP LOSS (< 1.5%)
-\`\`\`
-
-#### Execution Rules for the Undercut & Reclaim:
-1. **The Trap:** The stock dips 0.5%–2% below a prominent swing low, horizontal shelf, or the rising 21 EMA. Stop-loss orders from breakout buyers are triggered.
-2. **The Absorption:** Instead of plunging, buyers step in aggressively. Volume spikes as institutions absorb the sell orders.
-3. **The Trigger:** As soon as price climbs back *above* the broken support level, Luk hits the buy button.
-4. **The Stop:** Placed 1 tick below the lowest point of the flush. Because the shakeout is already finished, if price re-breaks the low, the thesis is immediately invalidated.
-
----
-
-### Real USIC Championship Case Studies
-
-#### 1. GME (+54R Episodic Pivot — May 2024)
-- **Context:** Roaring Kitty returned to social media, triggering an unprecedented speculative volume surge.
-- **Luk's Execution:** Instead of chasing options or buying blindly, Luk waited for the Day-1 market open. He observed massive liquidity turnover and identified a tight 1-minute and 5-minute opening range.
-- **Risk Management:** He executed with a compressed **1.5% stop** at the morning low.
-- **Outcome:** The stock exploded upwards for multiple consecutive sessions. By scaling out into strength (+5R, +10R, +25R) and letting the final runner ride, the trade generated **over +54R** on a single campaign.
-
-#### 2. IONQ (+25R Handshake Confluence & 21 EMA Trend — Autumn 2024)
-- **Context:** Quantum computing emerged as an institutional theme cluster alongside RGTI and QBTS.
-- **Luk's Execution:** After an initial +50% thrust, IONQ pulled back quietly for 4 days into its rising 21 EMA and Breakout AVWAP. Daily volume contracted to the lowest level in a month.
-- **Risk Management:** Luk sniped the 5m session VWAP reclaim with a **1.4% stop**.
-- **Outcome:** IONQ resumed its advance, never closing below the daily 21 EMA for over 3 weeks. Luk trimmed 30% at +4R, raised the stop to breakeven, and trailed the core runner to lock in **+25R**.
-
-#### 3. RKLB & PLTR (Institutional 21 EMA Surfing)
-- Both names served as core compounding pillars during Luk's 2025 +969.8% USIC championship run.
-- By continuously recycling profits: buying 9/21 EMA pullbacks and inside day compressions, trimming at +3R to +5R, and trailing the remainder along the 21 EMA, Luk multiplied his equity curve with virtually zero overnight catastrophic risk.
+#### 4. GME (+54R EP, May 2024) & IONQ (+25R Handshake, Autumn 2024)
+- **GME:** 1m/5m ORH entry on Day-1 Roaring Kitty catalyst with a 1.5% stop → scaled into strength for **+54R**.
+- **IONQ:** 4-day dry-volume pullback to 21 EMA + Breakout AVWAP in the quantum cluster with a 1.4% stop → **+25R**.
 `
     },
     {
       id: "ml_execution",
       number: "04",
-      title: "Precision Execution: Intraday Timing, Micro-Stops & The Half-ADR Rule",
+      title: "Precision Execution: Intraday Timing, Re-Entries & The Half-ADR Rule",
       shortTitle: "4. Precision Execution",
       icon: "⚡",
-      summary: "Executing with razor-sharp precision: 1-minute and 5-minute Opening Range Highs (ORH), intraday AVWAP reclaims, and the non-negotiable Half-ADR (≤50% ADR) stop limit.",
+      summary: "Daily/weekly levels set the trap; 1m, 5m, and 15m charts pull the trigger. Master Opening AVWAP breaks, 5m/15m bar stops, systematic re-entries, and the ≤50% ADR limit.",
       indicators: [
         {
-          name: "1-Minute & 5-Minute Opening Range High (1m / 5m ORH)",
-          users: "Primary Intraday Trigger",
-          desc: "High of the first 1-minute or 5-minute bar (9:30–9:35 AM EST).",
+          name: "1. Daily Level → Intraday Trigger Workflow",
+          users: "Pre-Market to Open",
+          desc: "Know the exact daily/weekly support or resistance level BEFORE the open, then zoom exclusively into 1m/5m/15m charts after 9:30 AM.",
           bullets: [
-            "Filters early opening spread volatility while capturing rapid institutional demand.",
-            "Enter immediately as price crosses the 5m high with projected volume surging above average.",
-            "Stop loss is placed at the 5-minute Low of the Day (LoD), locking in a 1.0%–1.8% initial risk."
+            "Longs: Buy 1m/5m/15m candle high breakouts, 5m ORH, or morning flush undercuts & reclaims of the 9/21 EMA or AVWAP.",
+            "Shorts: Short 1m Opening AVWAP breakdowns (parabolic shorts) or 5m candle breakdowns after an opening bounce stalls at declining 9/21/50 EMA resistance.",
+            "Stops are tucked strictly at the 5m/15m bar low/high or Low/High of Day—never loose 5%–8% stops."
           ]
         },
         {
-          name: "Intraday Session VWAP Reclaim",
-          users: "Pullback Confirmation",
-          desc: "Timing entries on the 5-minute intraday chart as price reclaims the daily session VWAP.",
-          bullets: [
-            "If a stock opens soft and dips below session VWAP, wait for buyers to push it back above.",
-            "Enter on the 5-minute candle close back above session VWAP with stop at the morning low.",
-            "Confirms that sellers have exhausted intraday supply and institutional buyers have resumed control."
-          ]
-        },
-        {
-          name: "The Half-ADR (≤ 50% ADR) Stop Rule",
+          name: "2. The Half-ADR (≤ 50% ADR) Stop Rule",
           users: "Non-Negotiable Risk Limit",
-          desc: "The absolute dollar distance from entry to stop-loss must never exceed 50% of the stock's 20-day ADR.",
+          desc: "The dollar distance from entry to stop-loss should never exceed 50% of the stock's 20-day ADR.",
           bullets: [
-            "Stop Distance = Entry Price − Stop Price",
-            "Stop Distance % of ADR = (Stop Distance ÷ Daily ADR ($)) × 100 ≤ 50%",
-            "If the required structural stop exceeds 50% of ADR, the trade is rejected—wait for tighter consolidation or pass."
+            "Stop Distance % of ADR = (|Entry − Stop| ÷ Daily ADR ($)) × 100 ≤ 50%.",
+            "If the structural stop exceeds 50% of ADR, the stock is too extended—wait for an intraday pullback/flag or pass completely."
           ]
         },
         {
-          name: "The 'Day-1 Validation' Phenomenon",
-          users: "Fast Failure Principle",
-          desc: "Great momentum trades work almost immediately; bad trades linger and chop.",
+          name: "3. Persistent Re-Entry Protocol ('Keep Probing Until Structure Breaks')",
+          users: "2026 Execution Nuance",
+          desc: "Micro-stops guarantee frequent 0.3% paper-cut stop-outs—re-entering cleanly is essential to catching the +20R move.",
           bullets: [
-            "Over 80% of Luk's losing trades stop out within the first 15 to 90 minutes of entry.",
-            "If a trade does not demonstrate profit cushion or upside momentum by midday on Day 1, risk is elevated.",
-            "Never widen a stop or hold a failing trade overnight hoping for an opening miracle."
+            "Luk often takes 2 to 3 attempts on A+ setups (e.g., 3rd try nailed Jan 2026 GLD/SLV; multiple probes on Nov QUBT/IONQ).",
+            "Rule for Re-Entries: As long as the higher-timeframe structure remains intact (e.g., short stays below ATH AVWAP / declining 21 EMA; long holds rising 9/21 EMA), keep probing when a fresh intraday trigger appears.",
+            "Stop re-entering immediately if the higher-timeframe level is decisively violated or if you lack profit cushion during chop."
+          ]
+        },
+        {
+          name: "4. Leveraged ETF Execution Rules (2x / 3x ETFs)",
+          users: "Capital Efficiency & Mean Reversion",
+          desc: "Uses 2x/3x ETFs (`TSLL`, `AMDL`, `DUST`, `SOXL`) selectively for buying-power efficiency and deep gap-down math.",
+          bullets: [
+            "Buying Power Efficiency: Trading 2x inverse `DUST` instead of shorting slow-moving `GDX` frees margin for simultaneous positions.",
+            "Mean-Reversion Math: On ≥ 5% underlying gap-downs (`SOXX` -8% → `SOXL` -24%), a return to breakeven yields > 3× the bounce (+31.6% vs +8.7%).",
+            "Strict Caveat: Triple-leveraged ETFs carry severe overnight gap-down risk—only hold overnight if the Day-1 close builds a strong profit cushion."
           ]
         }
       ],
       body: `
 ### The Half-ADR Rule: Mathematical Validation
-Why is the **≤ 50% ADR rule** critical to Martin Luk's world-record performance?
-
-Let's look at the statistics:
-- If your stop is **1.0x ADR (100% of ADR)**, normal random daily volatility will stop you out 50% of the time, and reaching a **+3R** gain requires an extreme **3.0x ADR** move that occurs in less than 5% of trading days.
-- If your stop is **≤ 0.33x to 0.50x ADR**, reaching a **+3R** gain requires only a normal **1.0x to 1.5x ADR** expansion!
+Why is the **≤ 50% ADR rule** critical to Martin Luk's compounding?
+- If your stop is **1.0× ADR**, normal daily noise stops you out constantly, and reaching **+3R** requires an extreme **3.0× ADR** move.
+- If your stop is **≤ 0.25× to 0.50× ADR**, reaching **+3R to +5R** requires only a routine **1.0× to 1.5× ADR** expansion!
 
 \`\`\`
 Normal Daily Trading Range (1.0x ADR)
@@ -541,122 +487,120 @@ LoD                   Entry                     High
                                only a standard daily expansion!
 \`\`\`
 
-#### What If Price Gaps Past Your Trigger?
-Never chase a stock more than **0.5% to 1.0% past your planned pivot price**. Chasing widens your stop-loss, dilutes your R-multiple, and inflates downside exposure. If you miss the opening surge, wait for an intraday bull flag or retest.
+#### Avoid Early-Exit Panic (The 2026 ARM Lesson)
+In May 2026, Luk nailed a textbook 21 EMA + AVWAP entry on **ARM** with a strong close—then panicked and sold the next morning just because **QQQ** briefly touched its 9 EMA, missing a massive run. **Rule:** Once your stop is set, trust it—do not override a valid stop out of premature market fear.
 `
     },
     {
       id: "ml_management",
       number: "05",
-      title: "Trade Management & Scaling: The +3R to +5R Trim and 21 EMA Trail",
+      title: "Trade Management & Selling: Cycle-Aware Longs vs. Short Covers into Weakness",
       shortTitle: "5. Trade Management",
       icon: "📈",
-      summary: "Systematic profit realization without emotional interference: taking 25%–35% off at +3R to +5R, moving stops to breakeven, and surfing runners on the 21 EMA.",
+      summary: "How Martin Luk adapts his selling by market cycle and direction: holding longer early in uptrends, selling into strength late in extended rallies, and covering shorts into weakness in 2–3 days.",
       pyramid: [
         {
-          tranche: "STEP 1: PARTIAL PROFIT TRIM",
-          size: "Sell 25% to 35% of Position",
-          trigger: "+3R to +5R Gain (Typically Day 2 to 4)",
-          desc: "Lock in realized profit into the initial impulsive expansion. This cushions the account, pays for prior small losses, and immediately reduces mental pressure."
+          tranche: "STEP 1: TACTICAL TRIM INTO STRENGTH",
+          size: "Sell 15% to 35% of Position",
+          trigger: "+3R to +5R Gain (or Violent +10% Intraday Flush on Shorts)",
+          desc: "Lock in realized profit into the first impulsive push (or intraday volatility spike). Finances your risk, protects equity curve highs, and gives you the psychological calm to hold the core."
         },
         {
-          tranche: "STEP 2: ADJUST STOP TO BREAKEVEN",
-          size: "Risk Slashed to Exactly $0",
-          trigger: "Immediately Following Partial Trim",
-          desc: "Raise the stop-loss on the remaining 65%–75% position to your exact entry price (breakeven). The trade is now mathematically risk-free ('Free Roll')."
+          tranche: "STEP 2: BREAKEVEN / REVERSAL-BAR STOP",
+          size: "Risk Slashed to $0",
+          trigger: "Immediately Following Initial Trim",
+          desc: "Move stop on remaining shares to breakeven (or beneath the key pullback/reversal candle low during early-stage trends like DELL). Eliminates downside anxiety."
         },
         {
-          tranche: "STEP 3: 21 EMA / AVWAP DAILY TRAIL",
-          size: "Core Runner (65%–75% Position)",
-          trigger: "First Daily Close Below 21 EMA or AVWAP",
-          desc: "Hold the remaining core as long as price respects the rising 21 EMA. Liquidate ONLY on a daily close below the 21 EMA or loss of the Breakout AVWAP."
+          tranche: "STEP 3: CYCLE-AWARE EXIT (LONGS vs. SHORTS)",
+          size: "Core Runner (65%–85% Position)",
+          trigger: "Early Cycle: Trail 9/21 EMA | Late Cycle: Sell into Strength | Shorts: Cover into Weakness",
+          desc: "Early-cycle longs: trail 21 EMA / 9 EMA to capture +20R–36R runs. Late-cycle/extended longs: sell aggressively into strength and re-enter later rather than giving back 15%–20%. Shorts: cover into weakness (2–3 days) at daily 21 EMA / weekly 9–21 EMA."
         }
       ],
       body: `
-### The 3-Step Scaling Architecture
-Managing winning trades is where outsized returns are forged. Martin Luk separates his position into two distinct components:
-1. **The Tactical Tranche (25%–35%)**: Sold into the first multi-day push at **+3R to +5R** to bank profits.
-2. **The Core Runner (65%–75%)**: Held to capture multi-week institutional trend expansion along the rising 21 EMA.
+### The 2026 Selling Matrix: Context Dictates Everything
+One of the most common questions Luk receives is *"When do I sell into strength vs. trail with the EMAs?"* His 2026 framework splits selling cleanly by **market cycle stage** and **direction**:
 
-\`\`\`
-Entry: Risk = 1R (Stop ≤ 1.2%–2.0%)
-  ↓
-Day 2 to 4: Explosive thrust higher (+3R to +5R)
-  → SELL 25% to 35% to lock in profit cushion!
-  → Move stop on remainder to Breakeven ($0 Risk).
-  ↓
-Day 5+: Full trend surfing mode
-  → Trail with the rising 21-day EMA (or 9 EMA for climax runners).
-  → Exit remaining shares ONLY on the first daily close below 21 EMA.
-\`\`\`
+| Trade Context | Selling Strategy | Why? |
+| :--- | :--- | :--- |
+| **Early-Stage Uptrend Long** *(e.g., Apr 2026 DELL)* | **Hold Longer / Trail 21 EMA or Reversal Bar Low** | Market & sector just started a fresh wave; tolerating a healthy 10%–15% pullback unlocks +20R to +36R outliers. |
+| **Mid / Late-Stage Extended Long** *(e.g., May IONQ, Apr 27 QQQ extended)* | **Sell Aggressively into Strength** | When **QQQ** rallies weeks without touching its 9 EMA, a normal 5% index pullback can trigger a 15%–20% drawdown on high-beta longs. Book profits near highs and **re-enter** if it sets up again! |
+| **All Shorts & Parabolic Shorts** *(GLD, SLV, SNDK, SOXX)* | **Cover into Weakness (2–3 Day Swings)** | **Never trail EMAs on shorts.** Bear markets produce violent rip-your-face-off bounces. Cover into capitulation flushes using daily 21 EMA, weekly 9/21 EMA, or **QQQ**/**SOXX** support as your guide. |
+| **Mean-Reversion Longs** *(Nov SOXL, SNDK)* | **Fixed Target at Daily 21 EMA** | Treat counter-trend bounces strictly as swings back to the declining 21 EMA (don't overstay—and don't panic-exit early at the 9 EMA). |
 
----
-
-#### The Psychology of the Breakeven Stop
-Once a trade hits **+3R** and you trim 30% while raising your stop to breakeven, **the worst possible outcome is a guaranteed winning trade**. 
-
-This psychological milestone frees your mind from fear and greed. You no longer obsessively watch every intraday tick. You can comfortably let the stock pull back and test the 21 EMA without feeling compelled to sell prematurely.
+#### Protecting Equity Curve Highs vs. Maximizing Every Tick
+Luk explicitly accepts selling some runners early as a **deliberate trade-off**: because entry timing is his greatest strength, he prefers keeping his equity curve near highs and finding a fresh micro-stop re-entry rather than sitting through brutal 20% round-trips waiting for a 50 EMA break.
 `
     },
     {
       id: "ml_equity_curve",
       number: "06",
-      title: "Equity Curve Feedback & Risk Modulation: Surviving Chop and Compounding",
-      shortTitle: "6. Equity Curve & Risk",
+      title: "2026 Risk & Drawdown Mastery: 0.3% Risk, Slow Size-Ups & Manual Drawdowns",
+      shortTitle: "6. Risk & Psychology",
       icon: "🧭",
-      summary: "How Martin Luk survived drawdowns and won USIC: using personal equity curve highs and drawdowns as an objective throttle for position sizing and leverage.",
+      summary: "Martin Luk's 2026 risk upgrades: cutting standard risk to 0.3%, sizing up slower than your account, creating 'manual drawdowns' by withdrawing profits, aggressive exposure when traction hits, and avoiding the 3 biggest mistakes.",
       rules: [
         {
-          title: "The Equity Curve as Your True Market Indicator",
-          badge: "Objective Reality",
-          desc: "Your personal trading results reflect market health better than any news headline or technical indicator. When your setups follow through effortlessly, the market is healthy; when stops trigger repeatedly, the market is in chop."
+          title: "0.3% Standard Risk & 20%–25% Position Sizing",
+          badge: "2026 Upgrade",
+          desc: "Lowered standard risk per trade from 0.5% (2025) → 0.4% → 0.3% (2026), with typical position sizes of ~21%–22% (max 25%) across 5–8 active positions. Only sizes up to 1.0% risk on rare, low-ADR macro A++ setups (like Jan GLD/SLV)."
         },
         {
-          title: "Drawdown Protocol: Cut Size in Half",
-          badge: "Capital Preservation",
-          desc: "If your account draws down -3% to -5% from peak equity, immediately slash your position sizing and dollar risk in half (from 1.0% down to 0.5% or 0.25%). Never fight a losing streak with bigger size."
+          title: "Size Up Slower Than Your Account",
+          badge: "Anti-Boom-Bust",
+          desc: "The biggest drawdowns ALWAYS follow the biggest gains (when market cycles turn choppy and confidence peaks). If your account doubles ($10K → $20K), lag your sizing—do NOT immediately double your dollar risk!"
         },
         {
-          title: "Earn the Right to Size Up",
-          badge: "Pyramiding Equity",
-          desc: "Only increase position sizes when you are operating on a profit cushion generated from previous winning trades. Use the market's money to finance larger risks."
+          title: "Create a 'Manual Drawdown' (Withdraw Profits)",
+          badge: "Ego Reset",
+          desc: "After a hot run, withdraw part of your gains from the brokerage account. Seeing a smaller account balance creates an artificial 'drawdown' that resets your ego and stops you from taking sloppy B-setups with 'house money.'"
         },
         {
-          title: "Concentration Discipline",
-          badge: "Max 4 to 6 Positions",
-          desc: "Hold 4 to 6 high-conviction momentum leaders at any one time (15% to 25% position sizing). Diversifying into 20 names dilutes alpha and makes tight execution impossible."
+          title: "Aggressive Exposure (Only When BOTH You & Market Are Ready)",
+          badge: "Lockout Rallies",
+          desc: "Modern lockout rallies and pullback short windows last only 1–3 days. Never ramp in a drawdown—but once you have initial traction (1–2 working trades / monthly cushion) AND improving breadth + index confluence, deploy 5–8 positions rapidly."
         }
       ],
       body: `
-### The Equity Curve Throttle System
-Many traders evaluate market conditions by watching index charts or reading macroeconomic commentary. Martin Luk evaluates market conditions through his **personal equity curve**:
+### The 2026 Equity Curve & Exposure Engine
+Luk's goal is keeping **realized principal drawdowns** minimal (his ~25% max drawdown in 2026 was primarily unrealized open-profit giveback on high-beta runners, not principal loss):
 
 \`\`\`
-Equity Curve at New All-Time Highs
-  ▲
-  │   GREEN STATE: Maximum Aggression
-  │   Risk: 0.75% – 1.0% per trade | Exposure: 100% invested | 4–6 Positions
-──┼──────────────────────────────────────────────────────────────────────────
-  │   YELLOW STATE: Minor Pullback (-2% to -4% from peak)
-  │   Risk: 0.40% – 0.50% per trade | Exposure: 50% invested | Pass on B-setups
-──┼──────────────────────────────────────────────────────────────────────────
-  │   RED STATE: Drawdown (-5%+ from peak)
-  ▼   Risk: 0.20% – 0.25% per trade | Move 80%–100% to Cash | Protect Mental Capital
+1. DRAWDOWN / CHOP STATE (No Traction · Losing Streak)
+   → Risk: 0.20%–0.30% | Small test positions or Cash | ZERO aggressive ramping
+
+2. TRACTION CONFIRMED ("Me + Market Both Ready")
+   → 1–2 working trades + profit cushion + improving breadth (Leading list expanding)
+   → AGGRESSIVE EXPOSURE: Deploy 5–8 positions (20%–22% each) within 1–3 days
+     before lockout rally or short window closes!
+
+3. POST-HOT-RUN PROTECTION ("Biggest Drawdowns Follow Biggest Gains")
+   → SIZE UP SLOWER than account growth (lag risk behind new equity highs)
+   → CREATE A MANUAL DRAWDOWN: Withdraw part of profits to reset ego & stay sharp
 \`\`\`
 
-#### Why Revenge Trading Destroys Compounding
-A -50% loss requires a +100% gain just to get back to even. By contrast, a tightly managed -5% drawdown requires only a +5.3% gain to make a new high.
+---
 
-By cutting position sizes during losing streaks, Luk ensures that drawdowns remain shallow paper cuts. When the market turns and a fresh leadership wave begins, he is operating with intact capital and razor-sharp mental clarity.
+### The 3 Biggest Mistakes Martin Luk Fixed in 2026 (And How You Can Avoid Them)
+1. **Early Exits / Overriding Stops (ARM, May 2026):** Exiting a textbook entry one day later out of premature index anxiety instead of honoring the planned stop, missing a massive trend.
+2. **Poor Situational Awareness After Climax Runs (Aug 2026):** Loading up **15 long positions** on a bounce right after a steep parabolic run (forgetting the UTAD / fakeout risk), suffering painful round-trips on the Aug 18 gap-down. *Fix: Stay light after climax moves and respect breadth warnings.*
+3. **Behavioral Slippage After Good Runs (June 2026):** Getting relaxed after a great Apr–May run, taking B-setups, chasing entries, and widening stops. *Fix: Size up slower, withdraw profits ("manual drawdown"), and log every mistake in a private journal (e.g., private Discord channel) to stay accountable.*
+
+---
+
+### Daily Routine & Part-Time Viability
+- **Don't need 100% screen time:** Luk notes that even with a 9–5 job (10%–20% of his screen time), triple-digit returns are achievable once your process is dialed in—focus on pre-market scanning, key daily/weekly levels, and disciplined hard stops.
+- **Must enjoy the boring work:** Chart study (scrolling decades back on weekly/1h charts), private mistake journaling, and daily watchlist maintenance—not just clicking buttons—are what separate top performers from mediocre traders.
 `
     },
     {
       id: "ml_checklist",
       number: "07",
-      title: "Interactive Martin Luk Pre-Trade Checklist",
+      title: "Interactive Martin Luk Pre-Trade Checklist (2026)",
       shortTitle: "7. Pre-Trade Checklist",
       icon: "✅",
-      summary: "Mandatory pre-flight checklist: verify all 10 non-negotiable Martin Luk rules (ADR%, stop compression, AVWAP, and risk limits) before placing an order."
+      summary: "Mandatory pre-flight checklist: verify all 10 non-negotiable 2026 Martin Luk rules ($100M+ liquidity, ADR%, clustered EMAs/AVWAP, UTAD check, ≤50% ADR stop, 0.3%–0.5% risk, and cycle-aware exit plan)."
     },
     {
       id: "ml_calculator",
@@ -664,7 +608,7 @@ By cutting position sizes during losing streaks, Luk ensures that drawdowns rema
       title: "Interactive Stop Compression & Exponential R-Multiple Calculator",
       shortTitle: "8. Stop & R Calculator",
       icon: "🧮",
-      summary: "Calculate exact share sizing, verify the ≤50% ADR limit, compare compressed vs. conventional R-multiples, and generate your 21 EMA trailing plan."
+      summary: "Calculate exact share sizing at 0.3%–0.5% risk, verify the ≤50% ADR limit, compare compressed vs. conventional R-multiples, and generate your cycle-aware scaling plan."
     }
   ]
 };

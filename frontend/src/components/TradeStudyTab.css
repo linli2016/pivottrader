@@ -104,12 +104,6 @@
   color: #34d399;
 }
 
-.ts-chip-status.active {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: #38bdf8;
-  color: #7dd3fc;
-}
-
 .ts-chip-trader.active {
   background: rgba(168, 85, 247, 0.22);
   border-color: #a855f7;

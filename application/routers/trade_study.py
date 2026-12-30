@@ -25,8 +25,6 @@ class TradeStudyCreateSchema(BaseModel):
     exit_date: Optional[str] = None
     exit_price: Optional[float] = None
     status: Optional[str] = None
-    study_status: Optional[str] = "UNSEEN"
-    saved: bool = False
     video_url: Optional[str] = None
     video_timestamp: Optional[str] = ""
     notes: Optional[str] = ""
@@ -50,8 +48,6 @@ class TradeStudyUpdateSchema(BaseModel):
     exit_date: Optional[str] = None
     exit_price: Optional[float] = None
     status: Optional[str] = None
-    study_status: Optional[str] = None
-    saved: Optional[bool] = None
     video_url: Optional[str] = None
     video_timestamp: Optional[str] = None
     notes: Optional[str] = None

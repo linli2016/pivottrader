@@ -26,6 +26,7 @@ themes:
   - RMBS
   - SITM
   - MXL
+  - PI
 - name: AI Cloud & Data Centers
   description: Hyperscalers, cloud hyperscale infrastructure, AI server builders,
     and networking fabric
@@ -47,6 +48,9 @@ themes:
   - FSLY
   - DOCN
   - EQIX
+  - ANT
+  - FFIV
+  - ATEN
 - name: Power & Electrification
   description: Grid modernization, electrical equipment, independent power producers,
     and utility power
@@ -214,6 +218,7 @@ themes:
   - GOOG
   - MSFT
   - HON
+  - QNT
 - name: Memory & Storage
   description: DRAM, NAND flash memory, enterprise solid-state drives, and hard disk
     storage
@@ -228,6 +233,7 @@ themes:
   - NLST
   - CRSR
   - SMCI
+  - P
 - name: Semiconductor Equipment
   description: Wafer fab equipment, lithography, etch, deposition, and semiconductor
     process control
@@ -275,6 +281,7 @@ themes:
   - BB
   - TLS
   - NTSK
+  - AVPT
 - name: AI Software & Data
   description: Enterprise AI platforms, cloud data warehouses, document search, and
     analytics software
@@ -310,6 +317,7 @@ themes:
   - TWLO
   - SOUN
   - BBAI
+  - ANT
 - name: Crypto & Blockchain
   description: Bitcoin treasury holdings, crypto asset exchanges, and high-efficiency
     proof-of-work miners
@@ -361,6 +369,9 @@ themes:
   - GPN
   - KLAR
   - CHYM
+  - FRHC
+  - LIFE
+  - UPBD
 - name: Space Economy
   description: Small-sat launch services, satellite constellations, lunar landers,
     and Earth observation
@@ -411,6 +422,7 @@ themes:
   - DRS
   - AXON
   - ESLT
+  - ATRO
 - name: Gene Editing & Genomics
   description: CRISPR therapeutics, base editing, liquid biopsy, and next-gen DNA
     sequencing
@@ -433,6 +445,7 @@ themes:
   - VCYT
   - MYGN
   - BNGO
+  - ADPT
 - name: GLP-1 & Obesity
   description: Incretin mimetics, GLP-1/GIP dual agonists, oral weight loss drugs,
     and metabolic therapies
@@ -468,6 +481,7 @@ themes:
   - OUST
   - MBLY
   - TSLA
+  - AGLT
 - name: EV & Autonomy
   description: Electric vehicle manufacturers, autonomous driving software, and next-gen
     fleet mobility
@@ -593,6 +607,10 @@ themes:
   - IRTC
   - PRCT
   - NVCR
+  - AXGN
+  - ATRC
+  - ENOV
+  - HNGE
 - name: AdTech & Digital Advertising
   description: Programmatic ad exchanges, mobile app monetization, social ad platforms,
     and marketing analytics
@@ -615,6 +633,7 @@ themes:
   - DSP
   - PERI
   - QNST
+  - LFTO
 - name: Shipping & Tankers
   description: Crude oil tankers, product tankers, dry bulk carriers, container lines,
     and LNG/LPG shipping
@@ -730,6 +749,8 @@ themes:
   - DUOL
   - LYV
   - TKO
+  - MSGR
+  - CHTR
 - name: Consumer Growth & Fast-Casual
   description: High-growth restaurant chains, athletic footwear, specialty apparel,
     and consumer staples leaders
@@ -764,6 +785,10 @@ themes:
   - GAP
   - AEO
   - FIGS
+  - BRBR
+  - SN
+  - WEN
+  - PRGO
 - name: Industrial & Infrastructure Buildout
   description: Heavy equipment, aggregates, electrical/mechanical engineering, and
     US infrastructure contractors
@@ -832,6 +857,9 @@ themes:
   - KVYO
   - IOT
   - GTLB
+  - NAVN
+  - AVPT
+  - PRCH
 - name: Travel, Airlines & Cruises
   description: Commercial airlines, cruise operators, online travel agencies, and
     global hotel chains
@@ -856,3 +884,98 @@ themes:
   - MMYT
   - TRIP
   - SABR
+  - NAVN
+- name: Clinical Biotech & Therapeutics
+  description: Clinical-stage and commercial biopharma leaders across oncology, immunology,
+    neurology, rare disease, and preclinical CROs
+  symbols:
+  - SMMT
+  - RLAY
+  - ALKS
+  - MBX
+  - ERAS
+  - XENE
+  - VRDN
+  - KYMR
+  - AMLX
+  - ORKA
+  - PVLA
+  - KOD
+  - TNGX
+  - DNTH
+  - MRNA
+  - XERS
+  - REPL
+  - ETON
+  - XNCR
+  - KNSA
+  - TRAX
+  - CRL
+  - ADPT
+  - VRTX
+  - REGN
+  - ARGX
+  - ALNY
+  - INSM
+  - PCVX
+  - RNA
+  - NUVL
+  - BBIO
+  - CYTK
+  - MDGL
+  - KRYS
+  - EXEL
+  - IONS
+  - BMRN
+  - HALO
+- name: E-Commerce & Online Marketplaces
+  description: Online retail platforms, pet & specialty e-commerce, luxury resale, and
+    digital marketplaces
+  symbols:
+  - CHWY
+  - REAL
+  - AMZN
+  - SHOP
+  - MELI
+  - SE
+  - CVNA
+  - EBAY
+  - ETSY
+  - W
+  - CART
+  - CPNG
+  - PDD
+  - JD
+  - BABA
+  - DASH
+- name: InsurTech & Digital Insurance
+  description: Digital life, home, auto, and specialty insurance platforms modernizing
+    underwriting and distribution
+  symbols:
+  - LIFE
+  - PRCH
+  - LMND
+  - ROOT
+  - OSCR
+  - HIPO
+  - KNSL
+  - PGR
+  - TRV
+  - CB
+  - ALL
+- name: IT Services & Cloud Modernization
+  description: Enterprise IT infrastructure services, cloud migration, digital engineering,
+    and managed consulting
+  symbols:
+  - KD
+  - DXC
+  - ACN
+  - IBM
+  - CTSH
+  - EPAM
+  - IT
+  - INFY
+  - WIT
+  - GLOB
+  - CDW
+  - EXLS

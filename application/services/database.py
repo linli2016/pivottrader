@@ -765,6 +765,8 @@ class DatabaseService:
 
             where_str = "\n                  AND ".join(where_clauses)
 
+            needs_double_rev = bool(raw_expr and ("DOUBLE_REVERSAL" in used_variables))
+            lag_window_days = 65 if needs_double_rev else 45
             lag_vol20_select = (
                 "db.* EXCLUDE (vol_20d_ma),\n"
                 "                        COALESCE(db.vol_20d_ma, AVG(db.volume) OVER (PARTITION BY db.symbol ORDER BY db.date ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING)) as vol_20d_ma,"
@@ -772,7 +774,72 @@ class DatabaseService:
                 "db.*,\n"
                 "                        AVG(db.volume) OVER (PARTITION BY db.symbol ORDER BY db.date ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING) as vol_20d_ma,"
             )
-            cte_lags = f"""
+            if has_lags and needs_double_rev:
+                cte_lags = f"""
+                lagged_bars_raw AS (
+                    SELECT 
+                        {lag_vol20_select}
+                        LAG(db.close, 1) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_c1,
+                        LAG(db.close, 2) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_c2,
+                        LAG(db.close, 3) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_c3,
+                        LAG(db.close, 4) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_c4,
+                        LAG(db.close, 5) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_c5,
+                        LAG(db.open, 1) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_o1,
+                        LAG(db.high, 1) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_h1,
+                        LAG(db.low, 1) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_l1,
+                        LAG(db.volume, 1) OVER (PARTITION BY db.symbol ORDER BY db.date) as lag_v1,
+                        AVG(db.close) OVER (PARTITION BY db.symbol ORDER BY db.date ROWS BETWEEN 9 PRECEDING AND CURRENT ROW) as sma_10,
+                        AVG(db.close) OVER (PARTITION BY db.symbol ORDER BY db.date ROWS BETWEEN 19 PRECEDING AND CURRENT ROW) as sma_20,
+                        ROUND((db.close * 0.3839 + 
+                            LAG(db.close, 1) OVER (PARTITION BY db.symbol ORDER BY db.date) * 0.2559 + 
+                            LAG(db.close, 2) OVER (PARTITION BY db.symbol ORDER BY db.date) * 0.1706 + 
+                            LAG(db.close, 3) OVER (PARTITION BY db.symbol ORDER BY db.date) * 0.1137 + 
+                            LAG(db.close, 4) OVER (PARTITION BY db.symbol ORDER BY db.date) * 0.0758), 2) as ema_5,
+                        ROUND((db.close - LAG(db.close, 5) OVER (PARTITION BY db.symbol ORDER BY db.date)) / NULLIF(LAG(db.close, 5) OVER (PARTITION BY db.symbol ORDER BY db.date), 0) * 100.0, 2) as ret_1w,
+                        MAX(db.high) OVER (PARTITION BY db.symbol ORDER BY db.date ROWS BETWEEN 20 PRECEDING AND CURRENT ROW) as dr_high_20d,
+                        ROW_NUMBER() OVER (PARTITION BY db.symbol ORDER BY db.date) as dr_rn
+                    FROM daily_bars db
+                    WHERE db.date >= CAST('{actual_date_str}' AS DATE) - INTERVAL {lag_window_days} DAY
+                      AND db.date <= CAST('{actual_date_str}' AS DATE)
+                ),
+                double_rev_bars AS (
+                    SELECT
+                        *,
+                        (
+                            low <= COALESCE(ema_10, sma_10)
+                            AND atr_20d > 0
+                            AND ((dr_high_20d - low) / NULLIF(close, 0) * 100.0) >= 1.2 * atr_20d
+                            AND ((high - low) / NULLIF(close, 0) * 100.0) >= 0.8 * atr_20d
+                            AND ((close - low) / NULLIF(high - low, 0)) >= 0.50
+                            AND ((LEAST(open, close) - low) / NULLIF(high - low, 0)) >= 0.30
+                        ) AS dr_is_rev
+                    FROM lagged_bars_raw
+                ),
+                lagged_bars AS (
+                    SELECT
+                        r2.*,
+                        (
+                            r2.dr_is_rev
+                            AND EXISTS (
+                                SELECT 1 FROM double_rev_bars r1
+                                WHERE r1.symbol = r2.symbol
+                                  AND r1.dr_rn BETWEEN r2.dr_rn - 22 AND r2.dr_rn - 1
+                                  AND r1.dr_is_rev
+                                  AND ABS(r2.low - r1.low) / NULLIF(r2.close, 0) * 100.0 <= 0.75 * r2.atr_20d
+                                  AND r2.volume < r1.volume
+                                  AND NOT EXISTS (
+                                      SELECT 1 FROM double_rev_bars rm
+                                      WHERE rm.symbol = r2.symbol
+                                        AND rm.dr_rn > r1.dr_rn AND rm.dr_rn < r2.dr_rn
+                                        AND rm.close < LEAST(r1.low, r2.low) - 0.3 * (r2.close * r2.atr_20d / 100.0)
+                                  )
+                            )
+                        ) AS double_reversal
+                    FROM double_rev_bars r2
+                ),
+            """
+            elif has_lags:
+                cte_lags = f"""
                 lagged_bars AS (
                     SELECT 
                         {lag_vol20_select}
@@ -794,10 +861,12 @@ class DatabaseService:
                             LAG(db.close, 4) OVER (PARTITION BY db.symbol ORDER BY db.date) * 0.0758), 2) as ema_5,
                         ROUND((db.close - LAG(db.close, 5) OVER (PARTITION BY db.symbol ORDER BY db.date)) / NULLIF(LAG(db.close, 5) OVER (PARTITION BY db.symbol ORDER BY db.date), 0) * 100.0, 2) as ret_1w
                     FROM daily_bars db
-                    WHERE db.date >= CAST('{actual_date_str}' AS DATE) - INTERVAL 45 DAY
+                    WHERE db.date >= CAST('{actual_date_str}' AS DATE) - INTERVAL {lag_window_days} DAY
                       AND db.date <= CAST('{actual_date_str}' AS DATE)
                 ),
-            """ if has_lags else ""
+            """
+            else:
+                cte_lags = ""
             from_table = "lagged_bars db" if has_lags else "daily_bars db"
 
             qualify_clause = f"QUALIFY {expr_qualify}" if expr_qualify else ""
@@ -935,7 +1004,6 @@ class DatabaseService:
                     db.stage2_days,
                     db.weinstein_stage,
                     ROUND((db.close - pb.prev_close) / NULLIF(pb.prev_close, 0) * 100.0, 2) as chg_pct,
-                    db.er_20d,
                     db.normalized_rs,
                     f.sales_yoy_growth,
                     f.eps_seq_qoq_growth,
@@ -999,8 +1067,8 @@ class DatabaseService:
                 vol_val = row[16]
                 vol_ma = row[2]
                 rel_vol = row[38]
-                vol_20d_ma = float(row[86]) if len(row) > 86 and row[86] is not None else None
-                curve_5m = list(row[87]) if len(row) > 87 and row[87] is not None and len(row[87]) == 78 else None
+                vol_20d_ma = float(row[85]) if len(row) > 85 and row[85] is not None else None
+                curve_5m = list(row[86]) if len(row) > 86 and row[86] is not None and len(row[86]) == 78 else None
                 baseline_vol = vol_20d_ma if (vol_20d_ma is not None and vol_20d_ma > 0) else vol_ma
                 if vol_val is not None and baseline_vol is not None and baseline_vol > 0 and vol_frac > 0:
                     proj_rvol = round(float(vol_val) / (float(baseline_vol) * vol_frac), 2)
@@ -1094,17 +1162,16 @@ class DatabaseService:
                     "chg_pct": float(row[76]) if len(row) > 76 and row[76] is not None else None,
                     "today_pct": float(row[76]) if len(row) > 76 and row[76] is not None else None,
                     "ext_atr_50": round(((row[1] - row[17]) / row[17]) / (row[12] / 100.0), 2) if (row[1] is not None and row[17] is not None and row[17] > 0 and row[12] is not None and row[12] > 0) else None,
-                    "er_20d": float(row[77]) if len(row) > 77 and row[77] is not None else None,
-                    "normalized_rs": float(row[78]) if len(row) > 78 and row[78] is not None else None,
-                    "sales_yoy_growth": float(row[79]) if len(row) > 79 and row[79] is not None else None,
-                    "eps_seq_qoq_growth": float(row[80]) if len(row) > 80 and row[80] is not None else None,
-                    "sales_seq_qoq_growth": float(row[81]) if len(row) > 81 and row[81] is not None else None,
-                    "eps_ttm_yoy_growth": float(row[82]) if len(row) > 82 and row[82] is not None else None,
-                    "sales_ttm_yoy_growth": float(row[83]) if len(row) > 83 and row[83] is not None else None,
-                    "float_shares": float(row[84]) if len(row) > 84 and row[84] is not None else None,
-                    "market_cap": float(row[85]) if len(row) > 85 and row[85] is not None else None,
+                    "normalized_rs": float(row[77]) if len(row) > 77 and row[77] is not None else None,
+                    "sales_yoy_growth": float(row[78]) if len(row) > 78 and row[78] is not None else None,
+                    "eps_seq_qoq_growth": float(row[79]) if len(row) > 79 and row[79] is not None else None,
+                    "sales_seq_qoq_growth": float(row[80]) if len(row) > 80 and row[80] is not None else None,
+                    "eps_ttm_yoy_growth": float(row[81]) if len(row) > 81 and row[81] is not None else None,
+                    "sales_ttm_yoy_growth": float(row[82]) if len(row) > 82 and row[82] is not None else None,
+                    "float_shares": float(row[83]) if len(row) > 83 and row[83] is not None else None,
+                    "market_cap": float(row[84]) if len(row) > 84 and row[84] is not None else None,
                     "vol_20d_ma": vol_20d_ma,
-                    "ret_1y": row[88] if len(row) > 88 else None
+                    "ret_1y": row[87] if len(row) > 87 else None
                 })
 
             if not candidates:
@@ -1822,7 +1889,7 @@ class DatabaseService:
             
             # Get latest RS, ATR, TI65, and Volume metrics (fast lookup with index)
             latest_bar = conn.execute("""
-                SELECT rs_score, rs_rank, atr_20d, ti_65, COALESCE(dollar_vol_50d_ma, close * vol_50d_ma) as dollar_vol_50d_ma, vol_50d_ma, adr_20d, ret_1m, ret_3m, ret_6m, is_52w_high, high_52w, low_52w, dist_from_52w_high, er_20d, ret_1y
+                SELECT rs_score, rs_rank, atr_20d, ti_65, COALESCE(dollar_vol_50d_ma, close * vol_50d_ma) as dollar_vol_50d_ma, vol_50d_ma, adr_20d, ret_1m, ret_3m, ret_6m, is_52w_high, high_52w, low_52w, dist_from_52w_high, ret_1y
                 FROM daily_bars
                 WHERE symbol = ?
                 ORDER BY date DESC
@@ -1843,22 +1910,7 @@ class DatabaseService:
             high_52w = float(latest_bar[11]) if latest_bar and len(latest_bar) > 11 and latest_bar[11] is not None else None
             low_52w = float(latest_bar[12]) if latest_bar and len(latest_bar) > 12 and latest_bar[12] is not None else None
             dist_from_52w_high = float(latest_bar[13]) if latest_bar and len(latest_bar) > 13 and latest_bar[13] is not None else None
-            er_20d = float(latest_bar[14]) if latest_bar and len(latest_bar) > 14 and latest_bar[14] is not None else None
-            ret_1y = latest_bar[15] if latest_bar and len(latest_bar) > 15 else None
-
-            if er_20d is None:
-                closes_rows = conn.execute("""
-                    SELECT close FROM daily_bars
-                    WHERE symbol = ?
-                    ORDER BY date DESC
-                    LIMIT 21
-                """, [symbol]).fetchall()
-                if len(closes_rows) == 21:
-                    c = [r[0] for r in closes_rows]
-                    net = c[0] - c[-1]
-                    path = sum(abs(c[i] - c[i+1]) for i in range(20))
-                    if path > 1e-8:
-                        er_20d = round(net / path, 3)
+            ret_1y = latest_bar[14] if latest_bar and len(latest_bar) > 14 else None
 
             return {
                 "metadata": meta_dict,
@@ -1869,7 +1921,6 @@ class DatabaseService:
                 "rs_rank": rs_rank,
                 "adr_20d": adr_20d if adr_20d is not None else atr_20d,
                 "atr_20d": atr_20d,
-                "er_20d": er_20d,
                 "ti_65": ti_65,
                 "ret_1m": ret_1m,
                 "ret_3m": ret_3m,
@@ -1891,7 +1942,6 @@ class DatabaseService:
                     "rs_rank": rs_rank,
                     "ti_65": ti_65,
                     "adr_20d": adr_20d if adr_20d is not None else atr_20d,
-                    "er_20d": er_20d,
                     "ret_1m": ret_1m,
                     "ret_3m": ret_3m,
                     "ret_6m": ret_6m,
@@ -2125,7 +2175,7 @@ class DatabaseService:
             if limit and limit > 0:
                 lookback = limit + 260
                 rows = conn.execute("""
-                    SELECT date, open, high, low, close, volume, sma_50, sma_150, sma_200, rs_rank, ti_65, vol_50d_ma, high_52w, low_52w, dist_from_52w_high, atr_20d, adr_20d, er_20d
+                    SELECT date, open, high, low, close, volume, sma_50, sma_150, sma_200, rs_rank, ti_65, vol_50d_ma, high_52w, low_52w, dist_from_52w_high, atr_20d, adr_20d
                     FROM daily_bars
                     WHERE symbol = ?
                     ORDER BY date DESC
@@ -2133,7 +2183,7 @@ class DatabaseService:
                 """, [symbol, lookback]).fetchall()
             else:
                 rows = conn.execute("""
-                    SELECT date, open, high, low, close, volume, sma_50, sma_150, sma_200, rs_rank, ti_65, vol_50d_ma, high_52w, low_52w, dist_from_52w_high, atr_20d, adr_20d, er_20d
+                    SELECT date, open, high, low, close, volume, sma_50, sma_150, sma_200, rs_rank, ti_65, vol_50d_ma, high_52w, low_52w, dist_from_52w_high, atr_20d, adr_20d
                     FROM daily_bars
                     WHERE symbol = ?
                     ORDER BY date ASC
@@ -2150,7 +2200,7 @@ class DatabaseService:
         closes = []
         prior_vols = []
         for r in rows:
-            d, o, h, l, cl, v, s50, s150, s200, rs_r, ti, v50m, h52, l52, d52h, atr, adr, er20 = r
+            d, o, h, l, cl, v, s50, s150, s200, rs_r, ti, v50m, h52, l52, d52h, atr, adr = r
             d_str = d.strftime("%Y-%m-%d") if hasattr(d, "strftime") else (str(d)[:10] if d else None)
             sc = self._spy_daily_cache.get(d)
             rsl = round((cl / sc * 100.0), 4) if sc else None
@@ -2170,15 +2220,6 @@ class DatabaseService:
             prior_vols.append(vol_num)
 
             ext_atr_50 = round(((cl - s50) / s50) / (atr / 100.0), 2) if (cl and s50 and s50 > 0 and atr and atr > 0) else None
-
-            # ER20 Linearity
-            if er20 is not None:
-                er_val = round(float(er20), 3)
-            elif len(closes) >= 21:
-                path = sum(abs(closes[-k] - closes[-k-1]) for k in range(1, 21))
-                er_val = round((cl - closes[-21]) / path, 3) if path > 1e-8 else 0.0
-            else:
-                er_val = None
 
             bars_list.append({
                 "symbol": symbol,
@@ -2203,7 +2244,6 @@ class DatabaseService:
                 "is_rs_blue_dot": bd,
                 "atr_20d": float(atr) if atr is not None else None,
                 "adr_20d": float(adr) if adr is not None else None,
-                "er_20d": er_val,
                 "ext_atr_50": ext_atr_50
             })
 
@@ -2647,7 +2687,16 @@ class DatabaseService:
         now = time.time()
         # Serve from memory cache if available and fresh (10-minute TTL)
         if not force_refresh and cache_key in self._market_monitor_cache and (now - self._cache_timestamp < 600):
-            return self._market_monitor_cache[cache_key]
+            cached = self._market_monitor_cache[cache_key]
+            if not as_of_date and isinstance(cached, dict) and isinstance(cached.get("summary"), dict):
+                try:
+                    from application.services.cross_asset_service import cross_asset_service
+                    latest_cross = cross_asset_service.get_cached_data()
+                    if latest_cross is not None:
+                        cached["summary"]["cross_asset"] = latest_cross
+                except Exception:
+                    pass
+            return cached
 
         lookback_needed = (limit if limit and limit > 0 else 252) + 120
         date_filter_qqq = f"AND date <= '{as_of_date}'" if as_of_date else "AND date <= CURRENT_DATE"
@@ -2780,7 +2829,9 @@ class DatabaseService:
                 bm_rows = conn.execute(bm_query).fetchall()
                 kq_summary = get_qullamaggie_market_summary(conn, symbol="QQQ", as_of_date=as_of_date)
                 kq_lookup = get_qullamaggie_daily_lookup(conn, symbol="QQQ")
-                cross_asset = self.get_cross_asset_data(conn, as_of_date=as_of_date, force_refresh=force_refresh)
+                cross_asset = self.get_cross_asset_data(
+                    conn, as_of_date=as_of_date, force_refresh=force_refresh, non_blocking=True
+                )
                 pulse_data = get_market_pulse(conn, as_of_date=as_of_date, force_refresh=force_refresh)
                 
             if df.empty:
@@ -3259,12 +3310,15 @@ class DatabaseService:
         self,
         conn=None,
         as_of_date: Optional[str] = None,
-        force_refresh: bool = False
+        force_refresh: bool = False,
+        non_blocking: bool = False
     ) -> List[Dict[str, Any]]:
         """Returns dynamic cross-asset macro market instruments across Equities, Rates, Credit, FX/Comm, Volatility, and Crypto."""
         try:
             from application.services.cross_asset_service import cross_asset_service
-            return cross_asset_service.get_cross_asset_data(conn=conn, as_of_date=as_of_date, force_refresh=force_refresh)
+            return cross_asset_service.get_cross_asset_data(
+                conn=conn, as_of_date=as_of_date, force_refresh=force_refresh, non_blocking=non_blocking
+            )
         except Exception as e:
             logger.warning(f"Error in cross_asset_service: {e}")
             from application.services.cross_asset_service import DEFAULT_BASE_ASSETS
@@ -3645,7 +3699,6 @@ class DatabaseService:
                         db.ret_6m,
                         db.ret_1y,
                         db.atr_20d,
-                        db.er_20d,
                         COALESCE(db.is_52w_high, false) as is_rs_blue_dot,
                         LEAD(db.close, 1) OVER (PARTITION BY db.symbol ORDER BY db.date DESC) as prev_close,
                         ROW_NUMBER() OVER (PARTITION BY db.symbol ORDER BY db.date DESC) as rn
@@ -3683,7 +3736,6 @@ class DatabaseService:
                         db.ret_6m,
                         db.ret_1y,
                         db.atr_20d,
-                        db.er_20d,
                         COALESCE(db.is_52w_high, false) as is_rs_blue_dot,
                         LEAD(db.close, 1) OVER (PARTITION BY db.symbol ORDER BY db.date DESC) as prev_close,
                         ROW_NUMBER() OVER (PARTITION BY db.symbol ORDER BY db.date DESC) as rn
@@ -3799,7 +3851,6 @@ class DatabaseService:
                     lb.pivot_spread_pct,
                     ROUND(((lb.close - lb.sma_50) / NULLIF(lb.sma_50, 0)) / NULLIF(lb.atr_20d / 100.0, 0), 2) as ext_atr_50,
                     ts.tags,
-                    lb.er_20d,
                     ts.flag_color,
                     lb.ret_1y
                 FROM target_symbols ts
@@ -3865,9 +3916,8 @@ class DatabaseService:
                     "pivot_spread_pct": row[39] if len(row) > 39 else None,
                     "ext_atr_50": row[40] if len(row) > 40 else None,
                     "tags": [t.strip() for t in (row[41] or "").split(",") if t.strip()] if len(row) > 41 and row[41] else [],
-                    "er_20d": float(row[42]) if len(row) > 42 and row[42] is not None else None,
-                    "flag_color": str(row[43]).strip().lower() if len(row) > 43 and row[43] else None,
-                    "ret_1y": row[44] if len(row) > 44 else None
+                    "flag_color": str(row[42]).strip().lower() if len(row) > 42 and row[42] else None,
+                    "ret_1y": row[43] if len(row) > 43 else None
                 }
                 for row in rows
             ]
